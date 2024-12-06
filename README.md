@@ -1,2 +1,2 @@
 # GLUCK_connect
-this is a simple freelancer website
+this is a simple freelancer website for models a
