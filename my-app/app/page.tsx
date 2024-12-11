@@ -1,6 +1,5 @@
-import Image from "next/image";
+import Footer from './UIComponents/footer';
 import Navbar from './UIComponents/Navbar';
-
 
 export default function Home() {
   return (
@@ -37,6 +36,7 @@ export default function Home() {
         <img src="/imgs/page1model5.png" alt="Description" className="absolute h-5/6 right-60"/>
       </div>
 
+      <Footer></Footer>
     </div>
   );
 }
