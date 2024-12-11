@@ -13,7 +13,7 @@ export default function MessageCard() {
       {/* Content */}
       <div className="flex-1">
         {/* Username and Rating */}
-        <div className="flex items-center mb-2">
+        <div className="flex flex-col items-start mb-2">
           <h4 className="font-semibold text-lg text-gray-800 mr-3">Ulysis232</h4>
           <div className="flex items-center text-[#C8AE7E]">
             <FaStar />
