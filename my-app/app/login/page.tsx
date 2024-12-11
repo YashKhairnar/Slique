@@ -1,10 +1,14 @@
+'use client'
 import Navbar from "../UIComponents/Navbar";
+import { useRouter } from 'next/navigation'
 
 const colors = {
   background: "#FFD2A0",
 };
 
 export default function Login() {
+    const router = useRouter()
+
   return (
       <div className="relative bg-[#f5f5f5] w-full h-screen flex  flex-col justify-center items-center">
         {/* images */}
@@ -43,7 +47,7 @@ export default function Login() {
           <div className="text-center mt-4">
             <p className="text-sm text-gray-700">
               Don&apos;t have an account?{" "}
-              <span className="text-[#C8AE7E] underline cursor-pointer">
+              <span onClick={()=>router.push('/signup')} className="text-[#C8AE7E] underline cursor-pointer">
                 Sign Up here
               </span>
             </p>
