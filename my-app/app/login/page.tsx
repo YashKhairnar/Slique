@@ -10,6 +10,8 @@ export default function Login() {
     const router = useRouter()
 
   return (
+    <div className="flex flex-col h-screen">
+      <Navbar/>
       <div className="relative bg-[#f5f5f5] w-full h-screen flex  flex-col justify-center items-center">
         {/* images */}
         <img src="/imgs/login1.png" alt="img1" className="absolute top-0 right-0 w-50 h-50 m-4" />
@@ -54,5 +56,6 @@ export default function Login() {
           </div>
         </div>
       </div>
+    </div>
   );
 }

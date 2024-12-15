@@ -1,22 +1,22 @@
 import { MdLocationOn } from "react-icons/md";
 
-export default function ModelCard() {
+export default function ModelCard({ photo, location }) {
   return (
-    <div className="flex flex-col h-[400px] w-[320px]">
-        <div className=" m-2 p-2 border rounded-lg bg-[#EFE9DE] shadow-inner">
-          {/* Image */}
-          <img
-            src="/imgs/image 20.png"
-            alt="Model"
-            className="h-[380px] w-[300px] p-2 rounded-md"
-          />
-        </div>
+    <div className="flex flex-col rounded-lg shadow-lg  overflow-hidden bg-[#EFE9DE]">
+      {/* Image Section */}
+      <div className="m-2 p-2 rounded-lg shadow-md bg-white">
+        <img
+          src={photo}
+          alt="Model"
+          className="h-[380px] w-[300px] rounded-lg object-cover"
+        />
+      </div>
 
-        {/* Location Icon */}
-        <div className="flex items-center justify-center text-[#C8AE7E]">
-            <MdLocationOn size={24} className="m-2" />
-            <span className="text-sm text-gray-700">New York, USA</span>
-        </div>
+      {/* Location Section */}
+      <div className="flex items-center justify-center mt-2 mb-4 ">
+        <MdLocationOn size={20} className="text-[#C8AE7E] mr-2" />
+        <span className="text-sm text-gray-700">{location}</span>
+      </div>
     </div>
   );
 }
