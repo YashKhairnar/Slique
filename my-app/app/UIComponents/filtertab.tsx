@@ -5,9 +5,9 @@ import { FaSearch } from "react-icons/fa";
 
 export default function FilterTab() {
   return (
-    <nav className="bg-gray-50 border border-gray-300 shadow-lg rounded-md flex justify-between">
+    <nav className=" m-4 bg-gray-50 border border-gray-300 shadow-lg rounded-md">
 
-      <div className="max-w-screen-xl mx-auto flex justify-between items-center p-4">
+      <div className="w-100 mx-auto flex justify-around items-center p-4">
         
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2 text-2xl font-bold text-gray-800">
