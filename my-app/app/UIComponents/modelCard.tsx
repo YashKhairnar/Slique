@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function ModelCard({ photo, location, id }) {
   return (
-    <Link href={`/models/${id}`} passHref>
+    <Link href={`/models/${id}`}>
       <div className="flex flex-col rounded-lg shadow-lg bg-[#EFE9DE] overflow-hidden cursor-pointer">
         {/* Image Section */}
         <div className="m-2 p-2 rounded-lg shadow-md">
