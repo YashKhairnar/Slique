@@ -11,14 +11,24 @@ export default async function ModelPage({
     {
     const id = ( await params).id
     return (
-        <div className="h-screen w-full m-4">
+        <div className="h-screen w-full">
             <FilterTab/>
+
+            {/* form details */}
             <div className="flex justify-center">
-                <div className="flex w-4/6">
+                <div className="flex w-5/6">
                       <ModelInfoCard/>
                       <ReqBox/>                
                 </div>
             </div>
+
+            {/* image gallery */}
+            <div className="flex justify-center">
+                    <ImageGallery></ImageGallery>
+            </div>
+
+            
+
 
         </div>
         
