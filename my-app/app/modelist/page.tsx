@@ -129,7 +129,7 @@ const models = [
         {/* Featured models */}
         <div className="m-4 flex flex-col">
           <span>Featured Models</span>
-          <div className="flex flex-wrap gap-4 mx-4 justify-center">
+          <div className="flex flex-wrap gap-4 mx-4">
             {models.map((model) => (
               <ModelCard
                 key={model.id}
