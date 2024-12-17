@@ -5,7 +5,7 @@ export default function Signup(){
         <div className="flex flex-col h-screen">
             <Navbar/>
             <div className="m-4">
-                hello
+                Welcome to the model registration page
             </div>
         </div>
     )
