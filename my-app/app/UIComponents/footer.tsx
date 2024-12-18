@@ -1,6 +1,6 @@
 export default function Footer() {
     return (
-      <footer className="bg-[#D8CAAD] py-10 px-6 border-t border-gray-300 shadow-inner mx-4">
+      <footer className="bg-[#D8CAAD] py-10 px-6 border-t border-gray-300 shadow-inner">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Quick Links */}
           <div className="flex flex-col space-y-4">

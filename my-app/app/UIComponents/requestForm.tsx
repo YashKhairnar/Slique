@@ -60,7 +60,7 @@ export default function RequestForm(){
             <DropDown metadata={shootingdata}/>
             <DropDown metadata={duration}/>
             <DropDown metadata={shootingtype}/>
-            <button className="bg-black text-white p-2 m-6 w-[300px]">Start Contract Draft</button>
+            <button className="bg-[#C8AE7E] text-black p-2 m-6 w-[300px] rounded-lg">Start Contract Draft</button>
         </div>
     )
 }

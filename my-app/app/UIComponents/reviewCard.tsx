@@ -2,7 +2,7 @@ import { FaStar, FaRegStar } from "react-icons/fa";
 
 export default function MessageCard() {
   return (
-    <div className="flex items-center w-[800px] p-4 m-4 border rounded-lg shadow-md bg-white">
+    <div className="flex items-center w-full p-4 m-4 border rounded-lg shadow-md bg-white">
       {/* Profile Image */}
       <img
         src="/imgs/8b2e753fb0a278c314ee4748d34172c2 1.png" // Replace with the actual image path
