@@ -3,8 +3,7 @@ import { FiDownload } from "react-icons/fi";
 
 export default function ImageGallery() {
   return (
-    <div className="container w-5/6 mx-auto p-4 m-4">
-
+    <div className="container w-full mx-auto">
       <div className='flex justify-between p-2'>
         <h2 className='font-bold text-4xl p-2'>Eva</h2>
         <div className="flex items-center space-x-1 px-2 text-sm border rounded-md text-black">
