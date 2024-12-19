@@ -65,7 +65,7 @@ export default function JobCard({ post }: JobCardProps) {
             className="px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-all"
             onClick={() => console.log("Interested button clicked")}
           >
-            Interested?
+            Register you interest
           </button>
         </div>
       </div>
