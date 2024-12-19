@@ -1,3 +1,4 @@
+'use client'
 import Navbar from "@/app/UIComponents/Navbar"
 import InviteModal from "@/app/UIComponents/invitecard"
 import JobCard from "@/app/UIComponents/jobcard"
