@@ -19,12 +19,12 @@ type JobCardProps = {
 
 export default function JobCard({ post }: JobCardProps) {
   return (
-    <div className="max-w-3xl mx-auto my-6">
+    <div className="max-w-3xl m-4">
       <div className="border rounded-lg shadow-lg bg-white overflow-hidden">
         {/* Header */}
-        <div className="bg-gray-800 text-white px-6 py-4">
+        <div className="bg-[#6C4E31] text-white px-6 py-4">
           <div className="flex items-center justify-between">
-            <span className="rounded-full bg-blue-600 text-sm px-3 py-1">{post.category}</span>
+            <span className="rounded-full bg-[#D8C4B6] text-black text-sm px-3 py-1">{post.category}</span>
             <span className="text-sm">{post.date}</span>
           </div>
           <h2 className="text-2xl font-semibold mt-2">{post.title}</h2>
@@ -62,7 +62,7 @@ export default function JobCard({ post }: JobCardProps) {
         {/* Footer */}
         <div className="px-6 py-4 border-t bg-gray-50 flex justify-end items-center">
           <button
-            className="px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-all"
+            className="px-6 py-2 rounded-lg bg-[#543310] font-bold text-white transition-all"
             onClick={() => console.log("Interested button clicked")}
           >
             Register you interest
