@@ -19,7 +19,7 @@ type JobCardProps = {
 
 export default function JobCard({ post }: JobCardProps) {
   return (
-    <div className="max-w-3xl m-4">
+    <div className="w-100 max-w-100 m-4">
       <div className="border rounded-lg shadow-lg bg-white overflow-hidden">
         {/* Header */}
         <div className="bg-[#6C4E31] text-white px-6 py-4">
