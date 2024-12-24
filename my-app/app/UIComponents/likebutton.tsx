@@ -11,7 +11,7 @@ export default function LikeButton(){
   return (
     <button
       onClick={handleLike}
-      className="flex items-center gap-2 px-4 py-2 text-white rounded-md  border rounded-lg"
+      className="flex items-center gap-2 px-4 py-2 text-white rounded-md "
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
