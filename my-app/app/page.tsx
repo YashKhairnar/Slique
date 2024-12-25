@@ -47,6 +47,7 @@ import ModelCard from "./UIComponents/modelCard";
 import FilterTab from "./UIComponents/filtertab";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
+import FilterBar from "./UIComponents/filterbar";
 
 const models = [
     {
@@ -146,51 +147,41 @@ const models = [
   
   export default function ModelList() {
     return (
-      <div className="w-full flex flex-col">
-        <div className="w-full fixed">
-          <Navbar/>
-        </div>
-        <div className="flex">
-              <div>
+    <>
+       <Navbar/>
+       <FilterBar/>
+       <VerticalNavbar/>
+       <div className="container mx-auto p-4">
+        {/* RECOMMENDED MODELS SECTION */}
+         <section className="mb-12"></section>
+           <h2 className="mb-6 text-xl font-semibold">Recommeded Models</h2>
+           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+           {recommended_models.map((model) => (
+                          <ModelCard
+                           key={model.id}
+                           photo={model.photo}
+                           location={model.location}
+                           id={model.id} // Pass the unique ID here
+                         />
+                       ))}
+           </div>
 
-                {/* Recommended models */}
-                <div className="m-4 flex flex-col">
-                  <span>Recommended Models</span>
-                  <div className="flex gap-4 mx-4 justify-center ">
-                    {recommended_models.map((model) => (
-                      <ModelCard
-                        key={model.id}
-                        photo={model.photo}
-                        location={model.location}
-                        id={model.id} // Pass the unique ID here
-                      />
-                    ))}
-                  </div>
-                </div>
-                  
-                {/* Featured models */}
-                <div className="m-4 flex flex-col">
-                  <span>Featured Models</span>
-                  <div className="flex flex-wrap gap-4 mx-4">
-                    {models.map((model) => (
-                      <ModelCard
-                        key={model.id}
-                        photo={model.photo}
-                        location={model.location}
-                        id={model.id} // Pass the unique ID here
-                      />
-                    ))}
-                  </div>
-                </div>
+          {/* fEATURED MODELS SECTION */}
+         <section className="mb-12"></section>
+           <h2 className="mb-6 text-xl font-semibold">Featured Models</h2>
+           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+           {recommended_models.map((model) => (
+                          <ModelCard
+                           key={model.id}
+                           photo={model.photo}
+                           location={model.location}
+                           id={model.id} // Pass the unique ID here
+                         />
+                       ))}
+           </div>
+         </div>
 
-              </div>
-              <div className="fixed right-0 top-[px] border border-l">
-                <VerticalNavbar/>
-              </div>
-        </div>
-        
-        
-
-    </div>
+         
+    </>
     );
   }
