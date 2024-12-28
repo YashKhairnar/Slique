@@ -1,9 +1,8 @@
 import ModelCard from "./UIComponents/modelCard";
-import FilterComponent from "./UIComponents/filters";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
-import { useState } from "react";
+
 
 const models = [
     {

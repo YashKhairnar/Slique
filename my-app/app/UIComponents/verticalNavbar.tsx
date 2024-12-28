@@ -47,8 +47,9 @@ export default function VerticalNavbar() {
       </div>
       
       {/* Dynamic Component Rendering */}
-      <div>
+      <div className="z-50">
         {activefilterComp === 1 && <FilterComponent />}
+        
       </div>
     </div>
   );

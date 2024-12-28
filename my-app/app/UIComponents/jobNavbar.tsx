@@ -1,10 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { FaSearch } from "react-icons/fa";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
-import { FaCalendarAlt } from "react-icons/fa";
 import { useState } from 'react';
+import Calender from './datepicker';
 
 export default function JobNavBar() {
   const [startDate, setStartDate] = useState(null);
@@ -34,7 +32,7 @@ export default function JobNavBar() {
        </div>
 
       {/* div2 : Filter Section 1 */}
-       <div className="flex justify-center space-x-3 overflow-x-auto">
+       <div className="flex justify-center space-x-3">
             {/* Individual Filter Buttons */}
             <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
               Filmmakers
@@ -60,51 +58,44 @@ export default function JobNavBar() {
         </div>
 
       {/* Secondary Filter Buttons */}
-       <div className="flex items-center space-x-3 overflow-x-auto">
-        <button className="px-6 py-2  bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
-          All
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Foreigner
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Male
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Female
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Both
-        </button>
+       <div className="flex flex-col space-x-3">
+        <div className='flex space-x-3'>
+          <button className="px-6 py-2  bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
+            All
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Foreigner
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Male
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Female
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Both
+          </button>
+        </div>
 
-        {/* Calendar Date Picker */}
-      <div className="relative flex items-center">
-        <DatePicker
-          selected={startDate}
-          onChange={(date) => setStartDate(date)}
-          dateFormat="yyyy/MM/dd"
-          placeholderText="Year. Month. Work."
-          className="px-4 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-0"
-        />
-        <FaCalendarAlt className="absolute right-2 text-gray-500 pointer-events-none" />
+      <div>
+      {/* Calendar Date Picker */}
+        <div className="relative flex justify-start space-x-3">
+          <Calender/>
+          <p className='p-1'> ~ </p> 
+          <Calender/>
+          {/* Action Buttons */}
+          <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
+            Today
+          </button>
+          <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
+            Yesterday
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
+            Reset
+          </button>
+        </div>
       </div>
 
-        <input
-          type="text"
-          placeholder="Year. Month. Work."
-          className="px-4 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-0"
-        />
-        {/* Action Buttons */}
-        <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
-          Today
-        </button>
-        <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
-          Yesterday
-        </button>
-        
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
-          Reset
-        </button>
 
     </div>
         
