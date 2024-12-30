@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import FilterComponent from "./filters";
+import QuestionBox from "./QuestionBox";
 
 export default function VerticalNavbar() {
   const [activefilterComp, setfilterComp] = useState(null)
 
   const handleclick=(option)=>{
     setfilterComp(option)
-    
   }
 
   return (
@@ -49,7 +49,7 @@ export default function VerticalNavbar() {
       {/* Dynamic Component Rendering */}
       <div className="z-50">
         {activefilterComp === 1 && <FilterComponent />}
-        
+        {activefilterComp === 3 && <QuestionBox/>}
       </div>
     </div>
   );
