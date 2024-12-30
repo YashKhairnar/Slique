@@ -14,11 +14,6 @@ export default function JobNavBar() {
       <div className="w-100 flex flex-col justify-center items-start p-4 space-y-4">
        {/* div 1 */}
        <div className='flex justify-start pb-4 space-x-10 w-full border-b-2'>
-             {/* Logo */}
-             <Link href="/" className="flex items-center space-x-2 text-2xl font-bold text-gray-800">
-              <span>GLUCK</span>
-              <span className="font-tangerine text-yellow-600">Connect</span>
-            </Link>
     
             {/* Search Button */}
             <div className="flex items-center space-x-4 px-4 text-sm rounded-md text-black border transition w-full max-w-xl">
