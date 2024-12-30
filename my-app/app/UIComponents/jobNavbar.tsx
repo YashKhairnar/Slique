@@ -9,22 +9,26 @@ export default function JobNavBar() {
   const [endDate, setEndDate] = useState(null);
 
   return (
-    <nav className="m-4 border border-gray-300 shadow-lg rounded-md">
+    <div className="w-100 flex flex-col justify-center items-start px-10 py-4 space-y-4 border-b">
+        <div className='flex justify-start items-center space-x-2'>
+          {/* Search Button */}
+          <div className="flex items-center space-x-4 p-2 text-md rounded-md text-black border w-[600px]">
+                <FaSearch />
+                <input
+                  className="font-medium w-full focus:outline-none"
+                  type="text"
+                  placeholder="Search Jobs"
+                />
+          </div>
+          {/* calender */}
+          <Calender/>
+          <p className='p-1'>  ~  </p> 
+          <Calender/>
 
-      <div className="w-100 flex flex-col justify-center items-start p-4 space-y-4">
-       {/* div 1 */}
-       <div className='flex justify-start pb-4 space-x-10 w-full border-b-2'>
-    
-            {/* Search Button */}
-            <div className="flex items-center space-x-4 px-4 text-sm rounded-md text-black border transition w-full max-w-xl">
-              <FaSearch />
-              <input
-                className="font-medium w-full focus:outline-none"
-                type="text"
-                placeholder="Search Jobs"
-              />
-            </div>
-       </div>
+          <button className='bg-gray-500 p-2 border rounded-lg text-white'>Today</button>
+          <button className='bg-gray-500 p-2 border rounded-lg text-white'>Yesterday</button>
+        </div>
+        
 
       {/* div2 : Filter Section 1 */}
        <div className="flex justify-center space-x-3">
@@ -53,7 +57,7 @@ export default function JobNavBar() {
         </div>
 
       {/* Secondary Filter Buttons */}
-       <div className="flex flex-col space-x-3">
+       <div className="flex space-x-3">
         <div className='flex space-x-3'>
           <button className="px-6 py-2  bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
             All
@@ -71,30 +75,9 @@ export default function JobNavBar() {
             Both
           </button>
         </div>
-
-      <div>
-      {/* Calendar Date Picker */}
-        <div className="relative flex justify-start space-x-3">
-          <Calender/>
-          <p className='p-1'> ~ </p> 
-          <Calender/>
-          {/* Action Buttons */}
-          <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
-            Today
-          </button>
-          <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
-            Yesterday
-          </button>
-          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
-            Reset
-          </button>
-        </div>
+        <button className='bg-gray-800 p-2 border rounded-lg text-white'>Reset Filters</button>
       </div>
-
-
-    </div>
         
-      </div>
-    </nav>
+  </div>
   );
 }
