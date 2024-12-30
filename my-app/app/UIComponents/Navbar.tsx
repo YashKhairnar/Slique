@@ -7,7 +7,7 @@ export default function Navbar() {
       <div className='container mx-auto px-4 py-3 flex items-center justify-between'>
           <div className='flex justify-center items-center space-x-6'>
             <a href="/" className='font-bold text-2xl'>GLUCK</a>
-            <a href="/" className='text-sm'>Request a Quote</a>
+            <Link href="/quotation" className='text-sm'>Request a Quote</Link>
             <a href="/" className='text-sm'>Casting Place</a>
             <a href="/" className=' text-sm'>Community</a>
             <a href="/" className='text-sm'>Message</a>
