@@ -8,7 +8,7 @@ export default function Navbar() {
           <div className='flex justify-center items-center space-x-6'>
             <a href="/" className='font-bold text-2xl'>GLUCK</a>
             <Link href="/quotation" className='text-sm'>Request a Quote</Link>
-            <a href="/" className='text-sm'>Casting Place</a>
+            <a href="/jobsPortal" className='text-sm'>Casting Place</a>
             <a href="/" className=' text-sm'>Community</a>
             <a href="/" className='text-sm'>Message</a>
           </div>
