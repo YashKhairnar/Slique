@@ -37,7 +37,7 @@ export default function ShootingHoursSlider(){
         </span>
         </div>
         <div className="text-sm text-gray-600">
-            Selected Hours: {hours}
+            Daily {hours} hours
         </div>
       </div>
     )
