@@ -21,5 +21,6 @@ export default {
       },
     },
   },
-  plugins: [nextui()],
+  plugins: [nextui(),
+  ],
 } satisfies Config;

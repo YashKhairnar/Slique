@@ -10,7 +10,7 @@ export default function ModelCard({ photo, location, id }) {
       data-v0-t="card"
       >
 
-      <div className="relative">
+      <div>
           <img
           src={photo}
             alt="Model"

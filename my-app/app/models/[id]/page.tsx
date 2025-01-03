@@ -1,10 +1,11 @@
-import FilterTab from "@/app/UIComponents/filtertab";
+
 import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
 import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import RequestForm from "@/app/UIComponents/requestForm";
 import Catalogue from "@/app/UIComponents/catalogue";
 import MessageCard from "@/app/UIComponents/reviewCard";
+import Navbar from "@/app/UIComponents/Navbar";
 
 export default async function ModelPage({
   params,
@@ -15,9 +16,9 @@ export default async function ModelPage({
 
   return (
     <div className="min-h-screen w-full flex flex-col">
-      {/* Filter Tab */}
+      {/* Navbar */}
       <div className="sticky top-0 z-10 bg-white">
-        <FilterTab />
+        <Navbar/>
       </div>
 
       {/* Form Details */}
