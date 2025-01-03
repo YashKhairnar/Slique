@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-import React, { useState } from "react";
-=======
-import React from "react";
 import BudgetSlider from "./Budgetslider";
 import ShootingHoursSlider from "./shootingHoursSlider";
->>>>>>> bf96f8ba9bbd2b5b0ec2d4c6542dd947a11e3e78
 
 const FilterComponent = () => {
   return (
