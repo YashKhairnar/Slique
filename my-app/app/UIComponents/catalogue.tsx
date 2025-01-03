@@ -20,7 +20,7 @@ export default function Catalogue() {
     switch (activeTab) {
       case "Portfolio":
         return (
-          <div className="overflow-y-scroll space-y-4 ">
+          <div className="overflow-y-scroll space-y-4 p-4 m-4 ">
             {PortfolioImages.map((image, index) => (
               <img
                 key={index}
