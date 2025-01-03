@@ -1,40 +1,37 @@
 'use client';
 import Link from 'next/link';
 import { FaSearch } from "react-icons/fa";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
-import { FaCalendarAlt } from "react-icons/fa";
 import { useState } from 'react';
+import Calender from './datepicker';
 
 export default function JobNavBar() {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
 
   return (
-    <nav className="m-4 border border-gray-300 shadow-lg rounded-md">
+    <div className="w-100 flex flex-col justify-center items-start px-10 py-4 space-y-4 border-b">
+        <div className='flex justify-start items-center space-x-2'>
+          {/* Search Button */}
+          <div className="flex items-center space-x-4 p-2 text-md rounded-md text-black border w-[600px]">
+                <FaSearch />
+                <input
+                  className="font-medium w-full focus:outline-none"
+                  type="text"
+                  placeholder="Search Jobs"
+                />
+          </div>
+          {/* calender */}
+          <Calender/>
+          <p className='p-1'>  ~  </p> 
+          <Calender/>
 
-      <div className="w-100 flex flex-col justify-center items-start p-4 space-y-4">
-       {/* div 1 */}
-       <div className='flex justify-start pb-4 space-x-10 w-full border-b-2'>
-             {/* Logo */}
-             <Link href="/" className="flex items-center space-x-2 text-2xl font-bold text-gray-800">
-              <span>GLUCK</span>
-              <span className="font-tangerine text-yellow-600">Connect</span>
-            </Link>
-    
-            {/* Search Button */}
-            <div className="flex items-center space-x-4 px-4 text-sm rounded-md text-black border transition w-full max-w-xl">
-              <FaSearch />
-              <input
-                className="font-medium w-full focus:outline-none"
-                type="text"
-                placeholder="Search Jobs"
-              />
-            </div>
-       </div>
+          <button className='bg-gray-500 p-2 border rounded-lg text-white'>Today</button>
+          <button className='bg-gray-500 p-2 border rounded-lg text-white'>Yesterday</button>
+        </div>
+        
 
       {/* div2 : Filter Section 1 */}
-       <div className="flex justify-center space-x-3 overflow-x-auto">
+       <div className="flex justify-center space-x-3">
             {/* Individual Filter Buttons */}
             <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
               Filmmakers
@@ -60,55 +57,27 @@ export default function JobNavBar() {
         </div>
 
       {/* Secondary Filter Buttons */}
-       <div className="flex items-center space-x-3 overflow-x-auto">
-        <button className="px-6 py-2  bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
-          All
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Foreigner
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Male
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Female
-        </button>
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
-          Both
-        </button>
-
-        {/* Calendar Date Picker */}
-      <div className="relative flex items-center">
-        <DatePicker
-          selected={startDate}
-          onChange={(date) => setStartDate(date)}
-          dateFormat="yyyy/MM/dd"
-          placeholderText="Year. Month. Work."
-          className="px-4 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-0"
-        />
-        <FaCalendarAlt className="absolute right-2 text-gray-500 pointer-events-none" />
+       <div className="flex space-x-3">
+        <div className='flex space-x-3'>
+          <button className="px-6 py-2  bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
+            All
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Foreigner
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Male
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Female
+          </button>
+          <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-300 transition">
+            Both
+          </button>
+        </div>
+        <button className='bg-gray-800 p-2 border rounded-lg text-white'>Reset Filters</button>
       </div>
-
-        <input
-          type="text"
-          placeholder="Year. Month. Work."
-          className="px-4 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-0"
-        />
-        {/* Action Buttons */}
-        <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
-          Today
-        </button>
-        <button className="px-6 py-2 bg-green-500 text-white text-sm font-semibold rounded-md hover:bg-green-600 transition">
-          Yesterday
-        </button>
         
-        <button className="px-6 py-2 bg-gray-200 text-black text-sm font-semibold rounded-md hover:bg-gray-700 transition">
-          Reset
-        </button>
-
-    </div>
-        
-      </div>
-    </nav>
+  </div>
   );
 }
