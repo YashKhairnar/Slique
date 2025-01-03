@@ -9,6 +9,7 @@ export default function VerticalNavbar() {
   const handleclick=(option)=>{
     setfilterComp(option)
     
+
   }
 
   return (
