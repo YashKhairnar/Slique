@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
 import LoginBox from './LoginBox';
+import { useRecoilState } from 'recoil';
+import { isLogin } from '../atom';
 
 export default function Navbar() {
-  const [isLogin, setIsLogin] = useState(false);
-
+  
   const handleLogin = () => {
-    setIsLogin(!isLogin);
+    const [state,fn] = useRecoilState(isLogin)
+    fn(!state)
   };
 
   return (
@@ -22,7 +23,7 @@ export default function Navbar() {
           </div>
           <div>
             <button onClick={handleLogin} className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-md font-bold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground px-4 py-2'>Login</button>
-            <div>{isLogin && <LoginBox/>}</div>
+            <div>{isLogin && <LoginBox />}</div>
           </div>
 
       </div>
