@@ -6,6 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Pencil, Trash2, Plus, ArrowLeft, Check } from 'lucide-react'
+import { DialogTitle } from '@radix-ui/react-dialog'
 
 interface Question {
   id: string
@@ -208,6 +209,7 @@ export function QuestionModal({ isOpen, onClose, onSave, initialQuestions }: Que
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose} >
+      <DialogTitle>Question toolbox</DialogTitle>
       <DialogContent className="max-w-7xl h-[90vh] flex flex-col p-0">
         <div className="flex flex-col items-start p-6 border-b">
           <Button 
@@ -382,7 +384,7 @@ export function QuestionModal({ isOpen, onClose, onSave, initialQuestions }: Que
                   onChange={(e) => setNewQuestionText(e.target.value)}
                   className="w-full p-2 border rounded-md"
                   rows={3}
-                  placeholder="새로운 질문을 입력하세요..."
+                  placeholder="Please enter a new question..."
                 />
                 <div className="flex justify-end gap-2">
                   <Button
@@ -390,14 +392,14 @@ export function QuestionModal({ isOpen, onClose, onSave, initialQuestions }: Que
                     size="sm"
                     onClick={() => setIsAddingNewQuestion(false)}
                   >
-                    취소
+                    Cancel
                   </Button>
                   <Button
                     variant="default"
                     size="sm"
                     onClick={handleAddNewQuestion}
                   >
-                    추가
+                    Add
                   </Button>
                 </div>
               </div>
