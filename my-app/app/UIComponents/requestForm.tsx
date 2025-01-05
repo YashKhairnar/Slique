@@ -2,6 +2,9 @@
 import DropDown from "./dropdown"
 import {Slider} from "@nextui-org/slider";
 import { useState } from "react";
+import { Calendar } from 'lucide-react'
+import { Button } from "@/components/ui/button";
+import { CalendarModal } from "./calender-modal";
 
 const usage = {
     'title':"Usage",
@@ -16,8 +19,17 @@ const shootingLocation = ['Seoul','Gyeonggi/Metropolitan','Province','Other']
 export default function RequestForm(){
   const [hours,setHours] = useState(4);
   const [period, setPeriod] =useState(3);
-  const [startDate, setStartDate] = useState(new Date());
-  const [endDate, setEndDate] = useState(null);
+  const [selectedPurposes, setSelectedPurposes] = useState<string[]>([])
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+  const [selectedDate, setSelectedDate] = useState<{ from: Date; to: Date } | undefined>()
+  const [recruitmentDeadline, setRecruitmentDeadline] = useState<Date | undefined>()
+  const [isDeadlineCalendarOpen, setIsDeadlineCalendarOpen] = useState(false)
+  const [shootingTime, setShootingTime] = useState(5)
+  const [shootingType, setShootingType] = useState<string[]>([])
+  const [usagePeriod, setUsagePeriod] = useState(6)
+  const [country, setCountry] = useState<string[]>([])
+  const [location, setLocation] = useState<string[]>([])
+  const [otherOptions, setOtherOptions] = useState<string[]>([])
 
   const onChange = (dates) => {
       const [start, end] = dates;
@@ -26,7 +38,7 @@ export default function RequestForm(){
     };
 
     return(
-        <div id="form" className="w-2/6 h-[500px] border rounded-md p-4 m-4 flex flex-col items-center overflow-y-scroll">
+        <div id="form" className="w-2/6 h-full p-4 m-4 flex flex-col items-center overflow-y-scroll">
           {/* slider for usage */}
           <div className="w-full">
                 <div className="p-2 flex flex-col items-start justify-center gap-4">
@@ -74,7 +86,7 @@ export default function RequestForm(){
                 ))}
                 </div>
             </div>
-            
+
           <DropDown metadata={usage}/>
 
           {/* usage period */}
@@ -145,10 +157,69 @@ export default function RequestForm(){
             </div>
 
           {/* expected shooting date */}
-         
-
-          {/* deadline for recruitment */}
-          <button className="bg-[#82E0D4] text-black p-2 m-6 w-full rounded-lg">Inquire Now</button>
+          <div className="flex flex-col space-y-2 w-full">
+            <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
+                      Expected Shooting date
+                </label>
+            <Button
+              variant="outline"
+              className="w-full flex items-center gap-2 px-4 py-3"
+              onClick={() => setIsCalendarOpen(true)}
+            >
+              <Calendar className="h-5 w-5" />
+              <span>
+                {selectedDate
+                  ? selectedDate.to && selectedDate.to !== selectedDate.from
+                    ? `${format(selectedDate.from, 'yyyy-MM-dd')} ~ ${format(selectedDate.to, 'yyyy-MM-dd')}`
+                    : format(selectedDate.from, 'yyyy-MM-dd')
+                  : 'Select dates'}
+              </span>
+            </Button>
         </div>
+
+        {/* deadline for recruitment */}
+        <div className="flex flex-col space-y-2 w-full">
+            <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
+                      Deadline for recruitment
+                </label>
+            <Button
+                      variant="outline"
+                      className="w-full flex text-sm items-center gap-2 px-4 py-3"
+                      onClick={() => setIsDeadlineCalendarOpen(true)}
+            >
+            <Calendar className="h-5 w-5" />
+            <span>
+              {recruitmentDeadline
+                ? format(recruitmentDeadline, 'yyyy-MM-dd')
+                : 'Select date'}
+            </span>
+            </Button>
+          </div>
+
+          
+        <button className="bg-[#82E0D4] text-black p-2 m-6 w-full rounded-lg">Inquire Now</button>
+
+        <CalendarModal
+        isOpen={isCalendarOpen}
+        onClose={() => setIsCalendarOpen(false)}
+        onSelect={(date) => {
+          setSelectedDate(date as { from: Date; to: Date })
+          setIsCalendarOpen(false)
+        }}
+        selectedDate={selectedDate}
+      />
+      <CalendarModal
+        isOpen={isDeadlineCalendarOpen}
+        onClose={() => setIsDeadlineCalendarOpen(false)}
+        onSelect={(date) => {
+          if (date && 'from' in date) {
+            setRecruitmentDeadline(date.from)
+            setIsDeadlineCalendarOpen(false)
+          }
+        }}
+        selectedDate={recruitmentDeadline ? { from: recruitmentDeadline, to: recruitmentDeadline } : undefined}
+        type="single-calendar"
+      />
+      </div>
     )
 }

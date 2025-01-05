@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { CalendarModal } from "./calendar-modal"
+import { CalendarModal } from "./calender-modal"
 import { format } from "date-fns"
 import { Slider } from "@/components/ui/slider"
 import { useRouter } from 'next/navigation'
