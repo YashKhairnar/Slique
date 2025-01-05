@@ -105,7 +105,6 @@ const models = [
   export default function ModelList() {
    
     return (
-    <RecoilRoot>
       <>
        <Navbar/>
        <FilterBar/>
@@ -141,6 +140,5 @@ const models = [
          </div>
 
     </>    
-    </RecoilRoot>
     );
   }

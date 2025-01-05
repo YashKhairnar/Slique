@@ -26,9 +26,9 @@ export default function RequestForm(){
     };
 
     return(
-        <div id="form" className="w-3/6 h-[500px] border rounded-md p-4 m-4 flex flex-col items-center overflow-y-scroll">
+        <div id="form" className="w-2/6 h-[500px] border rounded-md p-4 m-4 flex flex-col items-center overflow-y-scroll">
           {/* slider for usage */}
-          <div className="w-[300px]">
+          <div className="w-full">
                 <div className="p-2 flex flex-col items-start justify-center gap-4">
                     <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Shooting Hours
@@ -59,7 +59,7 @@ export default function RequestForm(){
           </div>
 
           {/* shooting type */}
-          <div className="flex flex-col space-y-2 w-[300px]">
+          <div className="flex flex-col space-y-2 w-full">
                 <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Shooting Type
                 </label>
@@ -74,11 +74,11 @@ export default function RequestForm(){
                 ))}
                 </div>
             </div>
-
+            
           <DropDown metadata={usage}/>
 
           {/* usage period */}
-          <div className="w-[300px]">
+          <div className="w-full">
                 <div className="p-2 flex flex-col items-start justify-center gap-4">
                     <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Usage period
@@ -111,7 +111,7 @@ export default function RequestForm(){
           </div>
 
           {/* country of use */}
-          <div className="flex flex-col space-y-2 w-[300px]">
+          <div className="flex flex-col space-y-2 w-full">
                 <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Country of use
                 </label>
@@ -128,7 +128,7 @@ export default function RequestForm(){
             </div>
 
             {/* shooting location */}
-            <div className="flex flex-col space-y-2 w-[300px]">
+            <div className="flex flex-col space-y-2 w-full">
                 <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Shooting Type
                 </label>
@@ -148,7 +148,7 @@ export default function RequestForm(){
          
 
           {/* deadline for recruitment */}
-          <button className="bg-[#82E0D4] text-black p-2 m-6 w-[300px] rounded-lg">Inquire Now</button>
+          <button className="bg-[#82E0D4] text-black p-2 m-6 w-full rounded-lg">Inquire Now</button>
         </div>
     )
 }

@@ -15,31 +15,31 @@ export default async function ModelPage({
   const id = (await params).id;
 
   return (
-    <div className="min-h-screen w-100 flex flex-col space-y-5">
+    <div className="min-h-screen w-full flex flex-col space-y-5">
       {/* Navbar */}
       <div className="sticky top-0 z-10 bg-white">
         <Navbar/>
       </div>
 
       {/* Form Details */}
-      <div className="flex flex-col lg:flex-row justify-center items-start space-y-6 lg:space-y-0 lg:space-x-6 mx-20">
+      <div className="flex flex-col lg:flex-row justify-center items-start space-y-6 lg:space-y-0 lg:space-x-6">
         <ModelInfoCard />
         <ReqBox />
       </div>
 
       {/* Image Gallery */}
-      <div className="mx-20">
+      <div>
         <ImageGallery />
       </div>
 
       {/* Catalogue and Request Form */}
-      <div className="flex flex-col lg:flex-row justify-center items-center space-y-6 lg:space-y-0 lg:space-x-6 mx-20">
+      <div className="flex flex-col lg:flex-row justify-center items-center space-y-6 lg:space-y-0 lg:space-x-6 p-4">
         <Catalogue />
         <RequestForm />
       </div>
 
       {/* Reviews Section */}
-      <div className="flex flex-col items-start w-full mx-20">
+      <div className="flex flex-col items-start w-full">
         <div className="w-full lg:w-5/6 space-y-2">
           <h1 className="text-2xl font-bold p-4 m-4">Reviews</h1>
           <div className="flex flex-col space-y-4 w-full">
