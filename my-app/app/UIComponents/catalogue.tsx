@@ -45,7 +45,7 @@ export default function Catalogue() {
   return (
     <div className="relative w-full h-[500px] m-4 flex flex-col overflow-y-scroll">
       {/* Tabs Navigation */}
-      <div className="sticky top-0 bg-white z-50 flex justify-between p-1 w-full">
+      <div className="sticky top-0 bg-white flex justify-between p-1 w-full">
         {tabs.map((tab) => (
           <button
             key={tab}
@@ -60,7 +60,9 @@ export default function Catalogue() {
       </div>
 
       {/* Tab Content */}
-      {showContent()}
+      <div>
+        {showContent()}
+      </div>
     </div>
   );
 }

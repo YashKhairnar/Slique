@@ -32,9 +32,12 @@ export default async function ModelPage({
       </div>
 
       {/* Catalogue, reviews and Request Form */}
-      <div className="flex w-full h-fit justify-center items-start space-y-6 space-x-10 p-4">
-        <div className="flex flex-col w-4/6 items-start">
-          <Catalogue />
+      <div className="flex w-full justify-center items-start space-y-6 p-4">
+        {/* Left Side (Scrollable) */}
+        <div className="flex flex-col w-4/6 items-start overflow-y-scroll h-screen">
+          <div className="w-full">
+            <Catalogue />
+          </div>
           {/* Reviews Section */}
           <div className="flex flex-col items-start w-full">
             <div className="w-full space-y-2">
@@ -46,9 +49,13 @@ export default async function ModelPage({
               </div>
             </div>
           </div>
+        </div>     
+        {/* Right Side (Sticky Request Form) */}
+        <div className="w-2/6 sticky top-4">
+          <RequestForm />
         </div>
-        <RequestForm />
       </div>
+
     </div>
   );
 }

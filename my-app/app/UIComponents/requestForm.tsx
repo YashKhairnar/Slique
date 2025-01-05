@@ -38,7 +38,7 @@ export default function RequestForm(){
     };
 
     return(
-        <div id="form" className="w-2/6 h-full p-4 m-4 flex flex-col items-center overflow-y-scroll">
+        <div id="form" className="w-full h-full p-4 m-4 flex flex-col items-center">
           {/* slider for usage */}
           <div className="w-full">
                 <div className="p-2 flex flex-col items-start justify-center gap-4">
