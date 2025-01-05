@@ -52,7 +52,7 @@ export default async function ModelPage({
         </div>     
         {/* Right Side (Sticky Request Form) */}
         <div className="w-2/6 sticky top-4">
-          <RequestForm />
+          <RequestForm/>
         </div>
       </div>
 
