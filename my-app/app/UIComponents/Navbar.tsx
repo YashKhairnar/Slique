@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import LoginBox from './LoginBox';
+import { useRouter } from 'next/navigation';
 
 
 export default function Navbar() {
-  
+  const router= useRouter()
 
   return (
     <nav className="border-b sticky top-0 bg-white z-50">
@@ -17,7 +18,7 @@ export default function Navbar() {
             <a href="/" className='text-sm'>Message</a>
           </div>
           <div>
-            <button className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-md font-bold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground px-4 py-2'>Login</button>
+            <button onClick={()=>router.push('/login')} className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-md font-bold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground px-4 py-2'>Login</button>
           </div>
 
       </div>
