@@ -1,14 +1,14 @@
 'use client';
 import { useState } from 'react';
 import BasicInfo from "@/app/signup/modelregister/BasicInfo";
-import AgencyVisa from "@/app/signup/modelregister/Agencyvisa";
+import AgencyVisa from "@/app/signup/modelregister/AgencyVisa";
 import ModelInfo from "@/app/signup/modelregister/ModelInfo";
 import PricingPage from "@/app/signup/modelregister/Pricing";
 import Mediaregister from "@/app/signup/modelregister/Mediaregister";
 import WorkHistory from "@/app/signup/modelregister/WorkHistory";
 import EducationForm from '../signup/modelregister/Education';
 import SkillsForm from '@/app/signup/modelregister/Skills'; // Dynamically import components
-import navigationbut from '@/app/UIComponents/navigationbut';
+
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);
 

@@ -1,6 +1,7 @@
 'use client';
 import Navbar from '@/app/UIComponents/Navbar';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Sidebar from '../UIComponents/registerbar';
 
 export default function JobDescription() {
     const searchParams = useSearchParams()
@@ -10,7 +11,7 @@ export default function JobDescription() {
   return (
     <>
     <Navbar/>
-    
+    <Sidebar/>
     </>
   );
 }

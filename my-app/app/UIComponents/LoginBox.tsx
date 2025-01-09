@@ -1,8 +1,7 @@
 'use client'
 import Link from 'next/link';
 import { X } from 'lucide-react';
-import { useRecoilState } from 'recoil';
-import { isLogin } from '../atom';
+
 
 export default function LoginBox(){
 
