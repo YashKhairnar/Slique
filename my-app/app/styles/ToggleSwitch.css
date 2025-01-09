@@ -1,0 +1,33 @@
+/* Toggle Switch CSS */
+.toggle-switch {
+    display: flex;
+    justify-content: start;
+    border: 5px solid #f3f4f6; /* Gray-300 */
+    background-color: #f3f4f6; /* Gray-100 */
+    border-radius: 0.375rem; /* Rounded */
+    overflow: hidden;
+    width: fit-content;
+  }
+  
+  .toggle-option {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6b7280; /* Gray-500 */
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    transition: all 0.3s ease;
+  }
+  
+  .toggle-option.active {
+    background-color: #ffffff; /* Blue-600 */
+    color: #000000; /* White */
+  }
+  
+  .toggle-option:hover {
+    background-color: #000000; /* Light blue hover */
+    color: #fffefe; /* Dark Blue */
+    
+  }
+  
