@@ -21,7 +21,7 @@ export default function DropDown({ metadata }) {
   };
 
   return (
-    <div className="relative w-[300px] border border-gray-300 rounded-md p-2 m-6 flex justify-between cursor-pointer">
+    <div className="relative w-full border border-gray-300 rounded-md p-2 m-6 flex justify-between cursor-pointer">
         <h2 className="absolute left-3 -top-3 bg-white px-1 text-sm">{metadata.title}</h2>
          {/* Display selected options */}
          <div className="flex flex-wrap max-h-20 overflow-y-auto" style={{ scrollbarWidth: "thin", scrollbarColor: "#CBD5E0 #F7FAFC" }}>

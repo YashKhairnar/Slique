@@ -5,13 +5,6 @@ import { useRecoilState } from 'recoil';
 import { isLogin } from '../atom';
 
 export default function LoginBox(){
-    const [state,fn] = useRecoilState(isLogin)
-
-    const handleClose = () =>{
-        if ( state ){
-            fn(!state)
-        }
-    }
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -22,7 +15,7 @@ export default function LoginBox(){
                         <h2 className="text-lg font-semibold">Login</h2>
                         <span className="text-sm text-gray-500">Please enter your credentials</span>
                         <button className="p-1 hover:bg-gray-100 rounded-full">
-                            <X onClick={handleClose}className="w-5 h-5"/>
+                            <X className="w-5 h-5"/>
                         </button>
                     </div>
                     <input type="email" placeholder="email" className="m-2 p-2 w-full border rounded-lg"/>

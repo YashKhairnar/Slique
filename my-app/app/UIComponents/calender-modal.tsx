@@ -84,7 +84,7 @@ export function CalendarModal({
                 onClose();
               }
             }}
-            className="w-full"
+            className="w-full bg-black text-white"
           >
             Select
           </Button>

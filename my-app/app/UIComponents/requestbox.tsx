@@ -6,7 +6,7 @@ export default function ReqBox(){
       document.getElementById('form')?.scrollIntoView({behavior:'smooth'})
     }
     return(
-        <div className="flex flex-col w-2/6 m-4 p-4 justify-center">
+        <div className="flex flex-col w-2/6 p-4 m-4 justify-center">
             <div className="flex flex-col justify-start border rounded-md p-4">
                 <span className="p-2 text-2xl text-black font-bold">Like or DM the model for proposing your contract</span>
                 <div className="flex w-full justify-around p-4 space-x-1">
