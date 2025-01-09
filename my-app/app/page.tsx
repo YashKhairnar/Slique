@@ -3,7 +3,6 @@ import ModelCard from "./UIComponents/modelCard";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
-import { RecoilRoot } from "recoil";
 
 
 const models = [
@@ -105,7 +104,7 @@ const models = [
   export default function ModelList() {
    
     return (
-    <RecoilRoot>
+
       <>
        <Navbar/>
        <FilterBar/>
@@ -141,6 +140,5 @@ const models = [
          </div>
 
     </>    
-    </RecoilRoot>
     );
   }
