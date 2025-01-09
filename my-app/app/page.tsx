@@ -1,3 +1,4 @@
+'use client'
 import ModelCard from "./UIComponents/modelCard";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
@@ -103,7 +104,11 @@ const models = [
   export default function ModelList() {
    
     return (
-    <>
+<<<<<<< HEAD
+
+=======
+>>>>>>> 3128b68c193c535b70ec17633cb2457ae70cc404
+      <>
        <Navbar/>
        <FilterBar/>
        <VerticalNavbar/>
@@ -137,7 +142,6 @@ const models = [
            </div>
          </div>
 
-         
-    </>
+    </>    
     );
   }

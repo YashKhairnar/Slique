@@ -20,13 +20,13 @@ export default function Catalogue() {
     switch (activeTab) {
       case "Portfolio":
         return (
-          <div className="overflow-y-scroll space-y-4 ">
+          <div className="overflow-y-scroll space-y-4 w-full">
             {PortfolioImages.map((image, index) => (
               <img
                 key={index}
                 src={image}
                 alt={`Snapshot ${index + 1}`}
-                className="w-full rounded-md"
+                className="w-full"
               />
             ))}
           </div>
@@ -43,14 +43,14 @@ export default function Catalogue() {
   };
 
   return (
-    <div className="w-4/6 h-[500px] p-4 m-4 flex flex-col overflow-y-scroll">
+    <div className="relative w-full h-[500px] m-4 flex flex-col overflow-y-scroll">
       {/* Tabs Navigation */}
-      <div className="flex justify-between p-1">
+      <div className="sticky top-0 bg-white flex justify-between p-1 w-full">
         {tabs.map((tab) => (
           <button
             key={tab}
             className={`p-2 m-2 ${
-              activeTab === tab ? "border-b-4 border-[#C8AE7E]" : ""
+              activeTab === tab ? "border-b-4 border-black" : ""
             }`}
             onClick={() => setActiveTab(tab)} // Update the active tab
           >
@@ -60,10 +60,9 @@ export default function Catalogue() {
       </div>
 
       {/* Tab Content */}
-      <div id="tabsection">
+      <div>
         {showContent()}
       </div>
-
     </div>
   );
 }
