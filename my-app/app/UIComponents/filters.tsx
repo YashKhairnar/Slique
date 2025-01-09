@@ -1,4 +1,3 @@
-import React from "react";
 import BudgetSlider from "./Budgetslider";
 import ShootingHoursSlider from "./shootingHoursSlider";
 
