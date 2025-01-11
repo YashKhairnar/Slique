@@ -20,7 +20,7 @@ export default function Register() {
           {/* Registration Options */}
           <div className="space-y-4 mb-6">
             <button
-              className="w-full py-3 bg-[#C8AE7E] text-white rounded-md hover:bg-[#b9986e] transition"
+              className="w-full py-3 bg-black text-white py-3 rounded-md hover:bg-[#00FFFF] hover:text-black transition"
             //   onClick={() => console.log("Register as Model")}
             >
               <Link href='/signup/model'>Register as Model</Link>
@@ -28,7 +28,7 @@ export default function Register() {
 
             
             <button
-              className="w-full py-3 bg-[#C8AE7E] text-white rounded-md hover:bg-[#b9986e] transition"
+              className="w-full py-3 bg-black text-white py-3 rounded-md hover:bg-[#00FFFF] hover:text-black transition"
             //   onClick={() => console.log("Register as Client")}
             >
               <Link href='/signup/client'>Register as Client</Link>

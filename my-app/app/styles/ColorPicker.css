@@ -1,0 +1,47 @@
+/* Hide the default radio button */
+input[type="radio"].hidden-radio {
+    display: none;
+  }
+  
+  /* Style the custom radio button circle */
+  .color-circle {
+    width: 30px; /* Size of the circle */
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+  
+  /* Add hover effect */
+  .color-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Style the selected color circle */
+  input[type="radio"]:checked + .color-circle {
+    border-color: #000; /* Darker border when selected */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); /* Highlight selected circle */
+  }
+  
+  /* Optional: Add a label when selected */
+  input[type="radio"]:checked + .color-circle::after {
+    content: '✔'; /* Checkmark symbol */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    color: white;
+  }
+  
+  /* Style for the color label */
+  .color-label {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 5px;
+  }
+  

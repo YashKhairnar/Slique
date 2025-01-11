@@ -1,12 +1,15 @@
 import Navbar from "@/app/UIComponents/Navbar"
+import Sidebar from "@/app/UIComponents/registerbar"
 
 export default function Signup(){
     return (
-        <div className="flex flex-col h-screen">
-            <Navbar/>
-            <div className="m-4">
-                Welcome to the model registration page
-            </div>
-        </div>
+        <>
+<Navbar/>
+
+<div className="flex">  
+  <Sidebar />  
+
+</div>
+</>
     )
 }

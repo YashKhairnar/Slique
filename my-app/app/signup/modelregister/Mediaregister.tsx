@@ -1,0 +1,223 @@
+import React, { useState } from 'react';
+import '@/app/styles/ToggleSwitch.css'; // Assuming you have a CSS file for styling
+
+const MediaRegistration = () => {
+  const [mainImageMode, setMainImageMode] = useState('direct');
+  const [detailedImageMode, setDetailedImageMode] = useState('direct');
+  const [videoMode, setVideoMode] = useState('direct');
+  const [mainImage, setMainImage] = useState(null);
+  const [detailedImages, setDetailedImages] = useState([]);
+  const [videos, setVideos] = useState([]);
+  const [videoURLs, setVideoURLs] = useState(['']);
+
+  const handleMainImageUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setMainImage(URL.createObjectURL(file)); // Mock image preview
+    }
+  };
+
+  const handleDetailedImageUpload = (event) => {
+    const files = Array.from(event.target.files);
+    if (files.length > 0) {
+      const newImages = files.map((file) => URL.createObjectURL(file)); // Mock image preview
+      setDetailedImages((prev) => [...prev, ...newImages].slice(0, 10));
+    }
+  };
+
+  const handleVideoUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setVideos((prev) => [...prev, URL.createObjectURL(file)].slice(0, 3)); // Mock video preview
+    }
+  };
+
+  const handleAddURLField = () => {
+    if (videoURLs.length < 3) {
+      setVideoURLs((prev) => [...prev, '']);
+    }
+  };
+
+  const handleURLChange = (index, value) => {
+    const updatedURLs = [...videoURLs];
+    updatedURLs[index] = value;
+    setVideoURLs(updatedURLs);
+  };
+
+  const handleURLSubmit = (index) => {
+    const url = videoURLs[index];
+    if (url && !videos.includes(url)) {
+      setVideos((prev) => [...prev, url].slice(0, 3));
+    }
+  };
+
+  const ToggleSwitch = ({ mode, setMode }) => (
+    <div className="toggle-switch">
+      <button
+        className={`toggle-option ${mode === 'direct' ? 'active' : ''}`}
+        onClick={() => setMode('direct')}
+      >
+        Direct Upload
+      </button>
+      <button
+        className={`toggle-option ${mode === 'cloud' ? 'active' : ''}`}
+        onClick={() => setMode('cloud')}
+      >
+        Cloud
+      </button>
+    </div>
+  );
+
+  return (
+    <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg">
+      <h1 className="text-2xl font-bold mb-4">Media Registration</h1>
+      <p className="mb-6">Please register images and videos to be used in your model profile.</p>
+
+      {/* Main Image Registration */}
+      <div className="mb-6">
+        <h2 className="font-semibold mb-2">Main Image Registration (Required)</h2>
+        <span className="text-sm text-gray-600">{mainImage ? "1/1" : "0/1"}</span>
+        <ToggleSwitch mode={mainImageMode} setMode={setMainImageMode} />
+        {mainImageMode === 'direct' ? (
+          <div>
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              id="mainImageUpload"
+              onChange={handleMainImageUpload}
+            />
+            <label
+              htmlFor="mainImageUpload"
+              className="border-2 border-dashed border-gray-400 h-32 w-full mt-2 flex items-center justify-center cursor-pointer"
+            >
+              {mainImage ? (
+                <img src={mainImage} alt="Main" className="h-full" />
+              ) : (
+                <p className="text-gray-400">600px or larger (3:4)</p>
+              )}
+            </label>
+          </div>
+        ) : (
+          <div className="mt-2">
+            <input
+              type="text"
+              placeholder="Enter image URL"
+              className="border p-2 w-full rounded"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Detailed Image Registration */}
+      <div className="mb-6">
+        <h2 className="font-semibold mb-2">Detailed Image Registration (1 Required)</h2>
+        <span className="text-sm text-gray-600">{detailedImages.length}/10</span>
+        <ToggleSwitch mode={detailedImageMode} setMode={setDetailedImageMode} />
+        {detailedImageMode === 'direct' ? (
+          <div>
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              id="detailedImageUpload"
+              multiple
+              onChange={handleDetailedImageUpload}
+            />
+            <label
+              htmlFor="detailedImageUpload"
+              className="border-2 border-dashed border-gray-400 h-32 w-full mt-2 flex items-center justify-center cursor-pointer"
+            >
+              {detailedImages.length > 0 ? (
+                <div className="flex space-x-2 overflow-x-auto">
+                  {detailedImages.map((image, index) => (
+                    <img key={index} src={image} alt={`Detailed ${index}`} className="h-24" />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-400">600px or larger (3:4)</p>
+              )}
+            </label>
+          </div>
+        ) : (
+          <div className="mt-2">
+            <input
+              type="text"
+              placeholder="Enter image URL"
+              className="border p-2 w-full rounded"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Video Registration */}
+      <div className="mb-6">
+        <h2 className="font-semibold mb-2">Video Registration</h2>
+        <span className="text-sm text-gray-600">{videos.length}/3</span>
+        <ToggleSwitch mode={videoMode} setMode={setVideoMode} />
+        {videoMode === 'direct' ? (
+          <div>
+            <input
+              type="file"
+              accept="video/*"
+              className="hidden"
+              id="videoUpload"
+              onChange={handleVideoUpload}
+            />
+            <label
+              htmlFor="videoUpload"
+              className="border-2 border-dashed border-gray-400 h-32 w-full mt-2 flex items-center justify-center cursor-pointer"
+            >
+              <p className="text-gray-400">Drag and drop a video file or click to upload</p>
+            </label>
+          </div>
+        ) : (
+          <div className="mt-2">
+            {videoURLs.map((url, index) => (
+              <div key={index} className="flex items-center mt-2">
+                <input
+                  type="text"
+                  placeholder="Enter video URL"
+                  value={url}
+                  className="border p-2 w-full rounded mr-2"
+                  onChange={(e) => handleURLChange(index, e.target.value)}
+                />
+                <button
+                  className="px-4 py-2 bg-blue-600 text-white rounded"
+                  onClick={() => handleURLSubmit(index)}
+                >
+                  Add
+                </button>
+              </div>
+            ))}
+            {videoURLs.length < 3 && (
+              <button
+                className="mt-2 px-4 py-2 bg-green-600 text-white rounded"
+                onClick={handleAddURLField}
+              >
+                Add More URLs
+              </button>
+            )}
+          </div>
+        )}
+        <div className="mt-4">
+          {videos.map((video, index) => (
+            <div key={index} className="mb-2">
+              <video src={video} controls className="w-full h-32" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex justify-between">
+        <button className="px-4 py-2 bg-gray-200 rounded">Previous</button>
+        <div>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded mr-2">Save</button>
+          <button className="px-4 py-2 bg-purple-600 text-white rounded">Next</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MediaRegistration;
