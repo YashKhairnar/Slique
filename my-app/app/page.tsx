@@ -3,7 +3,6 @@ import ModelCard from "./UIComponents/modelCard";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
-import { RecoilRoot } from "recoil";
 
 
 const models = [

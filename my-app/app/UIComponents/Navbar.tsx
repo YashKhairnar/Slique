@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 
 export default function Navbar() {
+  const router= useRouter()
 
   return (
     <nav className="border-b sticky top-0 bg-white z-50 ">
