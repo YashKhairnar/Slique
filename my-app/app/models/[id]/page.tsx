@@ -16,9 +16,7 @@ export default async function ModelPage({
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5">
       {/* Navbar */}
-      <div className="sticky top-0 z-10 bg-white">
-        <Navbar/>
-      </div>
+      <Navbar/>
 
       {/* Form Details */}
       <div className="flex flex-col lg:flex-row justify-center items-start space-y-6 lg:space-y-0 lg:space-x-6">

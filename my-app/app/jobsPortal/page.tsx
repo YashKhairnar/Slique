@@ -24,9 +24,9 @@ export default function JobPortal(){
         <div className="flex flex-col h-screen">
             <NavBar/>
             <JobNavBar/>
-            <VerticalNavbar/>
             <h1 className="px-4 font-bold text-2xl m-4">Jobs you might like</h1>
-            <div className="flex flex-col justify-start">
+            <div className="flex flex-col justify-start w-full">
+                <JobCard post={post}/>
                 <JobCard post={post}/>
                 <JobCard post={post}/>
             </div>
