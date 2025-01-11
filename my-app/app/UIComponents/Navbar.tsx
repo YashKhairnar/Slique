@@ -15,7 +15,7 @@ export default function Navbar() {
             <Link href="/quotation" className='text-sm'>Request a Quote</Link>
             <a href="/jobsPortal" className='text-sm'>Casting Place</a>
             <a href="/" className=' text-sm'>Community</a>
-            <a href="/" className='text-sm'>Message</a>
+            <a href="/message" className='text-sm'>Message</a>
           </div>
           <div>
             <button onClick={()=>router.push('/login')} className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-md font-bold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground px-4 py-2'>Login</button>
