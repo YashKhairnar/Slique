@@ -15,7 +15,12 @@ export default async function Navbar() {
             <a href="/" className=' text-sm'>Community</a>
             <a href="/message" className='text-sm'>Message</a>
           </div>
-          <Link href={'/login'}><button className='border rounded-md bg-black text-white px-4 py-2'>Login</button></Link>
+          {!session?.user ? (
+            <Link href={'/login'}><button className='border rounded-md bg-black text-white px-4 py-2'>Login</button></Link>
+            ):(
+            <span>avatar</span>
+            )
+          }
       </div>
     </nav>
   );
