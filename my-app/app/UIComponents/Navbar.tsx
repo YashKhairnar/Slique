@@ -1,14 +1,10 @@
-'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import {auth} from "@/app/auth"
 
+export default async function Navbar() {
+  const session = await auth()
 
-export default function Navbar() {
-<<<<<<< HEAD
-
-=======
-  const Router = useRouter()
->>>>>>> d63c836246244fd1a8bb931cff673198ddff4ec6
+  if ( !session?.user ) return null
   return (
     <nav className="border-b sticky top-0 bg-white z-50 ">
       <div className='px-4 py-3 flex items-center justify-between'>
@@ -19,7 +15,7 @@ export default function Navbar() {
             <a href="/" className=' text-sm'>Community</a>
             <a href="/message" className='text-sm'>Message</a>
           </div>
-          <button onClick={()=>(Router.push('/login'))}className='border rounded-md bg-black text-white px-4 py-2'>Login</button>
+          <Link href={'/login'}><button className='border rounded-md bg-black text-white px-4 py-2'>Login</button></Link>
       </div>
     </nav>
   );
