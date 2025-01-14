@@ -1,5 +1,4 @@
-'use client';
-import Link from 'next/link';
+'use client'
 import { FaSearch } from "react-icons/fa";
 import { useState } from 'react';
 import Calender from './datepicker';

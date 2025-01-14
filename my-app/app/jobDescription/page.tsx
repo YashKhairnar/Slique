@@ -1,4 +1,3 @@
-'use client';
 import Navbar from '@/app/UIComponents/Navbar';
 import { useSearchParams } from 'next/navigation';
 import { Button } from "@/components/ui/button"
@@ -6,7 +5,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from '@nextui-org/avatar'
 import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucide-react'
-import {useRouter} from 'next/navigation'
 import {useState} from 'react'
 import Link from 'next/link';
 
@@ -14,8 +12,7 @@ export default function JobDescription() {
     const searchParams = useSearchParams()
  
     const id = searchParams.get('id')
-    const router = useRouter()
-const [isLiked, setIsLiked] = useState(false)
+    const [isLiked, setIsLiked] = useState(false)
 
   return (
     <>

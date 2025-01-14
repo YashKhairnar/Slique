@@ -1,4 +1,3 @@
-'use client'
 import ModelCard from "./UIComponents/modelCard";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
