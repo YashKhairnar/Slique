@@ -1,9 +1,8 @@
 import Link from "next/link";
 import {auth} from "../auth"
-import { signOut } from '../auth';
-import { Avatar } from '@nextui-org/avatar';
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
+import { signOutFunc } from "../utility/signOutFun";
 
 export default async function Navbar() {
   const session = await auth()
@@ -31,12 +30,7 @@ export default async function Navbar() {
                   <CiHeart size={24} />
                 </button>
 
-                <div onClick={async()=>{
-                  "use server"
-                  await signOut()
-                  }} role="button"
-                  tabIndex={0}
-                  className="bg-black text-white text-xl border rounded-full w-[40px] h-[40px] flex items-center justify-center cursor-pointer">{session.user.name[0]}</div>
+                <div onClick={signOutFunc} className='bg-black text-white text-xl border rounded-full w-[40px] h-[40px] text-center align-center'>{session.user.name[0]}</div>
               </div>
             )
           }
