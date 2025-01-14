@@ -1,7 +1,5 @@
-'use client'
 import JobCard from "@/app/UIComponents/jobcard"
 import NavBar from "../UIComponents/Navbar";
-import VerticalNavbar from "../UIComponents/verticalNavbar";
 import JobNavBar from "../UIComponents/jobNavbar";
 
 const post: CastingPost = {

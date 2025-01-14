@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from "react";
 import FilterComponent from "./filters";
 import QuestionBox from "./QuestionBox";
