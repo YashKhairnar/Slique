@@ -5,20 +5,12 @@ import { signInWithGoogle } from "../utility/signFun";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+
 export default function Register() {
+
   const router =  useRouter()
+
   const [userData, setUserData] = useState({
-    // id: '',
-    // name: '',
-    // email: '',
-    // emailVerified: null,
-    // password: '',
-    // image: '',
-    // accounts: [],
-    // sessions: [],
-    // Authenticator: [],
-    // createdAt: new Date().toISOString(),
-    // updatedAt: new Date().toISOString(),
     email: '',
     password: '',
   });
@@ -30,6 +22,7 @@ export default function Register() {
     });
   };
 
+  console.log("SEnding data: ",userData)
   // Using standard event handler without async/await
   const handleSubmit = async(e) => {
     e.preventDefault();
@@ -42,11 +35,10 @@ export default function Register() {
         },
         body: JSON.stringify(userData),
       });
-
-      const data = await response.json();
+    
 
       if (!response.ok) {
-        throw new Error(data.message || 'Signup failed');
+        throw new Error('Signup failed');
       }
 
       // Success
