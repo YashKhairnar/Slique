@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';  // Add useState and useEffect
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { signOutFunc } from "../utility/signOutFun";
-import { signOut } from "../auth";
+
 
 // Create a separate function to fetch the session
 async function getServerSession() {

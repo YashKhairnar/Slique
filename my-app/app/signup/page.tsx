@@ -3,22 +3,24 @@ import { useState } from "react";
 import Navbar from "../UIComponents/Navbar";
 import { signInWithGoogle } from "../utility/signFun";
 import Link from "next/link";
-
+import { useRouter } from "next/navigation";
 
 export default function Register() {
-
+  const router =  useRouter()
   const [userData, setUserData] = useState({
-    id: '',
-    name: '',
+    // id: '',
+    // name: '',
+    // email: '',
+    // emailVerified: null,
+    // password: '',
+    // image: '',
+    // accounts: [],
+    // sessions: [],
+    // Authenticator: [],
+    // createdAt: new Date().toISOString(),
+    // updatedAt: new Date().toISOString(),
     email: '',
-    emailVerified: null,
     password: '',
-    image: '',
-    accounts: [],
-    sessions: [],
-    Authenticator: [],
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
   });
 
   const handleChange = (e) => {
@@ -29,35 +31,30 @@ export default function Register() {
   };
 
   // Using standard event handler without async/await
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
-    
-    // Create form data
-    const formData = new FormData();
-    Object.keys(userData).forEach(key => {
-      formData.append(key, userData[key]);
-    });
+  
+    try {
+      const response = await fetch('/api/signup_api', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData),
+      });
 
-    // Using the fetch API without async/await
-    fetch('/api/signup', {
-      method: 'POST',
-      body: JSON.stringify(userData),
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    })
-    .then((response) => {
-      if (response.ok) {
-        alert('User signed up successfully!');
-       
-      } else {
-        throw new Error('Signup failed');
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Signup failed');
       }
-    })
-    .catch((error) => {
-      console.error('Error:', error);
-      alert('Signup failed');
-    });
+
+      // Success
+      alert('User signed up successfully!');
+      router.push('/login');
+    } catch (error) {
+      console.error(error)
+    } 
   };
 
   return (
@@ -70,8 +67,9 @@ export default function Register() {
             <p className="text-sm text-gray-700">Join Glück and start your journey with us!</p>
           </div>
           
+          {/* email and password form */}
           <div className="space-y-4 mb-6">
-            <form className="space-y-4" method="POST" onSubmit={handleSubmit}>
+            <form className="space-y-4"  onSubmit={handleSubmit}>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                   Email Address
@@ -116,6 +114,7 @@ export default function Register() {
               </div>
             </div>
 
+            {/* socials */}
             <div className="flex flex-col space-y-4">
               <form action={signInWithGoogle}>
                 <button 
