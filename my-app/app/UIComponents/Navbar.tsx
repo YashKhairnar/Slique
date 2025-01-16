@@ -1,36 +1,15 @@
 'use client';  // Add this since we're using client-side interactivity
 
 import Link from "next/link";
-import { useEffect, useState } from 'react';  // Add useState and useEffect
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
-import { signOutFunc } from "../utility/signOutFun";
-
-
-// Create a separate function to fetch the session
-async function getServerSession() {
-  try {
-    const response = await fetch('/api/auth/session');
-    return response.json();
-  } catch (error) {
-    console.error('Error fetching session:', error);
-    return null;
-  }
-}
+import { signOut, useSession} from "next-auth/react";
 
 export default function Navbar() {
-  const [session, setSession] = useState(null);
 
-  // Fetch session when component mounts
-  useEffect(() => {
-    const fetchSession = async () => {
-      const sessionData = await getServerSession();
-      setSession(sessionData);
-    };
+  const {data:session} = useSession()
 
-    fetchSession();
-  }, []);
-
+  
   return (
     <nav className="border-b sticky top-0 bg-white z-50 ">
       <div className='px-4 py-3 flex items-center justify-between'>
@@ -58,14 +37,13 @@ export default function Navbar() {
               <CiHeart size={24} />
             </button>
 
-            <form action={signOutFunc}>
+            
             <button 
-              onClick={signOutFunc}
+              onClick={()=>signOut()}
               className='bg-black text-white text-xl border rounded-full w-[40px] h-[40px] flex items-center justify-center'
             >
               {session.user.name?.[0] || ''}
             </button>
-            </form>
           </div>
         )}
       </div>

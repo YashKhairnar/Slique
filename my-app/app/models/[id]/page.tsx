@@ -5,6 +5,7 @@ import RequestForm from "@/app/UIComponents/requestForm";
 import Catalogue from "@/app/UIComponents/catalogue";
 import MessageCard from "@/app/UIComponents/reviewCard";
 import Navbar from "@/app/UIComponents/Navbar";
+import { SessionProvider } from "next-auth/react";
 
 export default async function ModelPage({
   params,
@@ -16,7 +17,9 @@ export default async function ModelPage({
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5">
       {/* Navbar */}
-      <Navbar/>
+      <SessionProvider>
+              <Navbar/>
+      </SessionProvider>
 
       {/* Form Details */}
       <div className="flex flex-col lg:flex-row justify-center items-start space-y-6 lg:space-y-0 lg:space-x-6">
