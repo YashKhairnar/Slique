@@ -1,89 +1,72 @@
-// https://nextjs.org/docs/pages/building-your-application/routing/api-routes
-
-// model User {
-//     id            String          @id @default(cuid())
-//     name          String?
-//     email         String          @unique
-//     emailVerified DateTime?
-//     password      String
-//     createdAt DateTime @default(now())
-//     updatedAt DateTime @updatedAt
-//   }
-
-
 import { PrismaClient } from "@prisma/client";
 import { NextResponse } from "next/server";
-import {z} from 'zod';
-// import {hash} from 'bcrypt';
+import { z } from "zod";
+import { hash } from "bcrypt";
 
-const prisma = new PrismaClient()
+const prisma = new PrismaClient();
 
-//validate against this schema
-const userSchema = z.object({
-//    name:z.string().optional(),
-   email:z.string().email(),
-   password:z.string().min(6),
+// Schema validation for user input
+const userSchema = z
+  .object({
+    email: z.string().email(),
+    password: z.string().min(6),
+  })
+  .strict();
 
-}).strict()
+export async function POST(req: Request) {
+  console.log("API route hit");
 
+  try {
+    // 1. Parse the request body
+    const body = await req.json();
+    console.log("Received body:", body);
 
-export async function POST(
-    req: Request
-){
-    console.log('API route hit'); // Confirm the API is being called
-    try{
-        //1. get the request body ( formdata here)
-        console.log('Parsing request body');
-        const body = await req.json()
-        console.log('Received body:', body); // Check what data is received
-        
-        //2 validate the input
-        const {email, password} = userSchema.parse(body)
-        console.log('Validation passed'); // Confirm validation passes
-       
-       // 3. Check if user already exists
-       try {
-        console.log('Checking if user already exists');
-        const existingUser = await prisma.user.findUnique({
-            where: { email: email }
-        });
-        console.log('Existing user check done');
+    // 2. Validate the input against the schema
+    const { email, password } = userSchema.parse(body);
+    console.log("Validation passed");
 
-        if (existingUser) {
-            return NextResponse.json(
-                { message: "User already exists" },
-                { status: 400 }
-            )
-        }
-    } catch (error) {
-        console.error('Error during user existence check:', error);
-        throw new Error('Error during user existence check');
+    // 3. Check if the user already exists
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
+    });
+    console.log("Existing user check completed");
+
+    if (existingUser) {
+      return NextResponse.json(
+        { message: "User already exists" },
+        { status: 400 }
+      );
     }
 
-        //4. create new user
-        //const hashedPassword = await hash(password,10)
-        const newUser = await prisma.user.create({
-            data:{
-                email : email,
-                password : password
-            }
-        })
-        return NextResponse.json(
-            {
-                message:"User created successfully",
-                user: newUser
-            },
-            {status:201}
-        );
+    // 4. Hash the password and create a new user
+    const hashedPassword = await hash(password, 10);
+    const newUser = await prisma.user.create({
+      data: {
+        email,
+        password: hashedPassword,
+      },
+    });
 
-    }catch(error){
-        console.error('Backend error details:', error)
-        return new NextResponse(
-            JSON.stringify({ message: "Internal server error" }),
-            { 
-                status: 500,
-                headers: { 'Content-Type': 'application/json' }
-            }
-        )
-    }
+    // Exclude the password from the response
+    const { password: _, ...userWithoutPassword } = newUser;
+
+    return NextResponse.json(
+      {
+        message: "User created successfully",
+        user: userWithoutPassword,
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    console.error("Error occurred:", error);
+
+    // Error response
+    return NextResponse.json(
+      { message: "Internal server error" },
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  }
 }

@@ -1,9 +1,9 @@
 'use client'
 import { useState } from "react";
 import Navbar from "../UIComponents/Navbar";
-import { signInWithGoogle } from "../utility/signFun";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { SessionProvider, signIn } from "next-auth/react";
 
 
 export default function Register() {
@@ -22,8 +22,6 @@ export default function Register() {
     });
   };
 
-  console.log("SEnding data: ",userData)
-  // Using standard event handler without async/await
   const handleSubmit = async(e) => {
     e.preventDefault();
   
@@ -42,8 +40,10 @@ export default function Register() {
       }
 
       // Success
+      const res = await response.json()
       alert('User signed up successfully!');
       router.push('/login');
+
     } catch (error) {
       console.error(error)
     } 
@@ -51,7 +51,9 @@ export default function Register() {
 
   return (
     <div className="flex flex-col h-screen">
-      <Navbar />
+      <SessionProvider>
+              <Navbar/>
+      </SessionProvider>
       <div className="bg-[#f5f5f5] w-full flex flex-1 justify-center items-center flex-col">
         <div className="bg-[#E1E1E1] w-96 h-auto flex flex-col px-8 py-10 border border-black rounded-md shadow-lg">
           <div className="text-center mb-6">
@@ -108,9 +110,8 @@ export default function Register() {
 
             {/* socials */}
             <div className="flex flex-col space-y-4">
-              <form action={signInWithGoogle}>
-                <button 
-                  type="submit" 
+              <button 
+                  onClick={()=>signIn('google',{redirectTo:"/"})}
                   className="flex items-center justify-center w-full px-4 py-2 bg-white text-black rounded-lg hover:bg-gray-100 transition-colors"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 48 48">
@@ -120,20 +121,19 @@ export default function Register() {
                     <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path>
                   </svg>
                   <span className="px-2">Sign in with Google</span>
-                </button>
-              </form>
+              </button>
+          
 
-              <form action={signInWithGoogle}>
-                <button 
-                  type="submit" 
+    
+              <button 
+                  onClick={()=>signIn('kakao',{redirectTo:'/'})}
                   className="flex items-center justify-center w-full px-4 py-2 bg-white text-black rounded-lg hover:bg-gray-100 transition-colors"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 48 48">
                     <path fill="#FEE500" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path>
                   </svg>
                   <span className="px-2">Sign in with Kakao</span>
-                </button>
-              </form>
+              </button>
             </div>
           </div>
 
