@@ -7,7 +7,7 @@ import PricingPage from "@/app/signup/modelregister/Pricing";
 import Mediaregister from "@/app/signup/modelregister/Mediaregister";
 import WorkHistory from "@/app/signup/modelregister/WorkHistory";
 import EducationForm from '../signup/modelregister/Education';
-import SkillsForm from '@/app/signup/modelregister/Skills';
+import SkillsForm from '@/app/signup/modelregister/Skills'; // Dynamically import components
 
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);

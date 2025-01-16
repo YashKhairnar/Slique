@@ -1,5 +1,4 @@
-'use client'
-import { useRouter } from 'next/navigation'
+import Link from "next/link";
 
 type CastingPost = {
   id: number;
@@ -20,10 +19,9 @@ type JobCardProps = {
 };
 
 export default function JobCard({ post }: JobCardProps) {
-  const router = useRouter()
 
   return (
-    <div className="px-4 w-5/6 max-w-100 m-4">
+    <div className="px-4 m-4">
       <div className="border rounded-lg shadow-lg bg-white overflow-hidden">
         {/* Header */}
         <div className="text-black px-6 py-4">
@@ -65,11 +63,12 @@ export default function JobCard({ post }: JobCardProps) {
 
         {/* Footer */}
         <div className="px-6 py-4 border-t bg-gray-50 flex justify-end items-center">
+          <Link href={`/jobDescription/${post.id}`}>
           <button
-            className="px-6 py-2 rounded-lg bg-[#62fa6a] font-bold text-black transition-all"
-            onClick={() => router.push(`/jobDescription?id=${post.id}`)}>
+            className="px-6 py-2 rounded-lg bg-gray-200 font-bold text-black transition-all">
             Register you interest
           </button>
+          </Link>
         </div>
       </div>
     </div>

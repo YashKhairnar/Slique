@@ -1,3 +1,4 @@
+'use client'
 import React, { useState } from "react";
 import "../styles/sliderStyles.css";
 import { FaCalendarAlt } from 'react-icons/fa'; // Import calendar icon

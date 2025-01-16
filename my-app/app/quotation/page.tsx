@@ -1,4 +1,3 @@
-'use client';
 import React from 'react';
 import Navbar from "../UIComponents/Navbar";
 import VerticalNavbar from "../UIComponents/verticalNavbar";
@@ -10,6 +9,8 @@ const QuotationPage = () => {
     <>
       <Navbar />
       <VerticalNavbar />
+      <FilterBar />
+
       <QuotationBox/>
       </>
       
