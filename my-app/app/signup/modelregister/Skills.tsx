@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const SkillsForm = () => {
+const SkillsForm = ({ onNext, onPrevious, onSave }) => {
   const [skills, setSkills] = useState(["", ""]);
 
   // Handle change in input fields
@@ -57,9 +57,9 @@ const SkillsForm = () => {
       <div className="flex items-center justify-between mt-6">
         <p className="text-gray-500">Skills: {skills.length}</p>
         <div className="flex gap-4">
-          <button className="px-4 py-2 bg-gray-200 rounded">Previous</button>
-          <button className="px-4 py-2 bg-gray-200 rounded">Save</button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded">Next</button>
+          <button className="px-4 py-2 bg-gray-200 rounded" onClick={onPrevious}>Previous</button>
+          <button className="px-4 py-2 bg-gray-200 rounded" onClick={onSave}>Save</button>
+          <button className="px-4 py-2 bg-blue-500 text-white rounded" onClick={onNext} >Next</button>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
-const EntertainmentExperience = () => {
+const EntertainmentExperience = ({ onNext, onPrevious, onSave }) => {
   const [experiences, setExperiences] = useState([{ id: 1, year: '' }]);
 
   const handleYearChange = (id, year) => {
@@ -105,12 +105,16 @@ const EntertainmentExperience = () => {
         + Add another position
       </button>
       <div className="flex justify-between mt-6">
-        <button className="px-4 py-2 bg-gray-200 rounded">Previous</button>
+        <button className="px-4 py-2 bg-gray-200 rounded"
+        onClick={onPrevious}>Previous</button>
         <div>
-          <button className="px-4 py-2 bg-blue-600 text-white rounded mr-2">
+          <button className="px-4 py-2 bg-blue-600 text-white rounded mr-2"
+          onClick={onSave}
+          >
             Save
           </button>
-          <button className="px-4 py-2 bg-purple-600 text-white rounded">
+          <button className="px-4 py-2 bg-purple-600 text-white rounded"onClick={onNext}>
+            
             Next
           </button>
         </div>

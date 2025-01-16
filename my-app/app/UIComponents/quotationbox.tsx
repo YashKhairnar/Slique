@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import "../styles/sliderStyles.css";
+import { FaCalendarAlt } from 'react-icons/fa'; // Import calendar icon
+import CustomDatePicker from '../UIComponents/CalendarSelect'; // Make sure the correct path is provided
+import QuotationSum from './QuotationSum';
 
 const ShootingForm = () => {
+  const [showShootingForm, setShowShootingForm] = useState(false);
+  const [selectedDate, setSelectedDate] = useState('');
+  const [showCustomDatePicker, setShowCustomDatePicker] = useState(false);
+
   const questions = [
     {
       type: "static",
@@ -68,7 +75,6 @@ const ShootingForm = () => {
     },
   ];
 
-  // Initialize default slider values based on `min` values
   const initialSliderValues = questions
     .filter((q) => q.type === "slider")
     .reduce((acc, q) => {
@@ -80,7 +86,6 @@ const ShootingForm = () => {
   const [chatLog, setChatLog] = useState([]);
   const [sliderValues, setSliderValues] = useState(initialSliderValues);
   const [selectedOptions, setSelectedOptions] = useState({});
-  const [selectedDate, setSelectedDate] = useState("");
 
   const handleNext = () => {
     const currentQuestion = questions[currentStep];
@@ -105,9 +110,7 @@ const ShootingForm = () => {
     const currentQuestion = questions[currentStep];
 
     if (currentQuestion.type === "slider") {
-      // Calculate the percentage of the current slider value
-      const percentage = ((sliderValues[currentQuestion.key] - currentQuestion.min) /
-        (currentQuestion.max - currentQuestion.min)) * 100;
+      const percentage = ((sliderValues[currentQuestion.key] - currentQuestion.min) / (currentQuestion.max - currentQuestion.min)) * 100;
 
       return (
         <div>
@@ -174,14 +177,29 @@ const ShootingForm = () => {
           <p className="text-sm font-normal text-gray-800 bg-[#f3f3f3] p-4 rounded-lg text-left inline-block">
             {currentQuestion.question}
           </p>
-          <div className="mt-4">
+          <div className="mt-4 flex items-center space-x-4">
             <input
-              type="date"
+              type="text"
               value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
+              readOnly
+              placeholder="Select a date"
               className="border border-gray-300 rounded-lg p-2 w-full"
             />
+            <button
+              onClick={() => setShowCustomDatePicker(true)} // Show the CustomDatePicker
+              className="p-2 bg-gray-200 rounded-lg text-gray-600"
+            >
+              <FaCalendarAlt /> {/* Calendar icon */}
+            </button>
           </div>
+
+          {showCustomDatePicker && (
+            <CustomDatePicker
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              closeDatePicker={() => setShowCustomDatePicker(false)}
+            />
+          )}
         </div>
       );
     }
@@ -191,28 +209,34 @@ const ShootingForm = () => {
 
   return (
     <div className="max-w-3xl mx-auto p-6 bg-white rounded-lg shadow-lg">
-      {/* Chat Log */}
-      <div className="mb-6 p-4 bg-white rounded-lg shadow-inner flex flex-col space-y-4">
-        {chatLog.map((log, index) => (
-          <div key={index}>
-            <div>
-              <p className="text-sm font-normal text-gray-800 bg-[#f3f3f3] p-4 rounded-lg text-left inline-block">
-                {log.question}
-              </p>
+      {/* Render only when there are questions left */}
+      {currentStep < questions.length && (
+        <div className="mb-6 p-4 bg-white rounded-lg shadow-inner flex flex-col space-y-4">
+          {/* Display chat log */}
+          {chatLog.map((log, index) => (
+            <div key={index}>
+              <div>
+                <p className="text-sm font-normal text-gray-800 bg-[#f3f3f3] p-4 rounded-lg text-left inline-block">
+                  {log.question}
+                </p>
+              </div>
+              <div className="mt-2 flex justify-end">
+                <p className="text-sm font-normal text-gray-800 bg-[#dbeafe] p-4 rounded-lg text-left inline-block">
+                  {log.answer}
+                </p>
+              </div>
             </div>
-            <div className="mt-2 flex justify-end">
-              <p className="text-sm font-normal text-gray-800 bg-[#dbeafe] p-4 rounded-lg text-left inline-block">
-                {log.answer}
-              </p>
-            </div>
-          </div>
-        ))}
-
-        {/* Render Current Question */}
-        {currentStep < questions.length && renderCurrentQuestion()}
-      </div>
-
-      {/* Next Button */}
+          ))}
+  
+          {/* Render the current question */}
+          {renderCurrentQuestion()}
+        </div>
+      )}
+  
+      {/* Render QuotationSum only when all questions are answered */}
+      {currentStep >= questions.length && <QuotationSum chatLog={chatLog} />}
+  
+      {/* Render Next button only when there are questions left */}
       {currentStep < questions.length && (
         <button
           onClick={handleNext}
@@ -221,15 +245,10 @@ const ShootingForm = () => {
           Next
         </button>
       )}
-
-      {/* Thank You Message */}
-      {currentStep >= questions.length && (
-        <p className="text-center text-lg font-medium text-gray-700">
-          Thank you for completing the form!
-        </p>
-      )}
     </div>
   );
+  
+
 };
 
 export default ShootingForm;

@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "@syncfusion/ej2-react-calendars": "^28.1.37",
+    "react-date-range": "^2.0.1",
+    "react-datepicker": "^7.6.0",
     "react-router-dom": "^7.1.1"
   }
 }

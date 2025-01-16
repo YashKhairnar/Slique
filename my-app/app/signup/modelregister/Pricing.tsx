@@ -1,11 +1,18 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
-export default function PricingPage() {
-  const [requests, setRequests] = useState([
-    { id: Date.now(), question: '', mcqOptions: [] },
-  ]);
+export default function PricingPage({ onNext, onPrevious, onSave }) {
+  const [requests, setRequests] = useState(() => {
+    // Load initial state from localStorage if available
+    const savedRequests = localStorage.getItem('pricingRequests');
+    return savedRequests ? JSON.parse(savedRequests) : [{ id: Date.now(), question: '', mcqOptions: [] }];
+  });
+
+  // Save state to localStorage whenever requests state changes
+  useEffect(() => {
+    localStorage.setItem('pricingRequests', JSON.stringify(requests));
+  }, [requests]);
 
   const handleAddRequest = () => {
     setRequests([
@@ -118,22 +125,19 @@ export default function PricingPage() {
             >
               <div className="flex justify-between items-center mb-2">
                 <label className="font-semibold">Q.</label>
-               
-
-<div>
-  <button
-    type="button"
-    onClick={() => handleDeleteRequest(request.id)}
-    className="text-red-500 hover:underline text-sm p-2"
-  >
-    <DeleteButton
-      width={16} // Adjust the width of the icon
-      height={16} // Adjust the height of the icon
-      color="red" // Set the color of the icon
-    />
-  </button>
-</div>
-
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteRequest(request.id)}
+                    className="text-red-500 hover:underline text-sm p-2"
+                  >
+                    <DeleteButton
+                      width={16}
+                      height={16}
+                      color="red"
+                    />
+                  </button>
+                </div>
               </div>
               <input
                 type="text"
@@ -162,19 +166,21 @@ export default function PricingPage() {
                       placeholder="Enter an option"
                       className="flex-1 border rounded p-2"
                     />
-<div>
-  <button
-    type="button"
-    onClick={() => handleDeleteMCQOption(request.id, option.id)}
-    className="ml-2 text-red-500 hover:underline p-2"
-  >
-    <DeleteButton
-      width={16} // Set the width of the SVG (adjust as needed)
-      height={16} // Set the height of the SVG (adjust as needed)
-      color="red" // Set the color of the SVG (optional, can be controlled via CSS)
-    />
-  </button>
-</div>
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleDeleteMCQOption(request.id, option.id)
+                        }
+                        className="ml-2 text-red-500 hover:underline p-2"
+                      >
+                        <DeleteButton
+                          width={16}
+                          height={16}
+                          color="red"
+                        />
+                      </button>
+                    </div>
                   </div>
                 ))}
                 <button
@@ -200,16 +206,11 @@ export default function PricingPage() {
         <p className="text-sm text-gray-500 mt-6">
           By preparing essential information and files that need to be received from the client before starting work, you can expedite the transaction as these requests will be automatically sent to the client immediately after payment.
         </p>
-        <p className="text-sm text-gray-500 mt-2">
-          These requests are only shown to clients who have completed payment, and the submitted answers can be viewed on the transaction screen.
-        </p>
-        <p className="text-sm text-gray-500 mt-2">
-          After payment, transactions from clients who have not responded to the requests will not proceed.
-        </p>
 
         {/* Buttons */}
         <div className="flex justify-between mt-6">
           <button
+            onClick={onPrevious}
             type="button"
             className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
           >
@@ -217,12 +218,14 @@ export default function PricingPage() {
           </button>
           <div className="flex gap-4">
             <button
+              onClick={onSave}
               type="submit"
               className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
             >
               Save
             </button>
             <button
+              onClick={onNext}
               type="button"
               className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
             >

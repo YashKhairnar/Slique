@@ -16,7 +16,7 @@ const colorOptions = [
   { label: 'Bold', value: '#fff5ee' },
 ];
 
-export default function ModelInfo() {
+export default function ModelInfo({ onNext, onPrevious, onSave }) {
   const [formData, setFormData] = useState({
     hairColor: "",
     eyeColor: "",
@@ -42,6 +42,7 @@ export default function ModelInfo() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(formData);
+    onNext(); // Call the onNext function after form submission
   };
 
   return (
@@ -88,7 +89,7 @@ export default function ModelInfo() {
 
         {/* Measurements */}
         <div className="grid grid-cols-2 gap-4">
-          {[ 
+          {[
             { label: "Height", name: "height", unit: "cm" },
             { label: "Bust", name: "bust", unit: "inch" },
             { label: "Waist", name: "waist", unit: "inch" },
@@ -154,34 +155,31 @@ export default function ModelInfo() {
         </div>
 
         {/* Buttons */}
-        <div className="flex justify-between mt-6">
+        <div className="flex justify-between mt-6 gap-4">
           <button
             type="button"
             className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+            onClick={onPrevious}
           >
             Previous
           </button>
-          <div className="flex gap-4">
-            <button
-              type="button"
-              className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-            >
-              Save
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
-            >
-              Next
-            </button>
+          <div className="space-x-4">
+          <button
+            type="button"
+            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+            onClick={() => onSave(formData)}
+          >
+            Save
+          </button>
+          <button
+            type="submit"
+            className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
+          >
+            Next
+          </button>
           </div>
         </div>
       </form>
     </div>
   );
 }
-
-
-
-
-

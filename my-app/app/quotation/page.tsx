@@ -10,8 +10,6 @@ const QuotationPage = () => {
     <>
       <Navbar />
       <VerticalNavbar />
-      <FilterBar />
-
       <QuotationBox/>
       </>
       

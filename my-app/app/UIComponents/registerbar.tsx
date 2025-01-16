@@ -1,28 +1,26 @@
 'use client';
 import { useState } from 'react';
 import BasicInfo from "@/app/signup/modelregister/BasicInfo";
-import AgencyVisa from "@/app/signup/modelregister/Agencyvisa";
+import AgencyVisa from "@/app/signup/modelregister/AgencyVisa";
 import ModelInfo from "@/app/signup/modelregister/ModelInfo";
 import PricingPage from "@/app/signup/modelregister/Pricing";
 import Mediaregister from "@/app/signup/modelregister/Mediaregister";
 import WorkHistory from "@/app/signup/modelregister/WorkHistory";
 import EducationForm from '../signup/modelregister/Education';
-import SkillsForm from '@/app/signup/modelregister/Skills'; // Dynamically import components
-import navigationbut from '@/app/UIComponents/navigationbut';
+import SkillsForm from '@/app/signup/modelregister/Skills';
+
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const menuItems = [
-    { label: 'Basic Information & Contact Information', component: <BasicInfo /> },
-    { label: 'Agency & Visa Information', component: <AgencyVisa /> },
-    { label: 'Model Information', component: <ModelInfo /> },
-    { label: 'Pricing and Basic questions', component: <PricingPage /> },
-    { label: 'Media Registration', component: <Mediaregister /> },
-    { label: 'Work History', component: <WorkHistory /> },
-    { label: 'Education', component: <EducationForm /> },
-    { label: 'Skills', component: <SkillsForm /> },
-    { label: 'Summary', component: <SkillsForm /> },
-    { label: 'Finalize', component: <SkillsForm /> },
+    { label: 'Basic Information & Contact Information', component: BasicInfo },
+    { label: 'Agency & Visa Information', component: AgencyVisa },
+    { label: 'Model Information', component: ModelInfo },
+    { label: 'Pricing and Basic questions', component: PricingPage },
+    { label: 'Media Registration', component: Mediaregister },
+    { label: 'Work History', component: WorkHistory },
+    { label: 'Education', component: EducationForm },
+    { label: 'Skills', component: SkillsForm },
   ];
 
   // Handle the next button click
@@ -38,6 +36,13 @@ export default function Sidebar() {
       setActiveIndex((prevIndex) => prevIndex - 1);
     }
   };
+
+  // Handle the save button (Example Logic)
+  const handleSave = () => {
+    console.log(`Saved data for step ${activeIndex + 1}`);
+  };
+
+  const ActiveComponent = menuItems[activeIndex].component;
 
   return (
     <div className="flex w-full min-h-screen">
@@ -71,11 +76,13 @@ export default function Sidebar() {
       {/* Main Content */}
       <div className="flex-grow flex flex-col items-center mt-[0.5%] mb-[0.5%] justify-between bg-gray-50">
         <div className="w-5/6 max-w-4xl px-6">
-          {/* Displaying active component */}
-          {menuItems[activeIndex].component}
+          {/* Render active component with props */}
+          <ActiveComponent
+            onNext={handleNext}
+            onPrevious={handlePrevious}
+            onSave={handleSave}
+          />
         </div>
-
-        
       </div>
     </div>
   );
