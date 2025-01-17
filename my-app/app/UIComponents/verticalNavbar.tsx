@@ -1,7 +1,7 @@
 'use client'
 import { useState } from "react";
 import FilterComponent from "./filters";
-import QuestionBox from "./QuestionBox";
+// import QuestionBox from "./QuestionBox";
 
 export default function VerticalNavbar() {
   const [activefilterComp, setfilterComp] = useState(null)
@@ -48,7 +48,7 @@ export default function VerticalNavbar() {
       {/* Dynamic Component Rendering */}
       <div className="z-50">
         {activefilterComp === 1 && <FilterComponent />}
-        {activefilterComp === 3 && <QuestionBox/>}
+        {/* {activefilterComp === 3 && <QuestionBox/>} */}
       </div>
     </div>
   );

@@ -13,10 +13,59 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// 1. User Model
 model User {
-  id            String          @id @default(cuid())
-  email         String          @unique
-  password      String
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  id            String    @id @default(cuid())
+  name          String?   // Optional user name
+  email         String?   @unique  // Optional but unique email
+  emailVerified DateTime? // When email was verified
+  image         String?   // Profile picture URL
+  password      String?   // Hashed password (optional for OAuth)
+  accounts      Account[] // Relation to OAuth accounts
+  sessions      Session[] // Relation to user sessions
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 }
+
+
+// 2. Account Model (for OAuth)
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  // Foreign key to User
+  type              String  // OAuth type ("oauth", "email", etc.)
+  provider          String  // Provider name ("google", "github", etc.)
+  providerAccountId String  // User ID from provider
+  refresh_token     String? @db.Text  // OAuth refresh token
+  access_token      String? @db.Text  // OAuth access token
+  expires_at        Int?    // Token expiration timestamp
+  token_type        String? // Token type (e.g., "Bearer")
+  scope             String? // OAuth scopes
+  id_token         String? @db.Text  // JWT ID token
+  session_state    String? // Session state
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// 3. Session Model
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique  // Unique session identifier
+  userId       String   // Foreign key to User
+  expires      DateTime // Session expiration date
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 4. VerificationToken Model (for email verification)
+model VerificationToken {
+  identifier String   // Usually the user's email
+  token      String   @unique // Verification token
+  expires    DateTime // Token expiration date
+
+  @@unique([identifier, token])
+}
+
+
+//User ──┬── Account (One-to-Many)
+//       └── Session (One-to-Many)

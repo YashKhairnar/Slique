@@ -1,73 +1,243 @@
-// This is where you can control the behaviour of the library and specify custom authentication logic, adapters, etc. 
-// In this file we’ll pass in all the options to the framework specific initalization function and then export the route handler(s),
-// signin and signout methods, and more.
-// auth.tsx
-// auth.tsx
-import NextAuth from "next-auth"
-import { PrismaAdapter } from "@auth/prisma-adapter"
-import { prisma } from "@/prisma"
-import Google from "next-auth/providers/google"
-import Credentials from "next-auth/providers/credentials"
-import { compare } from 'bcrypt'  // Changed from hash to compare
-import { z } from 'zod'
+// 1. Import statements
+import NextAuth from "next-auth"  // Core NextAuth library
+import { PrismaAdapter } from "@auth/prisma-adapter"  // Adapter for database operations
+import { prisma } from "@/prisma"  // Your Prisma client instance
+import GoogleProvider from "next-auth/providers/google"  // Google OAuth provider
+import KakaoProvider from "next-auth/providers/kakao"  // Kakao OAuth provider
+import CredentialsProvider from "next-auth/providers/credentials"  // Email/password provider
+import { compare } from 'bcrypt'  // For password comparison
 
+// 2. Main NextAuth configuration
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  // Configure Prisma as the database adapter
   adapter: PrismaAdapter(prisma),
+  
+  // Enable debug mode in development
+  debug: process.env.NODE_ENV === 'development',
+  
+  // Session configuration
+  session: { 
+    strategy: "jwt",  // Use JWT for session handling
+    maxAge: 30 * 24 * 60 * 60, // Session expires in 30 days
+  },
+
+  // Custom pages configuration
+  pages: {
+    signIn: '/auth/login',  // Custom login page
+    error: '/auth/error',   // Custom error page
+    signOut: '/auth/signout', // Custom signout page
+  },
+
+  // Authentication providers configuration
   providers: [
-    Google({
+    // 3. Google OAuth Provider
+    GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      authorization: {
+        params: {
+          prompt: "select_account",  // Always show account selector
+          access_type: "offline",    // Get refresh token
+          response_type: "code"      // Authorization code flow
+        }
+      }
     }),
-    Credentials({
+
+    // 4. Kakao OAuth Provider
+    KakaoProvider({
+      clientId: process.env.KAKAO_CLIENT_ID!,
+      clientSecret: process.env.KAKAO_CLIENT_SECRET!
+    }),
+
+    // 5. Credentials (Email/Password) Provider
+    CredentialsProvider({
+      name: 'credentials',
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
+      // Authorization function for credentials
       async authorize(credentials) {
-        // Schema validation for user input
-        const loginSchema = z.object({
-          email: z.string().email(),
-          password: z.string().min(6),
-        }).strict();
-
         try {
-          // Validate the input
-          const { email, password } = loginSchema.parse(credentials);
+          // Validate input
+          if (!credentials?.email || !credentials?.password) {
+            throw new Error('Please enter an email and password')
+          }
 
-          // Find the user first
+          // Find user in database
           const user = await prisma.user.findUnique({
-            where: { email }  // Only search by email
+            where: { email: credentials.email },
+            select: {  // Only select necessary fields
+              id: true,
+              email: true,
+              password: true,
+              name: true,
+              image: true
+            }
           });
 
-          // If user doesn't exist
+          // Check if user exists
           if (!user || !user.password) {
-            return new Error("Invalid email");
+            throw new Error('No user found with this email')
           }
 
-          // Compare password with stored hash
-          const passwordMatch = await compare(password, user.password);
+          // Verify password
+          const isPasswordValid = await compare(
+            credentials.password,
+            user.password
+          );
 
-          if (!passwordMatch) {
-            return new Error("Invalid password");
+          if (!isPasswordValid) {
+            throw new Error('Invalid password')
           }
-    
-          // Return user object without password
-          const { password: _, ...userWithoutPassword } = user;
-          return userWithoutPassword;
 
+          // Return user data without password
+          return {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            image: user.image
+          }
         } catch (error) {
-          return new Error("Something went wrong");
+          console.error('Auth error:', error)
+          return null
         }
       }
     })
   ],
-  pages: {
-    signIn: '/login',
-  },
+
+  // 6. Callback Functions
   callbacks: {
-    async redirect({ url, baseUrl }) {
-      // Redirect to dashboard after successful login
-      return `/` // or any other page you want to redirect to
+    // Called when signing in
+    async signIn({ user, account, profile }) {
+      try {
+        // Handle OAuth sign ins
+        if (account?.provider === "google" ) {
+          //check if the user already exists with the same email
+          const existingUser = await prisma.user.findUnique({
+            where : {email: user.email},
+            include : {accounts : true}
+          });
+
+          if(existingUser){
+            //check if this google account is already linked
+            const existingGoogleAccount = existingUser.accounts.find(
+              (acc)=>acc.provider === "google"
+            );
+
+            if(!existingGoogleAccount){
+              // Link google account to existing user
+              await prisma.$transaction(async (tx) => {
+                await tx.account.create({
+                  data: {
+                    userId: existingUser.id,
+                    type: account.type,
+                    provider: account.provider,
+                    providerAccountId: account.providerAccountId,
+                    access_token: account.access_token,
+                    token_type: account.token_type,
+                    expires_at: account.expires_at,
+                    refresh_token: account.refresh_token,
+                    scope: account.scope,
+                    id_token: account.id_token,
+                    session_state: account.session_state
+                  }
+                });
+    
+                await tx.user.update({
+                  where: { id: existingUser.id },  // Add where clause
+                  data: {
+                    name: user.name ?? existingUser.name,
+                    image: user.image ?? existingUser.image,
+                  }
+                });
+              });
+            }
+          } else {
+            // Create new user with Google account
+            const newUser = await prisma.user.create({
+              data: {
+                email: user.email,
+                name: user.name,
+                image: user.image,
+                accounts: {
+                  create: {
+                    type: account.type,
+                    provider: account.provider,
+                    providerAccountId: account.providerAccountId,
+                    access_token: account.access_token,
+                    token_type: account.token_type,
+                    expires_at: account.expires_at,
+                    refresh_token: account.refresh_token,
+                    scope: account.scope,
+                    id_token: account.id_token,
+                    session_state: account.session_state
+                  }
+                }
+              }
+            });
+        }
+      }
+        return true
+      } catch (error) {
+        console.error('SignIn callback error:', error)
+        return false
+      }
+    },
+
+    // JWT callback - called whenever JWT is created or updated
+    async jwt({ token, user, account, profile }) {
+      if (user) {
+        // Add user data to token
+        token.id = user.id
+        token.email = user.email
+        token.name = user.name
+        token.picture = user.image
+      }
+      if (account) {
+        token.provider = account.provider
+      }
+      return token
+    },
+
+    // Session callback - called whenever session is checked
+    async session({ session, token }) {
+      if (session.user) {
+        // Add user data to session
+        session.user.id = token.id as string
+        session.user.email = token.email as string
+        session.user.name = token.name as string
+        session.user.image = token.picture as string | null
+      }
+      return session
+    }
+  },
+
+  // 7. Event Handlers
+  events: {
+    async signIn({ user, account, profile }) {
+      console.log('User signed in:', user.email)
+    },
+    async signOut({ session, token }) {
+      console.log('User signed out')
+    },
+    async error(error) {
+      console.error('Auth error:', error)
+    }
+  },
+
+  // 8. Logger Configuration
+  logger: {
+    error(code, ...message) {
+      console.error(code, message)
+    },
+    warn(code, ...message) {
+      console.warn(code, message)
+    },
+    debug(code, ...message) {
+      if (process.env.NODE_ENV === 'development') {
+        console.debug(code, message)
+      }
     }
   }
 })
