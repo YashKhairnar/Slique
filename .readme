@@ -1,94 +1,97 @@
-# Authentication Flow Documentation for GLUCK Platform
-**Current Time**: 2025-01-17 12:24:06 UTC  
-**Developer**: YashKhairnar
+```markdown
+# GLUCK Platform Authentication
 
-## 1. Initial User Entry
-- User visits GLUCK platform
-- Presented with two main options:
-  * Login (Existing Users)
-  * Register (New Users)
+## Overview
+Authentication system for GLUCK platform implementing multiple sign-in methods and account linking capabilities.
+> Last Updated: 2025-01-17 12:35:28 UTC  
+> Maintainer: YashKhairnar
 
-## 2. Login Flow (Existing Users)
+## Features
+- 🔐 Multiple Authentication Methods (Email/Password, Google OAuth, Kakao OAuth)
+- 🔄 Account Linking
+- 🛡️ Secure Session Management
+- ⚡ Fast Authentication Flow
+
+## Authentication Flow
+
+### 1. Initial Entry
+```text
+User visits GLUCK platform
+└─ Choose: Login or Register
 ```
+
+### 2. Login Options
+```text
 A. Email/Password Login
-   └─ Enter email and password
-      ├─ If valid → Access granted
-      └─ If invalid → Show error → Return to login
+   └─ Enter credentials
+      ├─ Valid → Dashboard
+      └─ Invalid → Error + Retry
 
-B. Google OAuth Login
-   └─ Click Google sign-in
-      ├─ If email exists
-      │  ├─ If has password → Link account
-      │  └─ If no password → Update profile
-      └─ If new email → Create account
-
-C. Kakao OAuth Login
-   └─ Same flow as Google OAuth
+B. OAuth (Google/Kakao)
+   └─ Provider authentication
+      ├─ Existing email → Link/Update
+      └─ New email → Create account
 ```
 
-## 3. Registration Flow (New Users)
-```
-A. Email/Password Registration
-   └─ Enter email and password
-      ├─ If email exists → Show error
-      └─ If email new
-          ├─ Create account
-          └─ Redirect to dashboard
+### 3. Registration Flow
+```text
+A. Email/Password
+   └─ New user details
+      ├─ Email exists → Error
+      └─ Email new → Create account
 
 B. OAuth Registration
-   └─ Choose provider (Google/Kakao)
-      └─ Grant permissions
-          ├─ Get OAuth data
-          └─ Create new account
+   └─ Provider (Google/Kakao)
+      └─ OAuth permissions
+          └─ Create account
 ```
 
-## 4. Account Linking Process
-```
-When OAuth user signs in:
-├─ Check if email exists
-│  ├─ If YES and has password
-│  │  └─ Link OAuth to existing account
-│  ├─ If YES and no password
-│  │  └─ Update profile with OAuth data
-│  └─ If NO
-│     └─ Create new account
+### 4. Account Linking
+```text
+OAuth Sign-in
+├─ Check email
+│  ├─ Existing + Password → Link accounts
+│  ├─ Existing no Password → Update profile
+│  └─ New email → Create account
 ```
 
-## 5. Success States
-```
-After successful authentication:
-└─ User authenticated
-    └─ Redirect to dashboard
-        └─ Show user-specific content
+## Setup
+
+### Environment Variables
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+KAKAO_CLIENT_ID=
+KAKAO_CLIENT_SECRET=
+NEXTAUTH_SECRET=
+NEXTAUTH_URL=
+DATABASE_URL=
 ```
 
-## 6. Error Handling
-```
-Common errors:
-├─ Invalid credentials
-├─ Duplicate email
-├─ OAuth failures
-└─ Network issues
-
-Error flow:
-└─ Show error message
-    └─ Option to retry
-        └─ Return to appropriate entry point
+### Dependencies
+```bash
+npm install next-auth @auth/prisma-adapter bcrypt
 ```
 
-## 7. Session Management
-```
-After authentication:
-└─ Create JWT session
-    ├─ Store user data
-    └─ Set session cookie
+### Database Setup
+```bash
+npx prisma generate
+npx prisma db push
 ```
 
-This represents all authentication paths in GLUCK, showing how users can:
-- Login with email/password
-- Login with OAuth providers
-- Register new accounts
-- Link multiple authentication methods
-- Handle errors and retries
+## Security Features
+- 🔒 Password Hashing (bcrypt)
+- 🔐 JWT Session Management
+- 🛡️ CSRF Protection
+- 🔑 Secure Cookie Handling
+- 📍 Rate Limiting
 
-Each path ensures secure authentication while maintaining user experience.
+## Error Handling
+- Invalid credentials
+- Duplicate emails
+- OAuth failures
+- Network issues
+
+## License
+MIT License
+```
