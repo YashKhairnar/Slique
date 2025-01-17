@@ -1,0 +1,94 @@
+# Authentication Flow Documentation for GLUCK Platform
+**Current Time**: 2025-01-17 12:24:06 UTC  
+**Developer**: YashKhairnar
+
+## 1. Initial User Entry
+- User visits GLUCK platform
+- Presented with two main options:
+  * Login (Existing Users)
+  * Register (New Users)
+
+## 2. Login Flow (Existing Users)
+```
+A. Email/Password Login
+   └─ Enter email and password
+      ├─ If valid → Access granted
+      └─ If invalid → Show error → Return to login
+
+B. Google OAuth Login
+   └─ Click Google sign-in
+      ├─ If email exists
+      │  ├─ If has password → Link account
+      │  └─ If no password → Update profile
+      └─ If new email → Create account
+
+C. Kakao OAuth Login
+   └─ Same flow as Google OAuth
+```
+
+## 3. Registration Flow (New Users)
+```
+A. Email/Password Registration
+   └─ Enter email and password
+      ├─ If email exists → Show error
+      └─ If email new
+          ├─ Create account
+          └─ Redirect to dashboard
+
+B. OAuth Registration
+   └─ Choose provider (Google/Kakao)
+      └─ Grant permissions
+          ├─ Get OAuth data
+          └─ Create new account
+```
+
+## 4. Account Linking Process
+```
+When OAuth user signs in:
+├─ Check if email exists
+│  ├─ If YES and has password
+│  │  └─ Link OAuth to existing account
+│  ├─ If YES and no password
+│  │  └─ Update profile with OAuth data
+│  └─ If NO
+│     └─ Create new account
+```
+
+## 5. Success States
+```
+After successful authentication:
+└─ User authenticated
+    └─ Redirect to dashboard
+        └─ Show user-specific content
+```
+
+## 6. Error Handling
+```
+Common errors:
+├─ Invalid credentials
+├─ Duplicate email
+├─ OAuth failures
+└─ Network issues
+
+Error flow:
+└─ Show error message
+    └─ Option to retry
+        └─ Return to appropriate entry point
+```
+
+## 7. Session Management
+```
+After authentication:
+└─ Create JWT session
+    ├─ Store user data
+    └─ Set session cookie
+```
+
+This represents all authentication paths in GLUCK, showing how users can:
+- Login with email/password
+- Login with OAuth providers
+- Register new accounts
+- Link multiple authentication methods
+- Handle errors and retries
+
+Each path ensures secure authentication while maintaining user experience.
