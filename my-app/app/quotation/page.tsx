@@ -3,11 +3,14 @@ import Navbar from "../UIComponents/Navbar";
 import VerticalNavbar from "../UIComponents/verticalNavbar";
 import FilterBar from "../UIComponents/filterbar";
 import QuotationBox from "../UIComponents/quotationbox";
+import { SessionProvider } from 'next-auth/react';
 
 const QuotationPage = () => {
   return (
     <>
-      <Navbar />
+      <SessionProvider>
+              <Navbar/>
+       </SessionProvider>
       <VerticalNavbar />
       <FilterBar />
       <QuotationBox/>

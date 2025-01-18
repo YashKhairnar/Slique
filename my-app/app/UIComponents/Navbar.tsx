@@ -1,73 +1,74 @@
-'use client'; // Add this since we're using client-side interactivity
-import React, { useEffect, useState } from 'react';
+'use client';
+
 import Link from "next/link";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
-import { signOutFunc } from "../utility/signOutFun";
-
-async function getServerSession() {
-  try {
-    const response = await fetch('/api/auth/session'); // Ensure this API route exists
-    return response.json();
-  } catch (error) {
-    console.error('Error fetching session:', error);
-    return null;
-  }
-}
+import { useSession } from "next-auth/react";
+import { signOut } from "next-auth/react";
+import { IoLogOutOutline } from "react-icons/io5"; // Import logout icon
+import Image from "next/image"; // Import Next.js Image component
 
 export default function Navbar() {
-  const [session, setSession] = useState(null);
-
-  // Fetch session when the component mounts
-  useEffect(() => {
-    const fetchSession = async () => {
-      const sessionData = await getServerSession();
-      setSession(sessionData);
-    };
-
-    fetchSession();
-  }, []);
-
+  const { data: session } = useSession();
+  
   return (
     <nav className="border-b sticky top-0 bg-white z-50">
-      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Left Navigation Links */}
-        <div className="flex justify-center items-center space-x-6">
-          <Link href="/" className="font-bold text-2xl">GLUCK</Link>
-          <Link href="/quotation" className="text-sm">Request a Quote</Link>
-          <Link href="/jobsPortal" className="text-sm">Casting Place</Link>
-          <Link href="/community" className="text-sm">Community</Link>
-          <Link href="/message" className="text-sm">Message</Link>
+      <div className='px-4 py-3 flex items-center justify-between'>
+        <div className='flex justify-center items-center space-x-6'>
+          <Link href="/" className='font-bold text-2xl'>GLUCK</Link>
+          <Link href="/quotation" className='text-sm'>Request a Quote</Link>
+          <Link href="/jobsPortal" className='text-sm'>Casting Place</Link>
+          <Link href="/" className='text-sm'>Community</Link>
+          <Link href="/message" className='text-sm'>Message</Link>
         </div>
 
         {/* Right Navigation (Session-Based) */}
         {!session?.user ? (
-          <Link href="/login">
-            <button className="border rounded-md bg-black text-white px-4 py-2">
+          <Link href='/auth/login'>
+            <button className='border rounded-md bg-black text-white px-4 py-2'>
               Login
             </button>
           </Link>
         ) : (
-          <div className="flex space-x-10">
-            {/* Notifications Button */}
-            <button>
-              <IoIosNotificationsOutline size={24} />
+          <div className="flex items-center space-x-10">
+            <button className="hover:opacity-75 transition-opacity">
+              <IoIosNotificationsOutline size={24}/>
             </button>
 
-            {/* Favorites Button */}
-            <button>
+            <button className="hover:opacity-75 transition-opacity">
               <CiHeart size={24} />
             </button>
 
-            {/* User Profile Button */}
-            <form action={signOutFunc}>
-              <button
-                onClick={signOutFunc}
-                className="bg-black text-white text-xl border rounded-full w-[40px] h-[40px] flex items-center justify-center"
+            <button 
+                onClick={() => signOut({
+                  callbackUrl: '/auth/login'
+                })}
+                className='bg-white text-black rounded-full w-[40px] h-[40px] flex items-center justify-center hover:bg-gray-800 transition-colors'
+                aria-label="Sign out"
               >
-                {session.user.name?.[0] || ''}
+                <IoLogOutOutline size={24} />
               </button>
-            </form>
+
+            <div className="flex items-center space-x-4">
+              {session.user.image ? (
+                <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden">
+                  <Image
+                    src={session.user.image}
+                    alt="Profile"
+                    fill
+                    className="object-cover"
+                    sizes="40px"
+                  />
+                </div>
+              ) : (
+                <div className="w-[40px] h-[40px] rounded-full bg-gray-200 flex items-center justify-center">
+                  <span className="text-gray-600 text-sm">
+                    {session.user.name?.[0] || session.user.email?.[0]}
+                  </span>
+                </div>
+              )}
+              
+            </div>
           </div>
         )}
       </div>

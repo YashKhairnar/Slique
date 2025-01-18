@@ -2,7 +2,6 @@
 import DropDown from "./dropdown"
 import {Slider} from "@nextui-org/slider";
 import { useState } from "react";
-import { Calendar } from 'lucide-react'
 import { Button } from "@/components/ui/button";
 import { CalendarModal } from "./calender-modal";
 
@@ -166,7 +165,7 @@ export default function RequestForm(){
               className="w-full flex items-center gap-2 px-4 py-3"
               onClick={() => setIsCalendarOpen(true)}
             >
-              <Calendar className="h-5 w-5" />
+              {/* <Calendar className="h-5 w-5" /> */}
               <span>
                 {selectedDate
                   ? selectedDate.to && selectedDate.to !== selectedDate.from

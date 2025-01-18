@@ -2,7 +2,7 @@ import ModelCard from "./UIComponents/modelCard";
 import Navbar from "./UIComponents/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
-
+import { SessionProvider } from "next-auth/react";
 
 const models = [
     {
@@ -104,7 +104,9 @@ const models = [
    
     return (
       <>
-       <Navbar/>
+       <SessionProvider>
+        <Navbar/>
+       </SessionProvider>
        <FilterBar/>
        <VerticalNavbar/>
        <div className="container mx-auto p-4">

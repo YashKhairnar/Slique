@@ -7,6 +7,7 @@ import { Avatar } from '@nextui-org/avatar'
 import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucide-react'
 import {useState} from 'react'
 import Link from 'next/link';
+import { SessionProvider } from 'next-auth/react';
 
 export default function JobDescription() {
     const searchParams = useSearchParams()
@@ -16,7 +17,9 @@ export default function JobDescription() {
 
   return (
     <>
-    <Navbar/>
+    <SessionProvider>
+            <Navbar/>
+    </SessionProvider>
     <div className="min-h-screen bg-gray-50">
     <div className="container mx-auto px-4 py-8 max-w-6xl">
       <Card>
