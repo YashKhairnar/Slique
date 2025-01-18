@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import { signOut } from "next-auth/react";
 import { IoLogOutOutline } from "react-icons/io5"; // Import logout icon
 import Image from "next/image"; // Import Next.js Image component
+import { FiUser } from "react-icons/fi";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -38,6 +39,9 @@ export default function Navbar() {
               <CiHeart size={24} />
             </button>
 
+            <button className="hover:opacity-75 transition-opacity">
+              <FiUser  size={24}/>
+            </button>
             <button 
                 onClick={() => signOut({
                   callbackUrl: '/auth/login'
