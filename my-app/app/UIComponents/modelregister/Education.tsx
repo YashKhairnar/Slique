@@ -1,6 +1,7 @@
-import { useState } from "react";
+'use client';
+import { useState, useEffect } from 'react';
 
-const EducationForm = ({ onNext, onPrevious, onSave }) => {
+const EducationForm = ({ onNext, onPrevious, setEducationData }) => {
   const [educationFields, setEducationFields] = useState([
     {
       schoolName: "",
@@ -11,6 +12,10 @@ const EducationForm = ({ onNext, onPrevious, onSave }) => {
       toYear: "",
     },
   ]);
+
+  useEffect(() => {
+    setEducationData(educationFields);
+  }, [educationFields]);
 
   const handleFieldChange = (index, field, value) => {
     const updatedFields = [...educationFields];
@@ -32,14 +37,20 @@ const EducationForm = ({ onNext, onPrevious, onSave }) => {
     ]);
   };
 
+  const handleSave = () => {
+    setEducationData(educationFields);
+  };
+
   return (
-    <div className="w-full p-8 bg-gray-50 min-h-screen">
-      <h1 className="text-2xl font-semibold mb-6">Tell us about your education</h1>
-      <p className="text-gray-600 mb-4">
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
+      {/* Header */}
+      <h1 className="text-3xl font-semibold mb-4">Tell us about your education</h1>
+      <p className="text-gray-600 mb-6">
         Enter your education experience so far, even if you are a current student or did not graduate.
       </p>
+
       {educationFields.map((field, index) => (
-        <div key={index} className="mb-6 border-b pb-4">
+        <div key={index} className="mb-6 border p-4 rounded-lg bg-gray-50">
           <h2 className="text-lg font-medium mb-4">Education {index + 1}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -110,15 +121,34 @@ const EducationForm = ({ onNext, onPrevious, onSave }) => {
       ))}
       <button
         onClick={addEducationField}
-        className="w-full mt-4 px-4 py-2 bg-white text-black rounded border font-bold border-black-400"
+        className="w-full mt-4 px-4 py-2 bg-white text-black rounded border font-bold border-black-400 hover:bg-gray-100"
       >
         + Add another Education
       </button>
-      <div className="flex justify-between mt-6">
-        <button className="px-4 py-2 bg-gray-200 rounded" onClick={onPrevious}>Previous</button>
-        <div className="flex gap-4">
-          <button className="px-4 py-2 bg-gray-200 rounded" onClick={onSave}>Save</button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded" onClick={onNext}>Next</button>
+      {/* Navigation Buttons */}
+      <div className="flex justify-between items-center mt-6">
+        <button
+          type="button"
+          onClick={handleSave}
+          className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+        >
+          Save
+        </button>
+        <div className="space-x-4">
+          <button
+            type="button"
+            onClick={onPrevious}
+            className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+          >
+            Next
+          </button>
         </div>
       </div>
     </div>

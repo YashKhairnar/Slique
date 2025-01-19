@@ -2,17 +2,15 @@
 import { useState, useEffect } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
-export default function PricingPage({ onNext, onPrevious, onSave }) {
+export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) {
   const [requests, setRequests] = useState(() => {
     // Load initial state from localStorage if available
     const savedRequests = localStorage.getItem('pricingRequests');
     return savedRequests ? JSON.parse(savedRequests) : [{ id: Date.now(), question: '', mcqOptions: [] }];
   });
+  const [currency, setCurrency] = useState('KRW');
+  const [hourlyRate, setHourlyRate] = useState('');
 
-  // Save state to localStorage whenever requests state changes
-  useEffect(() => {
-    localStorage.setItem('pricingRequests', JSON.stringify(requests));
-  }, [requests]);
 
   const handleAddRequest = () => {
     setRequests([
@@ -78,23 +76,30 @@ export default function PricingPage({ onNext, onPrevious, onSave }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(requests);
+    console.log({ requests, currency, hourlyRate });
+  };
+
+  const handleSave = () => {
+    setPricingInfoPage({ requests, currency, hourlyRate });
   };
 
   return (
-    <div className="p-6 bg-white shadow rounded-lg">
-      <h2 className="text-xl font-bold mb-4">Pricing</h2>
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
+      {/* Header */}
+      <h2 className="text-3xl font-bold mb-4">Pricing</h2>
       <p className="text-gray-700 mb-4">
         Hourly rates show the payment for <strong>one hour of service</strong> (e.g., a 40 USD hourly rate for a 4-hour shoot with basic usage equals a total payment of 160 USD).
       </p>
-      <form onSubmit={handleSubmit}>
+
+      <form className="space-y-8" onSubmit={handleSubmit}>
         {/* Currency Selection */}
         <div className="mb-4">
           <label className="block font-semibold mb-2">Currency</label>
           <select
             name="currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
             className="w-full border rounded p-2"
-            defaultValue="KRW"
           >
             <option value="USD">US Dollar (USD)</option>
             <option value="KRW">South Korean Won (KRW)</option>
@@ -108,6 +113,8 @@ export default function PricingPage({ onNext, onPrevious, onSave }) {
             type="number"
             name="hourlyRate"
             placeholder="Enter hourly rate"
+            value={hourlyRate}
+            onChange={(e) => setHourlyRate(e.target.value)}
             className="w-full border rounded p-2"
           />
           <p className="text-sm text-gray-500 mt-1">
@@ -207,27 +214,26 @@ export default function PricingPage({ onNext, onPrevious, onSave }) {
           By preparing essential information and files that need to be received from the client before starting work, you can expedite the transaction as these requests will be automatically sent to the client immediately after payment.
         </p>
 
-        {/* Buttons */}
-        <div className="flex justify-between mt-6">
+        <div className="flex justify-between items-center mt-8">
           <button
-            onClick={onPrevious}
             type="button"
-            className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+            onClick={handleSave}
+            className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
           >
-            Previous
+            Save
           </button>
-          <div className="flex gap-4">
+          <div className="space-x-4">
             <button
-              onClick={onSave}
-              type="submit"
-              className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+              type="button"
+              onClick={onPrevious}
+              className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
             >
-              Save
+              Previous
             </button>
             <button
-              onClick={onNext}
               type="button"
-              className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
+              onClick={onNext}
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
             >
               Next
             </button>

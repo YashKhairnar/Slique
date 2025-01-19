@@ -1,7 +1,12 @@
-import { useState } from "react";
+'use client';
+import { useState, useEffect } from 'react';
 
-const SkillsForm = ({ onNext, onPrevious, onSave }) => {
-  const [skills, setSkills] = useState(["", ""]);
+const SkillsForm = ({ onNext, onPrevious, setSkillsData, handleSubmit}) => {
+  const [skills, setSkills] = useState([""]);
+
+  useEffect(() => {
+    setSkillsData(skills);
+  }, [skills]);
 
   // Handle change in input fields
   const handleSkillChange = (index, value) => {
@@ -21,10 +26,15 @@ const SkillsForm = ({ onNext, onPrevious, onSave }) => {
     setSkills(updatedSkills);
   };
 
+  const handleSave = () => {
+    setSkillsData(skills);
+  };
+
   return (
-    <div className="p-8 bg-gray-50 min-h-screen">
-      <h1 className="text-2xl font-semibold mb-6">What skills would you like to highlight?</h1>
-      <p className="text-gray-600 mb-4">
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md ">
+      {/* Header */}
+      <h1 className="text-3xl font-semibold mb-4">What skills would you like to highlight?</h1>
+      <p className="text-gray-600 mb-6">
         Choose from our pre-written examples below or write your own.
       </p>
 
@@ -54,15 +64,31 @@ const SkillsForm = ({ onNext, onPrevious, onSave }) => {
         + Add one more
       </button>
 
+      {/* Navigation Buttons */}
       <div className="flex items-center justify-between mt-6">
         <p className="text-gray-500">Skills: {skills.length}</p>
         <div className="flex gap-4">
-          <button className="px-4 py-2 bg-gray-200 rounded" onClick={onPrevious}>Previous</button>
-          <button className="px-4 py-2 bg-gray-200 rounded" onClick={onSave}>Save</button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded" onClick={onNext} >Next</button>
+          <button
+            className="px-4 py-2 bg-gray-500 text-white rounded"
+            onClick={onPrevious}
+          >
+            Previous
+          </button>
+          <button
+            className="px-4 py-2 bg-gray-200 text-black rounded"
+            onClick={handleSave}
+          >
+            Save
+          </button>
+          <button
+            className="px-4 py-2 bg-green-500 text-white rounded"
+            onClick={handleSubmit}
+          >
+            Submit
+          </button>
         </div>
       </div>
-    </div>
+  </div>
   );
 };
 

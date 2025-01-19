@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CustomRadioButton from '@/app/UIComponents/CustomRadioButton';
 
 // Define the color options as a constant
@@ -16,7 +16,7 @@ const colorOptions = [
   { label: 'Bold', value: '#fff5ee' },
 ];
 
-export default function ModelInfo({ onNext, onPrevious, onSave }) {
+export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
   const [formData, setFormData] = useState({
     hairColor: "",
     eyeColor: "",
@@ -31,27 +31,31 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
     tattooDescription: "",
   });
 
-  const handleChange = (e) => {
+  useEffect(() => {
+    setModelInfo(formData);
+  }, [formData]);
+
+  const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
+    setFormData((prevData) => ({
+      ...prevData,
       [name]: value,
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(formData);
-    onNext(); // Call the onNext function after form submission
+  const handleSave = () => {
+    setModelInfo(formData);
   };
 
   return (
-    <div className="p-6 bg-white shadow rounded-lg">
-      <h2 className="text-xl font-bold mb-4">Model Information</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
+      {/* Header */}
+      <h1 className="text-3xl font-semibold mb-4">Model Information</h1>
+
+      <form className="space-y-8">
         {/* Hair Color */}
         <div className="mb-4">
-          <p className="font-semibold mb-2">Hair Color</p>
+          <label className="block text-sm font-medium text-gray-700">Hair Color</label>
           <div className="flex justify-between flex-wrap">
             {colorOptions.map(({ label, value }) => (
               <CustomRadioButton
@@ -60,8 +64,8 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
                 name="hairColor"
                 value={value}
                 checked={formData.hairColor === value}
-                onChange={handleChange}
-                color={value} // Using the value to match the color
+                onChange={handleInputChange}
+                color={value}
                 label={label}
               />
             ))}
@@ -70,7 +74,7 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
 
         {/* Eye Color */}
         <div className="mb-4">
-          <p className="font-semibold mb-2">Eye Color</p>
+          <label className="block text-sm font-medium text-gray-700">Eye Color</label>
           <div className="flex justify-between flex-wrap">
             {colorOptions.map(({ label, value }) => (
               <CustomRadioButton
@@ -79,8 +83,8 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
                 name="eyeColor"
                 value={value}
                 checked={formData.eyeColor === value}
-                onChange={handleChange}
-                color={value} // Using the value to match the color
+                onChange={handleInputChange}
+                color={value}
                 label={label}
               />
             ))}
@@ -88,7 +92,7 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
         </div>
 
         {/* Measurements */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {[
             { label: "Height", name: "height", unit: "cm" },
             { label: "Bust", name: "bust", unit: "inch" },
@@ -104,7 +108,7 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
                 type="number"
                 name={name}
                 value={formData[name]}
-                onChange={handleChange}
+                onChange={handleInputChange}
                 className="w-full border rounded p-2"
               />
             </div>
@@ -113,27 +117,29 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
 
         {/* Tattoos */}
         <div className="mt-4">
-          <p className="font-semibold">Do you have Tattoos?</p>
+          <label className="block text-sm font-medium text-gray-700">Do you have Tattoos?</label>
           <div className="flex gap-4 mt-2">
-            <label>
+            <label className="flex items-center space-x-2">
               <input
                 type="radio"
                 name="tattoos"
                 value="Yes"
-                className="mr-2"
-                onChange={handleChange}
+                checked={formData.tattoos === "Yes"}
+                onChange={handleInputChange}
+                className="text-blue-600"
               />
-              Yes
+              <span>Yes</span>
             </label>
-            <label>
+            <label className="flex items-center space-x-2">
               <input
                 type="radio"
                 name="tattoos"
                 value="No"
-                className="mr-2"
-                onChange={handleChange}
+                checked={formData.tattoos === "No"}
+                onChange={handleInputChange}
+                className="text-blue-600"
               />
-              No
+              <span>No</span>
             </label>
           </div>
 
@@ -146,7 +152,7 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
               <textarea
                 name="tattooDescription"
                 value={formData.tattooDescription}
-                onChange={handleChange}
+                onChange={handleInputChange}
                 placeholder="Please describe your tattoos..."
                 className="w-full border rounded p-2"
               ></textarea>
@@ -154,29 +160,30 @@ export default function ModelInfo({ onNext, onPrevious, onSave }) {
           )}
         </div>
 
-        {/* Buttons */}
-        <div className="flex justify-between mt-6 gap-4">
+        {/* Navigation Buttons */}
+        <div className="flex justify-between items-center mt-6">
           <button
             type="button"
-            className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
-            onClick={onPrevious}
-          >
-            Previous
-          </button>
-          <div className="space-x-4">
-          <button
-            type="button"
-            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-            onClick={() => onSave(formData)}
+            onClick={handleSave}
+            className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
           >
             Save
           </button>
-          <button
-            type="submit"
-            className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
-          >
-            Next
-          </button>
+          <div className="space-x-4">
+            <button
+              type="button"
+              onClick={onPrevious}
+              className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+            >
+              Next
+            </button>
           </div>
         </div>
       </form>
