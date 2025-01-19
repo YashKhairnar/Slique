@@ -4,6 +4,7 @@ import DeleteButton from '@/app/UIComponents/deletebutton';
 import LocationInput from '../locationInput';
 
 export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
+  
   const [firstname, setFirstName] = useState("");
   const [lastname, setLastName] = useState("");
   const [languages, setLanguages] = useState([{ id: Date.now(), language: '', level: '' }]);
@@ -35,7 +36,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   }, [firstname, lastname, languages, nationalities, socialAccounts, messengers, location]);
 
   return (
-    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
+    <div className="w-full bg-white p-10 rounded-lg shadow-md">
       {/* Header */}
       <h1 className="text-3xl font-semibold mb-4">Basic Information</h1>
       <p className="text-sm text-gray-500 mb-8">
@@ -58,6 +59,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             />
           </div>
+
           <div>
             <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
               Last Name

@@ -1,7 +1,8 @@
-import React, { useState } from "react";
-import "@/app/styles/ToggleSwitch.css"; // Assuming you have a CSS file for styling
+'use client';
+import { useState, useEffect } from 'react';
+import '@/app/styles/ToggleSwitch.css'; // Assuming you have a CSS file for styling
 
-const MediaRegistration = ({ onNext, onPrevious, onSave }) => {
+const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const [mainImageMode, setMainImageMode] = useState("direct");
   const [detailedImageMode, setDetailedImageMode] = useState("direct");
   const [videoMode, setVideoMode] = useState("direct");
@@ -10,10 +11,14 @@ const MediaRegistration = ({ onNext, onPrevious, onSave }) => {
   const [videos, setVideos] = useState([]);
   const [videoURLs, setVideoURLs] = useState([""]);
 
+  useEffect(() => {
+    setMediaData({ mainImageMode, detailedImageMode, videoMode, mainImage, detailedImages, videos });
+  }, [mainImageMode, detailedImageMode, videoMode, mainImage, detailedImages, videos]);
+
   const handleMainImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setMainImage(file); // Store the file directly for FormData
+      setMainImage(file);
     }
   };
 
@@ -104,8 +109,9 @@ const MediaRegistration = ({ onNext, onPrevious, onSave }) => {
   );
 
   return (
-    <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg">
-      <h1 className="text-2xl font-bold mb-4">Media Registration</h1>
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
+      {/* Header */}
+      <h1 className="text-3xl font-semibold mb-4">Media Registration</h1>
       <p className="mb-6">Please register images and videos to be used in your model profile.</p>
 
       {/* Main Image Registration */}
@@ -230,22 +236,32 @@ const MediaRegistration = ({ onNext, onPrevious, onSave }) => {
         )}
       </div>
 
-      <div className="flex justify-between">
-        <button className="px-4 py-2 bg-gray-200 rounded"
-        onClick={onPrevious}
-        >Previous</button>
-        <div>
+      Navigation Buttons
+      <div className="flex justify-between items-center">
           <button
-            className="px-4 py-2 bg-blue-600 text-white rounded mr-2"
-            onClick={onSave}
+            type="button"
+            onClick={handleSave}
+            className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
           >
             Save
           </button>
-          <button className="px-4 py-2 bg-purple-600 text-white rounded"
-          onClick={onNext}
-          >Next</button>
+          <div className="space-x-4">
+            <button
+              type="button"
+              onClick={onPrevious}
+              className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+            >
+              Next
+            </button>
+          </div>
         </div>
-      </div>
     </div>
   );
 };

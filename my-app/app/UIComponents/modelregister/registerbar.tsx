@@ -7,12 +7,12 @@ import PricingPage from "@/app/UIComponents/modelregister/Pricing";
 import Mediaregister from "@/app/UIComponents/modelregister/Mediaregister";
 import WorkHistory from "@/app/UIComponents/modelregister/WorkHistory";
 import EducationForm from '@/app/UIComponents/modelregister/Education';
-import SkillsForm from '@/app/UIComponents/modelregister/Skills'; // Dynamically import components
+import SkillsForm from '@/app/UIComponents/modelregister/Skills';
 
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  //every form's data
+  // Form data states
   const [basicInfo, setBasicInfo] = useState({});
   const [agencyInfo, setAgencyInfo] = useState({});
   const [modelInfo, setModelInfo] = useState({});
@@ -23,30 +23,27 @@ export default function Sidebar() {
   const [skillsInfo, setSkillsInfo] = useState({});
   const [modelData, setModelData] = useState({});
 
-  //handle and submit the final form data
-  const handleSubmit = ()=>{
+  // Handle form submission
+  const handleSubmit = () => {
     const FinalData = {
       ...basicInfo, 
       ...agencyInfo,
-      ...modelInfo ,
+      ...modelInfo,
       ...pricingPageInfo,
-      ...mediaInfo ,
+      ...mediaInfo,
       ...workInfo,
       ...eduInfo,
       ...skillsInfo,
       ...modelData 
-    }
+    };
     console.log('Final Data:', FinalData);
-  }
+  };
 
-
-   // Handle the next button click
-   const handleNext = () => {
+  // Handle the next button click
+  const handleNext = () => {
     if (activeIndex < menuItems.length - 1) {
       setActiveIndex((prevIndex) => prevIndex + 1);
     }
-    console.log(basicInfo)
-    console.log(agencyInfo)
   };
 
   // Handle the previous button click
@@ -61,18 +58,17 @@ export default function Sidebar() {
     { label: 'Agency & Visa Information', component: <AgencyVisa onNext={handleNext} onPrevious={handlePrevious} formData={agencyInfo} setFormData={setAgencyInfo} /> },
     { label: 'Model Information', component: <ModelInfo onNext={handleNext} onPrevious={handlePrevious} setModelInfo={setModelInfo} /> },
     { label: 'Pricing and Basic Questions', component: <PricingPage onNext={handleNext} onPrevious={handlePrevious} setPricingPageInfo={setPricingPageInfo} /> },
-    { label: 'Media Registration', component: <Mediaregister onNext={handleNext} onPrevious={handlePrevious} setMediaInfo={setMediaInfo} /> },
-    { label: 'Work History', component: <WorkHistory onNext={handleNext} onPrevious={handlePrevious} setWorkInfo={setWorkInfo} /> },
-    { label: 'Education', component: <EducationForm onNext={handleNext} onPrevious={handlePrevious} setEduInfo={setEduInfo} /> },
-    { label: 'Skills', component: <SkillsForm onNext={handleNext} onPrevious={handlePrevious} setSkillsInfo={setSkillsInfo} /> },
+    { label: 'Media Registration', component: <Mediaregister onNext={handleNext} onPrevious={handlePrevious} setMediaData={setMediaInfo} /> },
+    { label: 'Work History', component: <WorkHistory onNext={handleNext} onPrevious={handlePrevious} setExperienceData={setWorkInfo} /> },
+    { label: 'Education', component: <EducationForm onNext={handleNext} onPrevious={handlePrevious} setEducationData={setEduInfo} /> },
+    { label: 'Skills', component: <SkillsForm onNext={handleNext} onPrevious={handlePrevious} setSkillsData={setSkillsInfo} handleSubmit={handleSubmit} /> },
     // { label: 'Summary', component: <Summary setModelData={setModelData} /> },
-
   ];
   
   return (
     <div className="flex w-full min-h-screen">
       {/* Sidebar */}
-      <div className="w-[360px] bg-white border-r flex-shrink-0">
+      <div className="w-[360px] bg-white border-r flex-shrink-0 h-screen">
         <ul className="space-y-1 py-4 px-3">
           {menuItems.map((item, index) => (
             <li key={index}>
@@ -99,8 +95,8 @@ export default function Sidebar() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-grow flex flex-col items-center mt-[0.5%] mb-[0.5%] justify-between bg-gray-50">
-        <div className="w-5/6 max-w-4xl px-6">
+      <div className="flex-grow flex flex-col items-center justify-between bg-gray-50 overflow-y-auto">
+        <div className="w-5/6 max-w-4xl px-6 py-4">
           {/* Displaying active component */}
           {menuItems[activeIndex].component}
         </div>

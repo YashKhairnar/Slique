@@ -8,11 +8,19 @@ generator client {
   provider = "prisma-client-js"
 }
 
+
+// databases for postgres and mongo
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
+datasource db1 {
+  provider = 'mongodb'
+  url      = env("DATABASE_URL_2")
+}
+
+////// POSTGRES TABLES //////////////////////////
 // 1. User Model
 model User {
   id            String    @id @default(cuid())
@@ -69,3 +77,14 @@ model VerificationToken {
 
 //User ──┬── Account (One-to-Many)
 //       └── Session (One-to-Many)
+
+
+
+
+
+
+
+
+////////////// MONGODB COLLECTIONS ////////////
+// 1. MODEL model
+
