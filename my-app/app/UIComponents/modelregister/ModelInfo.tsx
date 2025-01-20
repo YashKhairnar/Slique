@@ -43,6 +43,13 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
     }));
   };
 
+  const handleRadioChange = (name, value) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
   const handleSave = () => {
     setModelInfo(formData);
   };
@@ -64,7 +71,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
                 name="hairColor"
                 value={value}
                 checked={formData.hairColor === value}
-                onChange={handleInputChange}
+                onChange={(e) => handleRadioChange('hairColor', value)}
                 color={value}
                 label={label}
               />
@@ -83,7 +90,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
                 name="eyeColor"
                 value={value}
                 checked={formData.eyeColor === value}
-                onChange={handleInputChange}
+                onChange={(e) => handleRadioChange('eyeColor', value)}
                 color={value}
                 label={label}
               />
@@ -125,7 +132,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
                 name="tattoos"
                 value="Yes"
                 checked={formData.tattoos === "Yes"}
-                onChange={handleInputChange}
+                onChange={(e) => handleRadioChange('tattoos', "Yes")}
                 className="text-blue-600"
               />
               <span>Yes</span>
@@ -136,7 +143,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
                 name="tattoos"
                 value="No"
                 checked={formData.tattoos === "No"}
-                onChange={handleInputChange}
+                onChange={(e) => handleRadioChange('tattoos', "No")}
                 className="text-blue-600"
               />
               <span>No</span>

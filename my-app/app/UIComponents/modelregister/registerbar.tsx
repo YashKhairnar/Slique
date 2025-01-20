@@ -9,6 +9,7 @@ import WorkHistory from "@/app/UIComponents/modelregister/WorkHistory";
 import EducationForm from '@/app/UIComponents/modelregister/Education';
 import SkillsForm from '@/app/UIComponents/modelregister/Skills';
 
+
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -21,22 +22,38 @@ export default function Sidebar() {
   const [workInfo, setWorkInfo] = useState({});
   const [eduInfo, setEduInfo] = useState({});
   const [skillsInfo, setSkillsInfo] = useState({});
-  const [modelData, setModelData] = useState({});
 
   // Handle form submission
-  const handleSubmit = () => {
-    const FinalData = {
-      ...basicInfo, 
-      ...agencyInfo,
-      ...modelInfo,
-      ...pricingPageInfo,
-      ...mediaInfo,
-      ...workInfo,
-      ...eduInfo,
-      ...skillsInfo,
-      ...modelData 
+  const handleSubmit = async () => {
+    const finalData = {
+      basicInfo: basicInfo || {},
+      agencyInfo: agencyInfo || {},
+      modelInfo: modelInfo || {},
+      pricingInfo: pricingPageInfo || {},
+      mediaInfo: mediaInfo || {},
+      workInfo: workInfo || {},
+      eduInfo: eduInfo || {},
+      skillInfo: skillsInfo || {},
     };
-    console.log('Final Data:', FinalData);
+    console.log(finalData)
+    try {
+      const response = await fetch('/api/submitModel', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(finalData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to submit form');
+      }
+
+      const result = await response.json();
+      console.log('New model created:', result);
+    } catch (error) {
+      console.error('Error creating model:', error);
+    }
   };
 
   // Handle the next button click
@@ -55,7 +72,7 @@ export default function Sidebar() {
 
   const menuItems = [
     { label: 'Basic Information & Contact Information', component: <BasicInfo onNext={handleNext} onPrevious={handlePrevious} setBasicInfo={setBasicInfo} /> },
-    { label: 'Agency & Visa Information', component: <AgencyVisa onNext={handleNext} onPrevious={handlePrevious} formData={agencyInfo} setFormData={setAgencyInfo} /> },
+    { label: 'Agency & Visa Information', component: <AgencyVisa onNext={handleNext} onPrevious={handlePrevious} setAgencyInfo={setAgencyInfo} /> },
     { label: 'Model Information', component: <ModelInfo onNext={handleNext} onPrevious={handlePrevious} setModelInfo={setModelInfo} /> },
     { label: 'Pricing and Basic Questions', component: <PricingPage onNext={handleNext} onPrevious={handlePrevious} setPricingPageInfo={setPricingPageInfo} /> },
     { label: 'Media Registration', component: <Mediaregister onNext={handleNext} onPrevious={handlePrevious} setMediaData={setMediaInfo} /> },

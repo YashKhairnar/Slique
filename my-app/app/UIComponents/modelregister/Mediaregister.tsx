@@ -84,11 +84,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
       console.log(pair[0] + ": ", pair[1]);
     }
 
-    // Replace this with an API call if needed
-    // fetch('your-api-endpoint', {
-    //   method: 'POST',
-    //   body: formData,
-    // }).then(response => console.log(response));
+   
   };
 
   const ToggleSwitch = ({ mode, setMode }) => (
@@ -236,7 +232,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
         )}
       </div>
 
-      Navigation Buttons
+     
       <div className="flex justify-between items-center">
           <button
             type="button"

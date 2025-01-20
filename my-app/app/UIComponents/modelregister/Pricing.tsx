@@ -3,84 +3,101 @@ import { useState, useEffect } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
 export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) {
-  const [requests, setRequests] = useState(() => {
+  const [formData, setFormData] = useState(() => {
     // Load initial state from localStorage if available
     const savedRequests = localStorage.getItem('pricingRequests');
-    return savedRequests ? JSON.parse(savedRequests) : [{ id: Date.now(), question: '', mcqOptions: [] }];
+    return {
+      requests: savedRequests ? JSON.parse(savedRequests) : [{ id: Date.now(), question: '', mcqOptions: [] }],
+      currency: 'KRW',
+      hourlyRate: ''
+    };
   });
-  const [currency, setCurrency] = useState('KRW');
-  const [hourlyRate, setHourlyRate] = useState('');
-
 
   const handleAddRequest = () => {
-    setRequests([
-      ...requests,
-      { id: Date.now(), question: '', mcqOptions: [] },
-    ]);
+    setFormData(prevData => ({
+      ...prevData,
+      requests: [
+        ...prevData.requests,
+        { id: Date.now(), question: '', mcqOptions: [] }
+      ]
+    }));
   };
 
   const handleDeleteRequest = (id) => {
-    setRequests(requests.filter((request) => request.id !== id));
+    setFormData(prevData => ({
+      ...prevData,
+      requests: prevData.requests.filter(request => request.id !== id)
+    }));
   };
 
   const handleQuestionChange = (id, value) => {
-    setRequests(
-      requests.map((request) =>
+    setFormData(prevData => ({
+      ...prevData,
+      requests: prevData.requests.map(request =>
         request.id === id ? { ...request, question: value } : request
       )
-    );
+    }));
   };
 
   const handleAddMCQOption = (id) => {
-    setRequests(
-      requests.map((request) =>
+    setFormData(prevData => ({
+      ...prevData,
+      requests: prevData.requests.map(request =>
         request.id === id
           ? {
               ...request,
-              mcqOptions: [...request.mcqOptions, { id: Date.now(), value: '' }],
+              mcqOptions: [...request.mcqOptions, { id: Date.now(), value: '' }]
             }
           : request
       )
-    );
+    }));
   };
 
   const handleMCQOptionChange = (requestId, optionId, value) => {
-    setRequests(
-      requests.map((request) =>
+    setFormData(prevData => ({
+      ...prevData,
+      requests: prevData.requests.map(request =>
         request.id === requestId
           ? {
               ...request,
-              mcqOptions: request.mcqOptions.map((option) =>
+              mcqOptions: request.mcqOptions.map(option =>
                 option.id === optionId ? { ...option, value } : option
-              ),
+              )
             }
           : request
       )
-    );
+    }));
   };
 
   const handleDeleteMCQOption = (requestId, optionId) => {
-    setRequests(
-      requests.map((request) =>
+    setFormData(prevData => ({
+      ...prevData,
+      requests: prevData.requests.map(request =>
         request.id === requestId
           ? {
               ...request,
-              mcqOptions: request.mcqOptions.filter(
-                (option) => option.id !== optionId
-              ),
+              mcqOptions: request.mcqOptions.filter(option => option.id !== optionId)
             }
           : request
       )
-    );
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({ requests, currency, hourlyRate });
+    console.log(formData);
   };
 
   const handleSave = () => {
-    setPricingInfoPage({ requests, currency, hourlyRate });
+    setPricingInfoPage(formData);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prevData => ({
+      ...prevData,
+      [name]: value
+    }));
   };
 
   return (
@@ -97,8 +114,8 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
           <label className="block font-semibold mb-2">Currency</label>
           <select
             name="currency"
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
+            value={formData.currency}
+            onChange={handleInputChange}
             className="w-full border rounded p-2"
           >
             <option value="USD">US Dollar (USD)</option>
@@ -113,8 +130,8 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
             type="number"
             name="hourlyRate"
             placeholder="Enter hourly rate"
-            value={hourlyRate}
-            onChange={(e) => setHourlyRate(e.target.value)}
+            value={formData.hourlyRate}
+            onChange={handleInputChange}
             className="w-full border rounded p-2"
           />
           <p className="text-sm text-gray-500 mt-1">
@@ -125,7 +142,7 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
         {/* Pre-work Requests */}
         <div className="mt-6">
           <h3 className="text-lg font-semibold mb-4">Pre-work Requests (Optional)</h3>
-          {requests.map((request) => (
+          {formData.requests.map((request) => (
             <div
               key={request.id}
               className="border rounded-lg p-4 mb-4 bg-gray-50"

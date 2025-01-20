@@ -5,35 +5,53 @@ import LocationInput from '../locationInput';
 
 export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   
-  const [firstname, setFirstName] = useState("");
-  const [lastname, setLastName] = useState("");
-  const [languages, setLanguages] = useState([{ id: Date.now(), language: '', level: '' }]);
-  const [nationalities, setNationalities] = useState([{ id: Date.now(), nationality: '' }]);
-  const [socialAccounts, setSocialAccounts] = useState([{ id: Date.now(), account: '' }]);
-  const [messengers, setMessengers] = useState([{ id: Date.now(), messenger: '' }]);
-  const [location, setLocation] = useState({ city: '', country: '' });
+  const [basicInfo, setBasicInfoState] = useState({
+    firstname: "",
+    lastname: "",
+    languages: [{ id: Date.now(), language: '', level: '' }],
+    nationalities: [{ id: Date.now(), nationality: '' }],
+    socialAccounts: [{ id: Date.now(), account: '' }],
+    messengers: [{ id: Date.now(), messenger: '' }],
+    location: { city: '', country: '' }
+  });
 
-  const addField = (setState, fields, limit) => {
-    if (fields.length < limit) {
-      setState([...fields, { id: Date.now(), value: '' }]);
+  const addField = (key, limit) => {
+    if (basicInfo[key].length < limit) {
+      setBasicInfoState({
+        ...basicInfo,
+        [key]: [...basicInfo[key], { id: Date.now(), value: '' }]
+      });
     }
   };
 
-  const removeField = (setState, fields, id) => {
-    setState(fields.filter(field => field.id !== id));
+  const removeField = (key, id) => {
+    setBasicInfoState({
+      ...basicInfo,
+      [key]: basicInfo[key].filter(field => field.id !== id)
+    });
   };
 
-  const handleInputChange = (setState, fields, id, key, value) => {
-    setState(fields.map(field => field.id === id ? { ...field, [key]: value } : field));
+  const handleInputChange = (key, id, subKey, value) => {
+    setBasicInfoState({
+      ...basicInfo,
+      [key]: basicInfo[key].map(field => field.id === id ? { ...field, [subKey]: value } : field)
+    });
+  };
+
+  const handleChange = (key, value) => {
+    setBasicInfoState({
+      ...basicInfo,
+      [key]: value
+    });
   };
 
   const handleSave = () => {
-    setBasicInfo({ firstname, lastname, languages, nationalities, socialAccounts, messengers, location });
+    setBasicInfo(basicInfo);
   };
 
   useEffect(() => {
-    setBasicInfo({ firstname, lastname, languages, nationalities, socialAccounts, messengers, location });
-  }, [firstname, lastname, languages, nationalities, socialAccounts, messengers, location]);
+    setBasicInfo(basicInfo);
+  }, [basicInfo]);
 
   return (
     <div className="w-full bg-white p-10 rounded-lg shadow-md">
@@ -53,8 +71,8 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
             <input
               type="text"
               id="firstName"
-              value={firstname}
-              onChange={e => setFirstName(e.target.value)}
+              value={basicInfo.firstname}
+              onChange={e => handleChange('firstname', e.target.value)}
               placeholder="First Name"
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             />
@@ -67,8 +85,8 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
             <input
               type="text"
               id="lastName"
-              value={lastname}
-              onChange={e => setLastName(e.target.value)}
+              value={basicInfo.lastname}
+              onChange={e => handleChange('lastname', e.target.value)}
               placeholder="Last Name"
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             />
@@ -78,19 +96,19 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
         {/* Language Fields */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Languages</label>
-          {languages.map((language, index) => (
+          {basicInfo.languages.map((language, index) => (
             index < 5 && (
               <div key={language.id} className="flex items-center space-x-4 mt-2">
                 <input
                   type="text"
                   value={language.language}
-                  onChange={e => handleInputChange(setLanguages, languages, language.id, 'language', e.target.value)}
+                  onChange={e => handleInputChange('languages', language.id, 'language', e.target.value)}
                   placeholder="Language"
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
                 <select
                   value={language.level}
-                  onChange={e => handleInputChange(setLanguages, languages, language.id, 'level', e.target.value)}
+                  onChange={e => handleInputChange('languages', language.id, 'level', e.target.value)}
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
                   <option value="">Level</option>
@@ -101,7 +119,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
                 {index > 0 && (
                   <button
                     type="button"
-                    onClick={() => removeField(setLanguages, languages, language.id)}
+                    onClick={() => removeField('languages', language.id)}
                     className="text-red-500 text-sm p-2"
                   >
                     <DeleteButton />
@@ -112,7 +130,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           ))}
           <button
             type="button"
-            onClick={() => addField(setLanguages, languages, 5)}
+            onClick={() => addField('languages', 5)}
             className="mt-2 text-blue-500 text-sm hover:underline"
           >
             + Add one more
@@ -122,12 +140,12 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
         {/* Nationality Fields */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Nationalities</label>
-          {nationalities.map((nationality, index) => (
+          {basicInfo.nationalities.map((nationality, index) => (
             index < 3 && (
               <div key={nationality.id} className="flex items-center space-x-4 mt-2">
                 <select
                   value={nationality.nationality}
-                  onChange={e => handleInputChange(setNationalities, nationalities, nationality.id, 'nationality', e.target.value)}
+                  onChange={e => handleInputChange('nationalities', nationality.id, 'nationality', e.target.value)}
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
                   <option value="">Country</option>
@@ -137,7 +155,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
                 {index > 0 && (
                   <button
                     type="button"
-                    onClick={() => removeField(setNationalities, nationalities, nationality.id)}
+                    onClick={() => removeField('nationalities', nationality.id)}
                     className="text-red-500 text-sm p-2"
                   >
                     <DeleteButton />
@@ -148,7 +166,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           ))}
           <button
             type="button"
-            onClick={() => addField(setNationalities, nationalities, 3)}
+            onClick={() => addField('nationalities', 3)}
             className="mt-2 text-blue-500 text-sm hover:underline"
           >
             + Add one more
@@ -158,20 +176,20 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
         {/* Social Media Accounts */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Social Media Accounts</label>
-          {socialAccounts.map((account, index) => (
+          {basicInfo.socialAccounts.map((account, index) => (
             index < 5 && (
               <div key={account.id} className="flex items-center space-x-4 mt-2">
                 <input
                   type="text"
                   value={account.account}
-                  onChange={e => handleInputChange(setSocialAccounts, socialAccounts, account.id, 'account', e.target.value)}
+                  onChange={e => handleInputChange('socialAccounts', account.id, 'account', e.target.value)}
                   placeholder="Social Media Account ID"
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
                 {index > 0 && (
                   <button
                     type="button"
-                    onClick={() => removeField(setSocialAccounts, socialAccounts, account.id)}
+                    onClick={() => removeField('socialAccounts', account.id)}
                     className="text-red-500 text-sm p-2"
                   >
                     <DeleteButton />
@@ -182,7 +200,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           ))}
           <button
             type="button"
-            onClick={() => addField(setSocialAccounts, socialAccounts, 5)}
+            onClick={() => addField('socialAccounts', 5)}
             className="mt-2 text-blue-500 text-sm hover:underline"
           >
             + Add one more
@@ -192,20 +210,20 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
         {/* Messenger */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Messenger</label>
-          {messengers.map((messenger, index) => (
+          {basicInfo.messengers.map((messenger, index) => (
             index < 3 && (
               <div key={messenger.id} className="flex items-center space-x-4 mt-2">
                 <input
                   type="text"
                   value={messenger.messenger}
-                  onChange={e => handleInputChange(setMessengers, messengers, messenger.id, 'messenger', e.target.value)}
+                  onChange={e => handleInputChange('messengers', messenger.id, 'messenger', e.target.value)}
                   placeholder="Messenger ID"
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
                 {index > 0 && (
                   <button
                     type="button"
-                    onClick={() => removeField(setMessengers, messengers, messenger.id)}
+                    onClick={() => removeField('messengers', messenger.id)}
                     className="text-red-500 text-sm p-2"
                   >
                     <DeleteButton />
@@ -216,17 +234,17 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           ))}
           <button
             type="button"
-            onClick={() => addField(setMessengers, messengers, 3)}
+            onClick={() => addField('messengers', 3)}
             className="mt-2 text-blue-500 text-sm hover:underline"
           >
             + Add one more
           </button>
         </div>
 
-        {/* Location
+        {/* Location */}
         <div>
-          <LocationInput setLocation={setLocation} />
-        </div> */}
+          <LocationInput setLocation={location => handleChange('location', location)} />
+        </div>
 
         {/* Navigation Buttons */}
         <div className="flex justify-between items-center">
