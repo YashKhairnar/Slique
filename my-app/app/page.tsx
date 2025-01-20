@@ -57,10 +57,9 @@ const recommended_models = [
            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
            {recommended_models.map((model) => (
                           <ModelCard
-                           key={model.id}
                            photo={model.photo}
                            location={model.location}
-                           id={model.id} // Pass the unique ID here
+                           userId={model.id} // Pass the unique ID here
                          />
                        ))}
            </div>
@@ -73,8 +72,8 @@ const recommended_models = [
                           <ModelCard
                            key={model.id}
                            photo={model.mediaInfo.mainImage}
-                           location={`${model.basicInfo.location.city || "city"}, ${model.basicInfo.location.country||"country"}`}
-                          //  id={model.id} // Pass the unique ID here
+                           location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country||"Country"}`}
+                           id={model.id} // Pass the unique ID here
                          />
                        ))}
            </div>
