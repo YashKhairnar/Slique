@@ -1,44 +1,66 @@
 'use client';
 import { useState, useEffect } from 'react';
-import '@/app/styles/ToggleSwitch.css'; // Assuming you have a CSS file for styling
+import '@/app/styles/ToggleSwitch.css';
 
 const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const [mainImageMode, setMainImageMode] = useState("direct");
   const [detailedImageMode, setDetailedImageMode] = useState("direct");
   const [videoMode, setVideoMode] = useState("direct");
   const [mainImage, setMainImage] = useState(null);
+  const [mainImagePreview, setMainImagePreview] = useState(null);
   const [detailedImages, setDetailedImages] = useState([]);
+  const [detailedImagePreviews, setDetailedImagePreviews] = useState([]);
   const [videos, setVideos] = useState([]);
   const [videoURLs, setVideoURLs] = useState([""]);
 
   useEffect(() => {
-    setMediaData({ mainImageMode, detailedImageMode, videoMode, mainImage, detailedImages, videos });
-  }, [mainImageMode, detailedImageMode, videoMode, mainImage, detailedImages, videos]);
+    setMediaData({ 
+      mainImageMode, 
+      detailedImageMode, 
+      videoMode, 
+      mainImage, 
+      detailedImages, 
+      videos 
+    });
+  }, [mainImageMode, detailedImageMode, videoMode, mainImage, detailedImages, videos, setMediaData]);
+
+  // Cleanup URLs when component unmounts
+  useEffect(() => {
+    return () => {
+      if (mainImagePreview) URL.revokeObjectURL(mainImagePreview);
+      detailedImagePreviews.forEach(url => URL.revokeObjectURL(url));
+    };
+  }, [mainImagePreview, detailedImagePreviews]);
 
   const handleMainImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setMainImage(file);
+      const imageUrl = URL.createObjectURL(file);
+      setMainImagePreview(imageUrl);
+      setMainImage(imageUrl);
     }
   };
 
   const handleDetailedImageUpload = (event) => {
     const files = Array.from(event.target.files);
     if (files.length > 0) {
-      setDetailedImages((prev) => [...prev, ...files].slice(0, 10));
+      const imageUrls = files.map(file => URL.createObjectURL(file));
+      setDetailedImagePreviews(prev => [...prev, ...imageUrls].slice(0, 10));
+      setDetailedImages(prev => [...prev, ...imageUrls].slice(0, 10));
     }
   };
 
   const handleVideoUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setVideos((prev) => [...prev, file].slice(0, 3));
+      const videoUrl = URL.createObjectURL(file);
+      setVideos(prev => [...prev, videoUrl].slice(0, 3));
     }
   };
 
   const handleAddURLField = () => {
     if (videoURLs.length < 3) {
-      setVideoURLs((prev) => [...prev, ""]);
+      setVideoURLs(prev => [...prev, ""]);
     }
   };
 
@@ -51,40 +73,21 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const handleURLSubmit = (index) => {
     const url = videoURLs[index];
     if (url && !videos.includes(url)) {
-      setVideos((prev) => [...prev, url].slice(0, 3));
+      setVideos(prev => [...prev, url].slice(0, 3));
     }
   };
 
   const handleSave = () => {
-    const formData = new FormData();
-
-    // Add main image
-    if (mainImage && mainImageMode === "direct") {
-      formData.append("mainImage", mainImage);
-    } else if (mainImageMode === "cloud") {
-      formData.append("mainImageURL", mainImage);
-    }
-
-    // Add detailed images
-    detailedImages.forEach((image, index) => {
-      formData.append(`detailedImage_${index}`, image);
-    });
-
-    // Add videos
-    videos.forEach((video, index) => {
-      if (typeof video === "string") {
-        formData.append(`videoURL_${index}`, video); // Add video URL
-      } else {
-        formData.append(`video_${index}`, video); // Add video file
-      }
-    });
-
-    // Log formData content for debugging
-    for (let pair of formData.entries()) {
-      console.log(pair[0] + ": ", pair[1]);
-    }
-
-   
+    const mediaData = {
+      mainImageMode,
+      detailedImageMode,
+      videoMode,
+      mainImage,
+      detailedImages,
+      videos
+    };
+    console.log('Saved Media Data:', mediaData);
+    setMediaData(mediaData);
   };
 
   const ToggleSwitch = ({ mode, setMode }) => (
@@ -101,6 +104,31 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
       >
         Cloud
       </button>
+    </div>
+  );
+
+  const MainImagePreview = () => (
+    mainImagePreview && (
+      <div className="mt-2">
+        <img 
+          src={mainImagePreview} 
+          alt="Main preview" 
+          className="h-32 object-cover"
+        />
+      </div>
+    )
+  );
+
+  const DetailedImagesPreview = () => (
+    <div className="mt-2 flex flex-wrap gap-2">
+      {detailedImagePreviews.map((url, index) => (
+        <img 
+          key={index}
+          src={url}
+          alt={`Detailed ${index + 1}`}
+          className="h-24 w-24 object-cover"
+        />
+      ))}
     </div>
   );
 
@@ -129,7 +157,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
               className="border-2 border-dashed border-gray-400 h-32 w-full mt-2 flex items-center justify-center cursor-pointer"
             >
               {mainImage ? (
-                <p className="text-green-500">Image ready for upload</p>
+                <MainImagePreview />
               ) : (
                 <p className="text-gray-400">600px or larger (3:4)</p>
               )}
@@ -168,6 +196,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
             >
               <p className="text-gray-400">600px or larger (3:4)</p>
             </label>
+            <DetailedImagesPreview />
           </div>
         ) : (
           <div className="mt-2">
@@ -232,32 +261,32 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
         )}
       </div>
 
-     
+      {/* Navigation Buttons */}
       <div className="flex justify-between items-center">
+        <button
+          type="button"
+          onClick={handleSave}
+          className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+        >
+          Save
+        </button>
+        <div className="space-x-4">
           <button
             type="button"
-            onClick={handleSave}
-            className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+            onClick={onPrevious}
+            className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
           >
-            Save
+            Previous
           </button>
-          <div className="space-x-4">
-            <button
-              type="button"
-              onClick={onPrevious}
-              className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              onClick={onNext}
-              className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-            >
-              Next
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onNext}
+            className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+          >
+            Next
+          </button>
         </div>
+      </div>
     </div>
   );
 };

@@ -2,10 +2,10 @@ import { MdLocationOn } from "react-icons/md";
 import Link from 'next/link';
 import LikeButton from "./likebutton";
 
-export default function ModelCard({ photo, location, id }) {
-  const defaultImage = "https://via.placeholder.com/150?text=No+Image"
+export default function ModelCard({ photo, location, userId }) {
+  console.log(id); // Debug log
   return (
-    <Link href={`/models/${id}`}>
+    <Link href={`/models/${userId}`}>
       <div
       className="rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden"
       data-v0-t="card"

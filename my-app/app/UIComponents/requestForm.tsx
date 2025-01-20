@@ -2,8 +2,8 @@
 import DropDown from "./dropdown"
 import {Slider} from "@nextui-org/slider";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { CalendarModal } from "./calender-modal";
+// import { Button } from "@/components/ui/button";
+// import { CalendarModal } from "./calender-modal";
 
 const usage = {
     'title':"Usage",
@@ -160,11 +160,11 @@ export default function RequestForm(){
             <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Expected Shooting date
                 </label>
-            <Button
+            {/* <Button
               variant="outline"
               className="w-full flex items-center gap-2 px-4 py-3"
               onClick={() => setIsCalendarOpen(true)}
-            >
+            > */}
               {/* <Calendar className="h-5 w-5" /> */}
               <span>
                 {selectedDate
@@ -173,7 +173,7 @@ export default function RequestForm(){
                     : format(selectedDate.from, 'yyyy-MM-dd')
                   : 'Select dates'}
               </span>
-            </Button>
+            {/* </Button> */}
         </div>
 
         {/* deadline for recruitment */}
@@ -181,24 +181,24 @@ export default function RequestForm(){
             <label className="text-sm font-bold peer-disabled:opacity-70 peer-disabled:cursor-not-allowed">
                       Deadline for recruitment
                 </label>
-            <Button
+            {/* <Button
                       variant="outline"
                       className="w-full flex text-sm items-center gap-2 px-4 py-3"
                       onClick={() => setIsDeadlineCalendarOpen(true)}
             >
-            <Calendar className="h-5 w-5" />
+            <Calendar className="h-5 w-5" /> */}
             <span>
               {recruitmentDeadline
                 ? format(recruitmentDeadline, 'yyyy-MM-dd')
                 : 'Select date'}
             </span>
-            </Button>
+            {/* </Button> */}
           </div>
 
           
         <button className="bg-[#82E0D4] text-black p-2 m-6 w-full rounded-lg">Inquire Now</button>
 
-        <CalendarModal
+        {/* <CalendarModal
         isOpen={isCalendarOpen}
         onClose={() => setIsCalendarOpen(false)}
         onSelect={(date) => {
@@ -218,7 +218,7 @@ export default function RequestForm(){
         }}
         selectedDate={recruitmentDeadline ? { from: recruitmentDeadline, to: recruitmentDeadline } : undefined}
         type="single-calendar"
-      />
+      /> */}
       </div>
     )
 }
