@@ -3,6 +3,7 @@ import Link from 'next/link';
 import LikeButton from "./likebutton";
 
 export default function ModelCard({ photo, location, id }) {
+  const defaultImage = "https://via.placeholder.com/150?text=No+Image"
   return (
     <Link href={`/models/${id}`}>
       <div
@@ -12,7 +13,7 @@ export default function ModelCard({ photo, location, id }) {
 
       <div>
           <img
-          src={photo}
+          src={photo || defaultImage}
             alt="Model"
             className="aspect-[3/4] h-auto w-full object-cover"
             height="400"

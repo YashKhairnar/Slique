@@ -1,9 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-export default function AgencyVisa({ onNext, onPrevious }) {
-  const [hasAgency, setHasAgency] = useState(false);
-  const [isCitizen, setIsCitizen] = useState(false);
+export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
   const [formData, setFormData] = useState({
     hasAgency: false,
     agencyName: '',
@@ -15,16 +13,6 @@ export default function AgencyVisa({ onNext, onPrevious }) {
     idUpload: null,
   });
 
-  const handleHasAgencyChange = (value) => {
-    setHasAgency(value);
-    setFormData(prev => ({ ...prev, hasAgency: value }));
-  };
-
-  const handleIsCitizenChange = (value) => {
-    setIsCitizen(value);
-    setFormData(prev => ({ ...prev, isCitizen: value }));
-  };
-
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -35,12 +23,16 @@ export default function AgencyVisa({ onNext, onPrevious }) {
     setFormData(prev => ({ ...prev, [name]: files[0] }));
   };
 
+  const handleRadioChange = (name, value) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
   useEffect(() => {
-    setFormData(prev => ({ ...prev, hasAgency, isCitizen }));
-  }, [hasAgency, isCitizen]);
+    setAgencyInfo(formData);
+  }, [formData]);
 
   const handleSave = () => {
-    setFormData(prev => ({ ...prev, hasAgency, isCitizen }));
+    setAgencyInfo(formData);
   };
 
   return (
@@ -58,8 +50,8 @@ export default function AgencyVisa({ onNext, onPrevious }) {
                 type="radio"
                 name="hasAgency"
                 value="yes"
-                checked={hasAgency === true}
-                onChange={() => handleHasAgencyChange(true)}
+                checked={formData.hasAgency === true}
+                onChange={() => handleRadioChange('hasAgency', true)}
                 className="text-blue-600"
               />
               <span>Yes</span>
@@ -69,8 +61,8 @@ export default function AgencyVisa({ onNext, onPrevious }) {
                 type="radio"
                 name="hasAgency"
                 value="no"
-                checked={hasAgency === false}
-                onChange={() => handleHasAgencyChange(false)}
+                checked={formData.hasAgency === false}
+                onChange={() => handleRadioChange('hasAgency', false)}
                 className="text-blue-600"
               />
               <span>No</span>
@@ -78,7 +70,7 @@ export default function AgencyVisa({ onNext, onPrevious }) {
           </div>
         </div>
 
-        {hasAgency && (
+        {formData.hasAgency && (
           <>
             <div>
               <label className="block text-sm font-medium text-gray-700 mt-4">Agency Name</label>
@@ -125,8 +117,8 @@ export default function AgencyVisa({ onNext, onPrevious }) {
                 type="radio"
                 name="isCitizen"
                 value="yes"
-                checked={isCitizen === true}
-                onChange={() => handleIsCitizenChange(true)}
+                checked={formData.isCitizen === true}
+                onChange={() => handleRadioChange('isCitizen', true)}
                 className="text-blue-600"
               />
               <span>Yes</span>
@@ -136,8 +128,8 @@ export default function AgencyVisa({ onNext, onPrevious }) {
                 type="radio"
                 name="isCitizen"
                 value="no"
-                checked={isCitizen === false}
-                onChange={() => handleIsCitizenChange(false)}
+                checked={formData.isCitizen === false}
+                onChange={() => handleRadioChange('isCitizen', false)}
                 className="text-blue-600"
               />
               <span>No</span>
