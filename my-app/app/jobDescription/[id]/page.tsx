@@ -1,5 +1,5 @@
 'use client'
-import Navbar from "@/app/UIComponents/Navbar"
+import Navbar from "@/app/UIComponents/navigation/Navbar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"

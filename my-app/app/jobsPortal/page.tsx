@@ -1,5 +1,5 @@
 import JobCard from "@/app/UIComponents/jobcard"
-import Navbar from "../UIComponents/Navbar";
+import Navbar from "../UIComponents/navigation/Navbar";
 import JobNavBar from "../UIComponents/jobNavbar";
 import { SessionProvider } from "next-auth/react";
 

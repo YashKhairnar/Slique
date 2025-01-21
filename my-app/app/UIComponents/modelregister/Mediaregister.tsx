@@ -140,6 +140,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
 
       {/* Main Image Registration */}
       <div className="mb-6">
+        
         <h2 className="font-semibold mb-2">Main Image Registration (Required)</h2>
         <span className="text-sm text-gray-600">{mainImage ? "1/1" : "0/1"}</span>
         <ToggleSwitch mode={mainImageMode} setMode={setMainImageMode} />
@@ -177,7 +178,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
 
       {/* Detailed Image Registration */}
       <div className="mb-6">
-        <h2 className="font-semibold mb-2">Detailed Image Registration (1 Required)</h2>
+        <h2 className="font-semibold mb-2">Detailed Image Registration (Required)</h2>
         <span className="text-sm text-gray-600">{detailedImages.length}/10</span>
         <ToggleSwitch mode={detailedImageMode} setMode={setDetailedImageMode} />
         {detailedImageMode === "direct" ? (

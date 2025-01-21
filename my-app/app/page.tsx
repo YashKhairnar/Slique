@@ -1,5 +1,5 @@
 import ModelCard from "./UIComponents/modelCard";
-import Navbar from "./UIComponents/Navbar";
+import Navbar from "./UIComponents/navigation/Navbar";
 import VerticalNavbar from "./UIComponents/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
 import { SessionProvider } from "next-auth/react";

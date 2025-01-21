@@ -1,4 +1,4 @@
-import Navbar from "@/app/UIComponents/Navbar"
+import Navbar from "@/app/UIComponents/navigation/Navbar"
 import Sidebar from "@/app/UIComponents/modelregister/registerbar"
 import { SessionProvider } from "next-auth/react"
 

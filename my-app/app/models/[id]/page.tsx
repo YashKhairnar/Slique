@@ -4,16 +4,22 @@ import ImageGallery from "@/app/UIComponents/ImageGallery";
 import RequestForm from "@/app/UIComponents/requestForm";
 import Catalogue from "@/app/UIComponents/catalogue";
 import MessageCard from "@/app/UIComponents/reviewCard";
-import Navbar from "@/app/UIComponents/Navbar";
+import Navbar from "@/app/UIComponents/navigation/Navbar";
 import { SessionProvider } from "next-auth/react";
+import { PrismaClient } from "@prisma/client";
 
 export default async function ModelPage({
   params,
 }: {
-  params: Promise<{ id: Int16Array }>;
+  params: Promise<{ userId: Int16Array }>;
 }) {
-  const id = (await params).id;
-
+  const userId = (await params).userId;
+  const prisma = new PrismaClient()
+  //fetch the models from the model data
+  const model = await prisma.model.findMany({
+    where:{userId:userId}
+  })
+  
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5">
       {/* Navbar */}

@@ -1,5 +1,5 @@
 import {MessageList} from "../UIComponents/messageList";
-import Navbar from "../UIComponents/Navbar";
+import Navbar from "../UIComponents/navigation/Navbar";
 import {MessageDetail} from "../UIComponents/message-details";
 import { SessionProvider } from "next-auth/react";
 
