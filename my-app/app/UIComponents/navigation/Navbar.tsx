@@ -11,7 +11,7 @@ export default function Navbar() {
   
   return (
     <nav className="border-b sticky top-0 bg-white z-50">
-      <div className='px-4 py-3 flex items-center justify-between'>
+      <div className='container mx-auto px-4 py-3 flex items-center justify-between'>
         <div className='flex justify-center items-center space-x-6'>
           <Link href="/" className='font-bold text-2xl'>GLUCK</Link>
           <Link href="/quotation" className='text-sm'>Request a Quote</Link>
