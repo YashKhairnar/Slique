@@ -52,7 +52,6 @@ const recommended_models = [
        <VerticalNavbar/>
        <div className="container mx-auto p-4">
         {/* RECOMMENDED MODELS SECTION */}
-         <section className="mb-12"></section>
            <h2 className="mb-6 text-xl font-semibold">Recommeded Models</h2>
            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
            {recommended_models.map((model) => (
