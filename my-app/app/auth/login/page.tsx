@@ -134,7 +134,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { SessionProvider, signIn} from 'next-auth/react'
 import { signUpSchema } from '@/app/zod'
-import Navbar from '@/app/UIComponents/Navbar'
+import Navbar from '@/app/UIComponents/navigation/Navbar'
 import Link from 'next/link'
 
 export default function Login() {

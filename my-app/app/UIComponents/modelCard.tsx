@@ -3,7 +3,7 @@ import Link from 'next/link';
 import LikeButton from "./likebutton";
 
 export default function ModelCard({ photo, location, userId }) {
-  console.log(id); // Debug log
+  console.log(userId); // Debug log
   return (
     <Link href={`/models/${userId}`}>
       <div
@@ -13,7 +13,7 @@ export default function ModelCard({ photo, location, userId }) {
 
       <div>
           <img
-          src={photo || defaultImage}
+          src={photo}
             alt="Model"
             className="aspect-[3/4] h-auto w-full object-cover"
             height="400"

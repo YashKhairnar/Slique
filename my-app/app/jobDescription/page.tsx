@@ -1,4 +1,4 @@
-import Navbar from '@/app/UIComponents/Navbar';
+import Navbar from '@/app/UIComponents/navigation/Navbar';
 import { useSearchParams } from 'next/navigation';
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"

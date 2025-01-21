@@ -1,5 +1,5 @@
 import { SessionProvider } from "next-auth/react"
-import Navbar from "../UIComponents/Navbar"
+import Navbar from "../UIComponents/navigation/Navbar"
 import { ModelRecruitmentSummaryForm } from "../UIComponents/model-recruitment-summary-form"
 
 export default function ModelRecruitmentSummaryPage() {

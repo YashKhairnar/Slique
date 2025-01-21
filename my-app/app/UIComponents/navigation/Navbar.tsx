@@ -8,6 +8,7 @@ import { signOut } from "next-auth/react";
 import { IoLogOutOutline } from "react-icons/io5"; // Import logout icon
 import Image from "next/image"; // Import Next.js Image component
 import { FiUser } from "react-icons/fi";
+import UserProfilePopup from "./profileButton";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -39,39 +40,9 @@ export default function Navbar() {
               <CiHeart size={24} />
             </button>
 
-            <button className="hover:opacity-75 transition-opacity">
-              <FiUser  size={24}/>
-            </button>
-            <button 
-                onClick={() => signOut({
-                  callbackUrl: '/auth/login'
-                })}
-                className='bg-white text-black rounded-full w-[40px] h-[40px] flex items-center justify-center hover:bg-gray-800 transition-colors'
-                aria-label="Sign out"
-              >
-                <IoLogOutOutline size={24} />
-              </button>
+            <UserProfilePopup/>
 
-            <div className="flex items-center space-x-4">
-              {session.user.image ? (
-                <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden">
-                  <Image
-                    src={session.user.image}
-                    alt="Profile"
-                    fill
-                    className="object-cover"
-                    sizes="40px"
-                  />
-                </div>
-              ) : (
-                <div className="w-[40px] h-[40px] rounded-full bg-gray-200 flex items-center justify-center">
-                  <span className="text-gray-600 text-sm">
-                    {session.user.name?.[0] || session.user.email?.[0]}
-                  </span>
-                </div>
-              )}
-              
-            </div>
+
           </div>
         )}
       </div>
