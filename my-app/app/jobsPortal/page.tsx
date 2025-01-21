@@ -1,6 +1,6 @@
 import JobCard from "@/app/UIComponents/jobcard"
 import Navbar from "../UIComponents/navigation/Navbar";
-import JobNavBar from "../UIComponents/jobNavbar";
+import JobNavBar from "../UIComponents/navigation/jobNavbar";
 import { SessionProvider } from "next-auth/react";
 
 const post: CastingPost = {
@@ -25,12 +25,16 @@ export default function JobPortal(){
                     <Navbar/>
             </SessionProvider>
             <JobNavBar/>
-            <h1 className="px-4 font-bold text-2xl m-4">Jobs you might like</h1>
-            <div className="flex flex-col justify-start w-full">
-                <JobCard post={post}/>
-                <JobCard post={post}/>
-                <JobCard post={post}/>
+            
+            <div className="w-full bg-zinc-200">
+                <div className="container mx-auto flex flex-col justify-start w-full">
+                    <h1 className="px-4 font-bold text-2xl m-4">Jobs you might like</h1>
+                    <JobCard post={post}/>
+                    <JobCard post={post}/>
+                    <JobCard post={post}/>
+                </div>
             </div>
+            
         </div>
     )
 }
