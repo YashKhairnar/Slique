@@ -56,6 +56,7 @@ const recommended_models = [
            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
            {recommended_models.map((model) => (
                           <ModelCard
+                           key={model.id}
                            photo={model.photo}
                            location={model.location}
                            userId={model.id} // Pass the unique ID here
