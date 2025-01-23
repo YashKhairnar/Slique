@@ -1,9 +1,12 @@
 import Navbar from "@/app/UIComponents/navigation/Navbar"
+import { SessionProvider } from "next-auth/react";
 
 export default function Signup() {
   return (
     <>
-    <Navbar/>
+    <SessionProvider>
+      <Navbar/>
+    </SessionProvider>
     </>
   );
 }

@@ -1,17 +1,41 @@
-'use client';
+'uuse client';
 import { useState, useRef, useEffect } from 'react';
-import { format } from 'date-fns';
 import { signOut, useSession } from 'next-auth/react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { getUserType } from '@/app/actions/getUserType';
+import { FaCheck } from 'react-icons/fa'; // Import checkmark icon
 
 const UserProfilePopup = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [userType, setType] = useState("Model")
+  const [userType, setUserType] = useState<string | null>(null);
+  const [selectedView, setSelectedView] = useState<'Model' | 'Client'>('Model');
   const popupRef = useRef(null);
-  const {data:session} = useSession();
-  const Router = useRouter()
-  
+  const { data: session } = useSession();
+  const Router = useRouter();
+
+  // Fetch user type when component mounts
+  useEffect(() => {
+    async function fetchUserType() {
+      if (session?.user?.id) {
+        try {
+          const result = await getUserType(session.user.id);
+          const type = result.type?.toLowerCase() || null;
+          setUserType(type);
+          if (type) {
+            setSelectedView(type === 'model' ? 'Model' : 'Client');
+          }
+        } catch (error) {
+          console.error('Error fetching user type:', error);
+        }
+      }
+    }
+
+    fetchUserType();
+  }, [session?.user?.id]);
+
+
+  //
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (popupRef.current && !popupRef.current.contains(event.target)) {
@@ -22,14 +46,17 @@ const UserProfilePopup = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const switchUser = ()=>{
-    if(userType=='Model'){
-        setType("Client")
+  //
+  const switchUser = () => {
+    // Only allow switching if userType is null
+    if (!userType) {
+      setSelectedView(prev => prev === 'Model' ? 'Client' : 'Model');
     }
-    else{
-        setType("Model")
-    }
-  }
+  };
+
+  const isModel = userType === 'model';
+  const isClient = userType === 'client';
+  const canToggle = !userType;
 
   return (
     <div className="relative">
@@ -55,15 +82,14 @@ const UserProfilePopup = () => {
         </svg>
       </button>
 
-      {/* Popup Menu */}
       {isOpen && (
         <div
           ref={popupRef}
           className="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-lg py-1 z-50 border border-gray-200"
         >
-          {/* User Info Section */}
+          {/* User Profile Section */}
           <div className="px-4 py-3 border-b border-gray-200 flex flex-col items-center">
-            
+            {/* Profile Image */}
             <div className="flex items-center space-x-4">
               {session?.user?.image ? (
                 <div className="relative w-[60px] h-[60px] rounded-full overflow-hidden">
@@ -84,38 +110,78 @@ const UserProfilePopup = () => {
               )}
             </div>
 
-            <p className="text-lg font-medium text-gray-700 p-2 items-center">{session?.user?.name}</p>
-            
+            <p className="text-lg font-medium text-gray-700 p-2 items-center">
+              {session?.user?.name}
+            </p>
+
+            {/* Toggle View Buttons - Only show both if userType is null */}
             <div className='bg-gray-200 flex space-x-6 p-1 rounded-full'>
-                <button className={`px-3 py-2 ${
-                      userType === 'Model' 
-                        ? 'bg-white rounded-full text-green-500 font-bold' 
-                        : ''
-                    }`}
-                    onClick={switchUser}>Model</button>
-                <button className={`px-3 py-2 ${
-                      userType === 'Client' 
-                        ? 'bg-white rounded-full text-green-500 font-bold' 
-                        : ''
-                    }`} onClick={switchUser}>Client</button>
+              {(!userType || isModel) && (
+                <button 
+                  className={`px-3 py-2 ${
+                    selectedView === 'Model' 
+                      ? 'bg-white rounded-full text-green-500 font-bold' 
+                      : ''
+                  }`}
+                  onClick={switchUser}
+                  disabled={!canToggle}
+                >
+                  Model
+                </button>
+              )}
+              {(!userType || isClient) && (
+                <button 
+                  className={`px-3 py-2 ${
+                    selectedView === 'Client' 
+                      ? 'bg-white rounded-full text-green-500 font-bold' 
+                      : ''
+                  }`}
+                  onClick={switchUser}
+                  disabled={!canToggle}
+                >
+                  Client
+                </button>
+              )}
             </div>
 
+            {/* Registration Buttons */}
             <div className='py-2 w-full'>
-                {userType=='Model' ?(
-                    <div className='flex flex-col space-y-4 py-4'>
-                        <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'
-                                onClick={()=>Router.push('/register/model')}>Model Registration</button>
-                        <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>Model Manager</button>
-                    </div>
-                ):(
-                    <div className='flex flex-col space-y-4 py-4'>
-                    <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>Client Registration</button>
-                    <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>Client Manager</button>
+              {selectedView === 'Model' && (
+                <div className='flex flex-col space-y-4 py-4'>
+                  <button 
+                    className={`p-2 ${isModel ? 'bg-green-200 text-green-700' : 'bg-violet-200 text-violet-700'} 
+                      font-bold text-md rounded-lg px-4 flex justify-evenly items-center`}
+                    onClick={() => !isModel && Router.push('/register/model')}
+                    disabled={isModel}
+                  >
+                    Model Registration
+                    {isModel && <FaCheck className="text-green-700" />}
+                  </button>
+                  <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
+                    Model Manager
+                  </button>
                 </div>
-                )}
+              )}
+
+              {selectedView === 'Client' && (
+                <div className='flex flex-col space-y-4 py-4'>
+                  <button 
+                    className={`p-2 ${isClient ? 'bg-green-200 text-green-700' : 'bg-violet-200 text-violet-700'} 
+                      font-bold text-md rounded-lg px-4 flex justify-evenly items-center`}
+                    onClick={() => !isClient && Router.push('/register/client')}
+                    disabled={isClient}
+                  >
+                    Client Registration
+                    {isClient && <FaCheck className="text-green-700" />}
+                  </button>
+                  <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
+                    Client Manager
+                  </button>
+                </div>
+              )}
             </div>
           </div>
-
+          
           {/* Menu Items */}
           <div className="py-1">
             <a
