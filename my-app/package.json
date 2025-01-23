@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
+    "@heroui/card": "^2.2.10",
     "@heroui/checkbox": "^2.3.9",
     "@heroui/date-picker": "^2.3.10",
     "@heroui/dropdown": "^2.3.10",
