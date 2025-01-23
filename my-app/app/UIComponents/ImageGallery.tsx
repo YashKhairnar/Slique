@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { FiDownload } from "react-icons/fi";
 
-export default function ImageGallery() {
+export default function ImageGallery({images,mainImage}) {
   return (
     <div className="w-100 p-4">
 
@@ -15,9 +15,9 @@ export default function ImageGallery() {
 
       <div className="grid grid-cols-3 gap-4">
         {/* Large image on the left */}
-        <div className="col-span-1 row-span-2">
+        <div className="col-span-1 row-span-2 bg-black">
           <Image
-            src="/svgs/imageHolder.png?height=600&width=400"
+            src={mainImage}
             alt="Large gallery image"
             width={400}
             height={600}
@@ -26,11 +26,11 @@ export default function ImageGallery() {
         </div>
 
         {/* 4 images on the upper right */}
-        <div className="col-span-2 grid grid-cols-4 gap-4">
-          {[...Array(4)].map((_, index) => (
+        <div className="col-span-2 grid grid-cols-4 gap-4 bg-black">
+          {(images || []).slice(0, 4).map((image, index) => (
             <Image
               key={`upper-${index}`}
-              src={`/svgs/imageHolder.png?height=150&width=150&text=Image${index + 1}`}
+              src={image}
               alt={`Gallery image ${index + 1}`}
               width={150}
               height={150}
@@ -40,11 +40,11 @@ export default function ImageGallery() {
         </div>
 
         {/* 3 images on the lower right */}
-        <div className="col-span-2 grid grid-cols-3 gap-4">
-          {[...Array(3)].map((_, index) => (
+        <div className="col-span-2 grid grid-cols-3 gap-4 bg-black">
+          {images.slice(4,7).map((image, index) => (
             <Image
               key={`lower-${index}`}
-              src={`/svgs/imageHolder.png?height=150&width=200&text=Image${index + 5}`}
+              src={image}
               alt={`Gallery image ${index + 5}`}
               width={200}
               height={150}

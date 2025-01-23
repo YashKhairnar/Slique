@@ -1,4 +1,4 @@
-export default function ModelInfoCard(){
+export default function ModelInfoCard({modelDetails}){
     return (
     
       <div className="bg-gray-700 text-white rounded-lg p-4 m-4 w-5/6">
@@ -17,55 +17,55 @@ export default function ModelInfoCard(){
           {/* Height */}
           <div>
             <p className="text-sm">Height (cm)</p>
-            <p className="font-bold">175</p>
+            <p className="font-bold">{modelDetails.modelInfo.height}</p>
           </div>
   
           {/* Hair Color */}
           <div>
             <p className="text-sm">Hair Color</p>
-            <p className="font-bold">Brown</p>
+            <p className="font-bold">{modelDetails.modelInfo.hairColor}</p>
           </div>
   
           {/* Bust */}
           <div>
             <p className="text-sm">Bust (cm)</p>
-            <p className="font-bold">83</p>
+            <p className="font-bold">{modelDetails.modelInfo.bust}</p>
           </div>
   
           {/* Waist */}
           <div>
             <p className="text-sm">Waist (cm)</p>
-            <p className="font-bold">59</p>
+            <p className="font-bold">{modelDetails.modelInfo.waist}</p>
           </div>
   
           {/* Hip */}
           <div>
             <p className="text-sm">Hips (cm)</p>
-            <p className="font-bold">88</p>
+            <p className="font-bold">{modelDetails.modelInfo.hips}</p>
           </div>
   
           {/* Top Size */}
           <div>
             <p className="text-sm">Top Size</p>
-            <p className="font-bold">Large</p>
+            <p className="font-bold">{modelDetails.modelInfo.topSize}</p>
           </div>
   
           {/* Bottom Size */}
           <div>
             <p className="text-sm">Bottom Size</p>
-            <p className="font-bold">Small</p>
+            <p className="font-bold">{modelDetails.modelInfo.bottomSize}</p>
           </div>
   
           {/* Shoe Size */}
           <div>
             <p className="text-sm">Shoe Size (mm)</p>
-            <p className="font-bold">230</p>
+            <p className="font-bold">{modelDetails.modelInfo.shoeSize}</p>
           </div>
   
           {/* Eye Color */}
           <div>
             <p className="text-sm">Eye Color</p>
-            <p className="font-bold">Hazel</p>
+            <p className="font-bold">{modelDetails.modelInfo.eyeColor}</p>
           </div>
         </div>
       </div>
