@@ -28,6 +28,8 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   Model         Model[]
+  Jobs          Job[]
+  Client        Client[]
 }
 
 // 2. Account Model (for OAuth)
@@ -84,4 +86,55 @@ model Model {
   workInfo    Json
   eduInfo     Json
   skillInfo   Json
+}
+
+//6. MODEL client
+model Client {
+  iid                             String   @id @default(cuid())
+  userId                          String
+  user                            User     @relation(fields: [userId], references: [id])
+  createdAt                       DateTime @default(now())
+  updatedAt                       DateTime @updatedAt
+  name                            String
+  email                           String   @unique
+  country                         String
+  companyName                     String
+  businessRegistrationNumber      String
+  representative                  String
+  contactPerson                   String
+  contactNumber                   String
+  businessRegistrationCertificate String
+  companyWebsite                  String? // Optional
+  instagram                       String? // Optional
+  companyDescription              String? // Optional
+}
+
+//7. MODEL Job
+model Job {
+  id                           String    @id @default(cuid())
+  clientId                     String
+  client                       User      @relation(fields: [clientId], references: [id])
+  title                        String
+  budget                       Float
+  status                       JobStatus
+  recruits                     Int
+  applicants                   Int
+  deadline                     DateTime
+  hours                        Int
+  expected_shooting_data_range DateTime
+  contentType                  String
+  shootingType                 String
+  modelsRequired               Int
+  scope                        String // domestic OR international
+  gender                       String
+  exposure                     Boolean
+  additionalInfo               String
+  createdAt                    DateTime  @default(now())
+  updatedAt                    DateTime  @updatedAt
+}
+
+enum JobStatus {
+  OPEN
+  CLOSED
+  IN_PROGRESS
 }
