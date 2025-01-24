@@ -90,17 +90,15 @@ model Model {
 
 //6. MODEL client
 model Client {
-  iid                             String   @id @default(cuid())
+  id                              String   @id @default(cuid())
   userId                          String
   user                            User     @relation(fields: [userId], references: [id])
   createdAt                       DateTime @default(now())
   updatedAt                       DateTime @updatedAt
-  name                            String
   email                           String   @unique
   country                         String
   companyName                     String
   businessRegistrationNumber      String
-  representative                  String
   contactPerson                   String
   contactNumber                   String
   businessRegistrationCertificate String
@@ -108,6 +106,7 @@ model Client {
   instagram                       String? // Optional
   companyDescription              String? // Optional
 }
+
 
 //7. MODEL Job
 model Job {
