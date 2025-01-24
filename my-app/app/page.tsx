@@ -1,7 +1,7 @@
 // app/page.tsx
 import ModelCard from "./UIComponents/modelCard";
 import Navbar from "./UIComponents/navigation/Navbar";
-import VerticalNavbar from "./UIComponents/verticalNavbar";
+import VerticalNavbar from "./UIComponents/navigation/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
 import { PrismaClient } from "@prisma/client";
 import { SessionProvider } from "next-auth/react";
