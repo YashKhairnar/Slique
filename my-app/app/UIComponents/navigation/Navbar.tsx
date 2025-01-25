@@ -5,13 +5,39 @@ import { useSession } from "next-auth/react";
 import UserProfilePopup from "./profileButton";
 import { useRouter } from "next/navigation";
 import NotificationPopup from "./notificationButton";
+import { getUserType } from "@/app/actions/getUserType";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
+  const [userType,setUserType] = useState<string | null>(null);
   const { data: session } = useSession();
   const router = useRouter()
   
+   // Fetch user type when component mounts
+  useEffect(() => {
+      async function fetchUserType() {
+        if (session?.user?.id) {
+          try {
+            const result = await getUserType(session.user.id);
+            const type = result.type?.toLowerCase() || null;
+            setUserType(type);
+          } catch (error) {
+            console.error('Error fetching user type:', error);
+          }
+        }
+      }
+      
+    fetchUserType();
+  }, [session?.user?.id]);
+
+  
   const moveToLikedPage = ()=>{
-    router.push('/liked/jobs')
+    if (userType=='model'){
+      router.push('/liked/jobs')
+    }
+    if( userType=='client'){
+      router.push('/liked/models')
+    }
   }
 
   return (
@@ -19,7 +45,7 @@ export default function Navbar() {
       <div className='container mx-auto px-4 py-3 flex items-center justify-between'>
         <div className='flex justify-center items-center space-x-6'>
           <Link href="/" className='font-bold text-2xl'>GLUCK</Link>
-          <Link href="/quotation" className='text-sm'>Request a Quote</Link>
+          {userType!='model' && (<Link href="/quotation" className='text-sm'>Request a Quote</Link>)}
           <Link href="/jobsPortal" className='text-sm'>Casting Place</Link>
           <Link href="/" className='text-sm'>Community</Link>
           <Link href="/message" className='text-sm'>Message</Link>
@@ -38,7 +64,7 @@ export default function Navbar() {
               className="hover:opacity-75 transition-opacity"
               onClick={moveToLikedPage}>
             <svg
-                className="w-6 h-6 text-gray-600"
+                className="w-6 h-6 text-black"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

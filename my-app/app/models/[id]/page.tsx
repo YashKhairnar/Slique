@@ -50,7 +50,7 @@ export default async function ModelPage({
   }
 
   return (
-    <div className=" min-h-screen w-full flex flex-col space-y-5">
+    <div className=" min-h-screen w-full flex flex-col space-y-5 bg-zinc-200">
       {/* Navbar */}
       <SessionProvider>
         <Navbar/>
@@ -70,6 +70,7 @@ export default async function ModelPage({
        {/* Image Gallery */}
         <div>
           <ImageGallery 
+            name = {modelDetails.basicInfo?.firstname}
             images={modelDetails.mediaInfo?.detailedImages || []}
             mainImage={modelDetails.mediaInfo?.mainImage}
           />

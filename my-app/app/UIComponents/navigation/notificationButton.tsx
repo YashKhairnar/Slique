@@ -56,7 +56,7 @@ const NotificationPopup = () => {
         aria-label="Notifications"
       >
         <svg
-          className="w-6 h-6 text-gray-600"
+          className="w-6 h-6 text-black"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
