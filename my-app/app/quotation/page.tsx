@@ -7,14 +7,12 @@ import { SessionProvider } from 'next-auth/react';
 
 const QuotationPage = () => {
   return (
-    <>
+    <div className='bg-zinc-200 h-screen'>
       <SessionProvider>
               <Navbar/>
        </SessionProvider>
-      <VerticalNavbar />
-      <FilterBar />
       <QuotationBox/>
-      </>
+    </div>
       
 
   );

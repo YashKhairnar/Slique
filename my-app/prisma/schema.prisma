@@ -107,15 +107,15 @@ model Client {
   companyDescription              String? // Optional
 }
 
-
 //7. MODEL Job
 model Job {
   id                           String    @id @default(cuid())
   clientId                     String
   client                       User      @relation(fields: [clientId], references: [id])
   title                        String
-  budget                       Float
-  status                       JobStatus
+  description                  String
+  budget                       Int
+  status                       String
   recruits                     Int
   applicants                   Int
   deadline                     DateTime
@@ -126,14 +126,9 @@ model Job {
   modelsRequired               Int
   scope                        String // domestic OR international
   gender                       String
-  exposure                     Boolean
+  exposure                     String
   additionalInfo               String
   createdAt                    DateTime  @default(now())
   updatedAt                    DateTime  @updatedAt
 }
 
-enum JobStatus {
-  OPEN
-  CLOSED
-  IN_PROGRESS
-}

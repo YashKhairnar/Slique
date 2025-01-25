@@ -21,7 +21,7 @@ export default async function ModelList() {
   const models = await getModels();
 
   return (
-    <>
+    <div className="bg-zinc-200">
       <SessionProvider>
         <Navbar/>
       </SessionProvider>
@@ -56,6 +56,6 @@ export default async function ModelList() {
           </div>
         </section>
       </div>
-    </>
+    </div>
   );
 }
