@@ -1,73 +1,50 @@
 import Link from "next/link";
+import { format } from 'date-fns';
+import { FaRegClock } from "react-icons/fa6";
+import { formatDistanceToNow } from 'date-fns';
 
-type CastingPost = {
-  id: number;
-  category: string;
-  title: string;
-  date: string;
-  producer: string;
-  projectTitle: string;
-  role: string;
-  gender: string;
-  level: string;
-  username: string;
-  isInterested?: boolean;
-};
-
-type JobCardProps = {
-  post: CastingPost;
-};
-
-export default function JobCard({ post }: JobCardProps) {
-
+export default function JobCard({ post }) {
   return (
-    <div className="px-4 m-4">
-      <div className="border rounded-lg shadow-lg bg-white overflow-hidden">
+    <div className="w-4/5 mx-auto my-6">
+      <div className="border rounded-lg shadow-lg bg-white overflow-hidden hover:shadow-2xl transition-shadow duration-300">
         {/* Header */}
-        <div className="text-black px-6 py-4">
+        <div className="bg-gray-800 text-white px-6 py-4">
           <div className="flex items-center justify-between">
-            <span className="rounded-full bg-[#1c1c1c] text-white text-sm px-3 py-1">{post.category}</span>
-            <span className="text-sm">{post.date}</span>
+            
+            <span className={`rounded-full text-sm px-3 py-1 ${
+              post.status === 'Open' ? 'bg-green-500' : post.status === 'Closed' ? 'bg-red-500' : 'bg-yellow-500'
+            } text-white`}>
+              {post.status}
+            </span>
+
+            <div className="flex justify-center items-center space-x-3">
+              <FaRegClock/>
+              <span className="text-lg text-gray-300">Posted {formatDistanceToNow(new Date(post.createdAt))} ago</span>
+            </div>
+
           </div>
-          <h2 className="text-2xl font-semibold mt-2">{post.title}</h2>
+          <h2 className="text-3xl font-semibold mt-2">{post.title}</h2>
         </div>
 
         {/* Content */}
-        <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Left Column */}
-          <div>
-            <p className="text-gray-600">
-              <strong>Produced by:</strong> {post.producer}
-            </p>
-            <p className="text-gray-600">
-              <strong>Title:</strong> {post.projectTitle}
-            </p>
-            <p className="text-gray-600">
-              <strong>Cast:</strong> {post.role}
-            </p>
-          </div>
-
-          {/* Right Column */}
-          <div>
-            <p className="text-gray-600">
-              <strong>Gender:</strong> {post.gender}
-            </p>
-            <p className="text-gray-600">
-              <strong>Level:</strong> {post.level}
-            </p>
-            <p className="text-gray-600">
-              <strong>User:</strong> {post.username}
-            </p>
-          </div>
+        <div className="p-6">
+          <p className="text-black mb-4 flex items-center text-lg">
+            {post.description}
+          </p>
+          <p className="text-gray-800 mb-4 flex items-center">
+            Budget : {post.budget.toLocaleString()} Won
+          </p>
+          <p className="text-gray-800 flex items-center">
+            
+          </p>
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t bg-gray-50 flex justify-end items-center">
+        <div className="px-6 py-4 bg-gray-100 flex justify-end items-center">
           <Link href={`/jobDescription/${post.id}`}>
-          <button
-            className="px-6 py-2 rounded-lg bg-gray-200 font-bold text-black transition-all">
-            Register you interest
-          </button>
+            <button className="px-6 py-2 rounded-lg bg-blue-500 text-white font-bold transition-all hover:bg-blue-600">
+              Register your interest
+            </button>
           </Link>
         </div>
       </div>
