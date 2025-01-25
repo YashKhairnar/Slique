@@ -1,4 +1,3 @@
-// app/api/submitClient/route.ts
 import { PrismaClient } from '@prisma/client';
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/app/auth';
@@ -17,8 +16,33 @@ export async function POST(request: NextRequest) {
     }
 
     // Get the data from request
-    const data = await request.json();
-    
+    const formData = await request.formData();
+
+    // Extract fields from formData
+    const data = {
+      country: formData.get('country')?.toString() || '',
+      companyName: formData.get('companyName')?.toString() || '',
+      businessRegistrationNumber: formData.get('businessRegistrationNumber')?.toString() || '',
+      email: formData.get('email')?.toString() || '',
+      contactPerson: formData.get('contactPerson')?.toString() || '',
+      contactNumber: formData.get('contactNumber')?.toString() || '',
+      businessRegistrationCertificate: formData.get('businessRegistrationCertificate'),
+      companyWebsite: formData.get('companyWebsite')?.toString() || '',
+      instagram: formData.get('instagram')?.toString() || '',
+      companyDescription: formData.get('companyDescription')?.toString() || '',
+    };
+
+    // Perform basic validation
+    if (!data.companyName || !data.businessRegistrationNumber || !data.email || !data.contactPerson || !data.contactNumber || !data.businessRegistrationCertificate) {
+      return NextResponse.json(
+        { message: 'Missing required fields' },
+        { status: 400 }
+      );
+    }
+
+    // Handle file upload (assuming you have a function to handle file uploads)
+    const certificateUrl = await handleFileUpload(data.businessRegistrationCertificate);
+
     // Use a transaction to create client and update user type
     const result = await prisma.$transaction(async (tx) => {
       // Create the client
@@ -31,7 +55,7 @@ export async function POST(request: NextRequest) {
           email: data.email,
           contactPerson: data.contactPerson,
           contactNumber: data.contactNumber,
-          businessRegistrationCertificate: data.businessRegistrationCertificate,
+          businessRegistrationCertificate: certificateUrl,
           companyWebsite: data.companyWebsite,
           instagram: data.instagram,
           companyDescription: data.companyDescription
@@ -58,4 +82,11 @@ export async function POST(request: NextRequest) {
   } finally {
     await prisma.$disconnect();
   }
+}
+
+// Mock function to handle file upload
+async function handleFileUpload(file: File): Promise<string> {
+  // Implement your file upload logic here
+  // For now, we just return a placeholder URL
+  return 'https://example.com/path/to/uploaded/file';
 }
