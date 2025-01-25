@@ -23,8 +23,8 @@ export default function JobPortal(){
         <div className="flex flex-col h-screen">
             <SessionProvider>
                     <Navbar/>
+                    <JobNavBar/>
             </SessionProvider>
-            <JobNavBar/>
             
             <div className="w-full bg-zinc-200">
                 <div className="container mx-auto flex flex-col justify-start w-full">

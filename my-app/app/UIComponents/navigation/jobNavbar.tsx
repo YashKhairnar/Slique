@@ -2,10 +2,35 @@
 import { FaSearch } from "react-icons/fa";
 import { useState } from 'react';
 import { DatePicker } from "@heroui/date-picker";
+import { useSession } from "next-auth/react";
+import { useEffect } from "react";
+import { getUserType } from "@/app/actions/getUserType";
+import { useRouter } from "next/navigation";
 
 export default function JobNavBar() {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
+  const [userType, setUserType] = useState<string|null>(null)
+  const {data:session} = useSession()
+  const router = useRouter()
+  
+   // Fetch user type when component mounts
+    useEffect(() => {
+        async function fetchUserType() {
+          if (session?.user?.id) {
+            try {
+              const result = await getUserType(session.user.id);
+              const type = result.type?.toLowerCase() || null;
+              setUserType(type);
+            } catch (error) {
+              console.error('Error fetching user type:', error);
+            }
+          }
+        }
+        
+      fetchUserType();
+    }, [session?.user?.id]);
+  
 
   const categories = [
     "Film Makers",
@@ -103,6 +128,13 @@ export default function JobNavBar() {
             <button className="bg-green-500 px-4 py-2 rounded-lg text-white hover:bg-green-600 transition">
               Yesterday
             </button>
+            {userType!='model' &&(
+              <button  
+                onClick={()=>router.push('/quotation')}
+                className="bg-violet-500 px-4 py-2 rounded-lg text-white hover:bg-violet-600 transition">
+                Post a Job
+              </button>
+            )}
           </div>
         </div>
       </div>
