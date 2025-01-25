@@ -32,6 +32,14 @@ const CustomerRegistration = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Basic validation
+    if (!formData.companyName || !formData.businessRegistrationNumber || !formData.email ||
+        !formData.contactPerson || !formData.contactNumber || !formData.businessRegistrationCertificate) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
     const formDataToSend = new FormData();
     for (const key in formData) {
       formDataToSend.append(key, formData[key]);
@@ -40,11 +48,26 @@ const CustomerRegistration = () => {
     try {
       const response = await fetch('/api/submitClient', {
         method: 'POST',
-        body: formDataToSend
+        body: formDataToSend,
       });
+
       const result = await response.json();
+      
       if (response.ok) {
         alert('Registration successful!');
+        // Reset form
+        setFormData({
+          country: '',
+          companyName: '',
+          businessRegistrationNumber: '',
+          email: '',
+          contactPerson: '',
+          contactNumber: '',
+          businessRegistrationCertificate: null,
+          companyWebsite: '',
+          instagram: '',
+          companyDescription: ''
+        });
       } else {
         alert('Registration failed: ' + result.message);
       }
@@ -61,6 +84,7 @@ const CustomerRegistration = () => {
         <p className="text-sm text-gray-600 text-center mb-6">
           Please provide your business information for registration.
         </p>
+        <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="country">
               Select Country
@@ -185,12 +209,13 @@ const CustomerRegistration = () => {
           </div>
           <div>
             <button
-              onClick={handleSubmit}
+              type="submit"
               className="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               Register
             </button>
           </div>
+        </form>
       </div>
     </div>
   );
