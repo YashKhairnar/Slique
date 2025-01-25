@@ -1,7 +1,4 @@
 "use client"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { MoreHorizontal, Video, Phone, Send, Paperclip, Smile } from 'lucide-react'
 import Image from "next/image"
 
@@ -67,15 +64,15 @@ export function MessageDetail() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon">
+          <button>
             <Video className="h-5 w-5" />
-          </Button>
-          <Button variant="ghost" size="icon">
+          </button>
+          <button>
             <Phone className="h-5 w-5" />
-          </Button>
-          <Button variant="ghost" size="icon">
+          </button>
+          <button>
             <MoreHorizontal className="h-5 w-5" />
-          </Button>
+          </button>
         </div>
       </div>
 
@@ -117,19 +114,19 @@ export function MessageDetail() {
 
       <div className="p-4 border-t">
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon">
+          <button >
             <Paperclip className="h-5 w-5" />
-          </Button>
-          <Input
+          </button>
+          <input
             placeholder="Send a message..."
             className="flex-1"
           />
-          <Button variant="ghost" size="icon">
+          <button >
             <Smile className="h-5 w-5" />
-          </Button>
-          <Button size="icon">
+          </button>
+          <button >
             <Send className="h-5 w-5" />
-          </Button>
+          </button>
         </div>
       </div>
     </div>
