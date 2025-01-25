@@ -1,17 +1,25 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-export default function ModelCard({photo, location, modelId}) {
+export default function ModelCard({ photo, location, modelId }) {
+  const [isLiked, setIsLiked] = useState(false);
+
+  const handleLikeButtonClick = (e) => {
+    e.stopPropagation();
+    setIsLiked(!isLiked);
+  };
+
   return (
     <Link href={`/models/${modelId}`}>
       <div
-        className="rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+        className="rounded-lg bg-white border shadow-sm  hover:shadow-lg transition-shadow duration-300 cursor-pointer"
         data-v0-t="card"
       >
-        <div>
+        <div className="relative">
           <img
             src={photo}
             alt="Model"
@@ -19,12 +27,11 @@ export default function ModelCard({photo, location, modelId}) {
             height="400"
             width="300"
           />
-
           <div className="absolute top-2 right-2 flex gap-2">
             {/* Prevent the heart button click from triggering navigation */}
-            <button 
+            <button
               className="p-1 bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors"
-              onClick={(e) => e.stopPropagation()}
+              onClick={handleLikeButtonClick}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -32,17 +39,18 @@ export default function ModelCard({photo, location, modelId}) {
                 height="24"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="currentColor"
+                stroke="red"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="lucide lucide-heart w-4 h-4 text-red-500"
+                className={`lucide lucide-heart w-4 h-4 ${isLiked ? 'text-red-500' : 'text-gray-400'}`}
               >
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
               </svg>
             </button>
           </div>
         </div>
+        
         <div className="flex items-center space-x-2 p-4">
           <svg
             xmlns="http://www.w3.org/2000/svg"
