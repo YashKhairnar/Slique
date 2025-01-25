@@ -9,61 +9,67 @@ import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
 
 export default function Navbar() {
-  const [userType,setUserType] = useState<string | null>(null);
+  const [userType, setUserType] = useState<string | null>(null);
   const { data: session } = useSession();
-  const router = useRouter()
+  const router = useRouter();
   
-   // Fetch user type when component mounts
+  // Fetch user type when component mounts
   useEffect(() => {
-      async function fetchUserType() {
-        if (session?.user?.id) {
-          try {
-            const result = await getUserType(session.user.id);
-            const type = result.type?.toLowerCase() || null;
-            setUserType(type);
-          } catch (error) {
-            console.error('Error fetching user type:', error);
-          }
+    async function fetchUserType() {
+      if (session?.user?.id) {
+        try {
+          const result = await getUserType(session.user.id);
+          const type = result.type?.toLowerCase() || null;
+          setUserType(type);
+        } catch (error) {
+          console.error('Error fetching user type:', error);
         }
       }
-      
+    }
+    
     fetchUserType();
   }, [session?.user?.id]);
 
-  
-  const moveToLikedPage = ()=>{
-    if (userType=='model'){
-      router.push('/liked/jobs')
-    }
-    if( userType=='client'){
-      router.push('/liked/models')
+  // Navigate to liked page based on user type
+  const moveToLikedPage = () => {
+    if (userType === 'model') {
+      router.push('/liked/jobs');
+    } else if (userType === 'client') {
+      router.push('/liked/models');
     }
   }
 
   return (
     <nav className="border-b sticky top-0 bg-white z-50">
-      <div className='container mx-auto px-4 py-3 flex items-center justify-between'>
-        <div className='flex justify-center items-center space-x-6'>
-          <Link href="/" className='font-bold text-2xl'>GLUCK</Link>
-          {userType!='model' && (<Link href="/quotation" className='text-sm'>Request a Quote</Link>)}
-          <Link href="/jobsPortal" className='text-sm'>Casting Place</Link>
-          <Link href="/" className='text-sm'>Community</Link>
-          <Link href="/message" className='text-sm'>Message</Link>
+      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div className="flex justify-center items-center space-x-6">
+          <Link href="/" className="font-bold text-2xl">GLUCK</Link>
+          {userType !== 'model' && (
+            <Link href="/quotation" className="text-sm">Request a Quote</Link>
+          )}
+          <Link href="/jobsPortal" className="text-sm">Casting Place</Link>
+          <Link href="/" className="text-sm">Community</Link>
+          <Link href="/message" className="text-sm">Message</Link>
         </div>
-          
-        {!session?.user ? (
-          <Link href='/auth/login'>
-            <button className='border rounded-md bg-black text-white px-4 py-2'>
+        
+        {/* Login button if not authenticated and not on the login page */}
+        {!session?.user &&(
+          <Link href="/auth/login">
+            <button className="border rounded-md bg-black text-white px-4 py-2">
               Login
             </button>
           </Link>
-        ) : (
+        )}
+
+        {/* User actions when authenticated */}
+        {session?.user && (
           <div className="flex items-center space-x-10">
-            {/* liked button */}
+            {/* Liked button */}
             <button 
               className="hover:opacity-75 transition-opacity"
-              onClick={moveToLikedPage}>
-            <svg
+              onClick={moveToLikedPage}
+            >
+              <svg
                 className="w-6 h-6 text-black"
                 fill="none"
                 stroke="currentColor"
@@ -79,11 +85,11 @@ export default function Navbar() {
               </svg>
             </button>
 
-            {/* notificaiton button */}
-            <NotificationPopup/>
+            {/* Notification button */}
+            <NotificationPopup />
 
-            {/* user profile */}
-            <UserProfilePopup/>
+            {/* User profile */}
+            <UserProfilePopup />
           </div>
         )}
       </div>
