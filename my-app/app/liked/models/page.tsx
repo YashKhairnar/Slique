@@ -30,6 +30,7 @@ export default function LikedModels() {
         </div>
 
         <h4 className="px-4 m-4">Look up the models that you have liked</h4>
+        
         <div className="flex flex-col items-center w-full">
           {/* Render the SavedModelCard component */}
           <SavedModelCard />
