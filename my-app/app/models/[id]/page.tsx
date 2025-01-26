@@ -62,11 +62,10 @@ export default async function ModelPage({
 
       {/* Form Details */}
       <div className="container mx-auto min-h-screen">
-        <div className="flex flex-col lg:flex-row justify-center items-start space-y-6 lg:space-y-0 lg:space-x-6">
+        <div className="flex flex-row justify-center items-start space-y-6 h-full">
           <ModelInfoCard modelDetails={modelDetails} />
           <ReqBox modelId={modelDetails.id} />
         </div>
-
         {/* Image Gallery */}
         <div>
           <ImageGallery
