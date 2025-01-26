@@ -4,28 +4,32 @@ import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import RequestForm from "@/app/UIComponents/requestForm";
 import Catalogue from "@/app/UIComponents/catalogue";
-import MessageCard from "@/app/UIComponents/reviewCard";
+import ReviewsSection from "@/app/UIComponents/reviewSection";
 import Navbar from "@/app/UIComponents/navigation/Navbar";
 import { PrismaClient } from "@prisma/client";
 import { notFound } from 'next/navigation';
 import { SessionProvider } from "next-auth/react";
-import ReviewsSection from "@/app/UIComponents/reviewSection";
+import { Model, User, MediaInfo } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
-async function getModelDetails(modelId: string) {
+interface ModelDetails extends Model {
+  user: User;
+  mediaInfo?: MediaInfo;
+  basicInfo?: {
+    firstname?: string;
+  };
+}
+
+async function getModelDetails(modelId: string): Promise<ModelDetails | null> {
   if (!modelId) {
     return null;
   }
 
   try {
     const modelDetails = await prisma.model.findUnique({
-      where: {
-        id: modelId
-      },
-      include: {
-        user: true
-      }
+      where: { id: modelId },
+      include: { user: true },
     });
 
     return modelDetails;
@@ -38,39 +42,35 @@ async function getModelDetails(modelId: string) {
 export default async function ModelPage({
   params,
 }: {
-  params: { id: string }; // Changed from modelId to id to match the folder name
+  params: { id: string };
 }) {
-  const modelId = await params.id; // Access the id directly from params
-  console.log("Model ID:", modelId); // Debug log
+  const modelId = params.id;
 
   const modelDetails = await getModelDetails(modelId);
 
   if (!modelDetails) {
     notFound();
+    return;
   }
 
   return (
-    <div className=" min-h-screen w-full flex flex-col space-y-5 bg-zinc-200">
+    <div className="min-h-screen w-full flex flex-col space-y-5 bg-zinc-200">
       {/* Navbar */}
       <SessionProvider>
-        <Navbar/>
+        <Navbar />
       </SessionProvider>
-      
+
       {/* Form Details */}
       <div className="container mx-auto min-h-screen">
         <div className="flex flex-col lg:flex-row justify-center items-start space-y-6 lg:space-y-0 lg:space-x-6">
-          <ModelInfoCard 
-            modelDetails={modelDetails}
-          />
-          <ReqBox 
-            modelId={modelDetails.id}
-          />
+          <ModelInfoCard modelDetails={modelDetails} />
+          <ReqBox modelId={modelDetails.id} />
         </div>
 
-       {/* Image Gallery */}
+        {/* Image Gallery */}
         <div>
-          <ImageGallery 
-            name = {modelDetails.basicInfo?.firstname}
+          <ImageGallery
+            name={modelDetails.basicInfo?.firstname || ''}
             images={modelDetails.mediaInfo?.detailedImages || []}
             mainImage={modelDetails.mediaInfo?.mainImage}
           />
@@ -81,19 +81,15 @@ export default async function ModelPage({
           {/* Left Side (Scrollable) */}
           <div className="flex flex-col w-4/6 items-start max-h-screen">
             <div className="w-full">
-              <Catalogue 
-                modelDetails={modelDetails}
-              />
+              <Catalogue modelDetails={modelDetails} />
             </div>
             {/* Reviews Section */}
-            <ReviewsSection/>
+            <ReviewsSection />
           </div>
 
           {/* Right Side (Sticky Request Form) */}
           <div className="w-2/6 sticky top-4">
-            <RequestForm
-              modelId={modelDetails.id}
-            />
+            <RequestForm modelId={modelDetails.id} />
           </div>
         </div>
       </div>

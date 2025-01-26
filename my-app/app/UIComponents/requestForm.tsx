@@ -1,8 +1,9 @@
 'use client'
 import { useState } from "react";
-import { Slider } from "@nextui-org/slider";
+import {Slider} from "@heroui/slider";
 import {CheckboxGroup, Checkbox} from "@heroui/checkbox";
-import { DatePicker } from "@nextui-org/date-picker";
+import {RangeCalendar} from "@heroui/calendar";
+import {today, getLocalTimeZone} from "@internationalized/date";
 
 // Constants
 const FORM_CONFIG = {
@@ -67,11 +68,10 @@ const SelectionButton = ({
   </button>
 );
 
-// Slider Section Component
+
 const SliderSection = ({
   label,
   value,
-  onChange,
   min,
   max,
   step = 1,
@@ -79,40 +79,25 @@ const SliderSection = ({
 }: {
   label: string;
   value: number;
-  onChange: (value: number) => void;
   min: number;
   max: number;
   step?: number;
   unit: string;
 }) => (
-  <div className="w-full">
-    <div className="p-2 flex flex-col items-start justify-center gap-4">
-      <label className="text-sm font-bold">
-        {label}
-      </label>
-      <div className="flex w-full space-x-2 items-center">
-        <span className="text-gray-700 text-sm font-medium">{min}</span>
-        <Slider
-          classNames={{
-            base: "max-w-md",
-            filler: "bg-black",
-            thumb: ["bg-black hover:scale-110 transition-transform"],
-            step: "data-[in-range=true]:bg-black/30",
-          }}
-          defaultValue={value}
-          value={value}
-          maxValue={max}
-          minValue={min}
-          step={step}
-          onChange={(value) => onChange(value as number)}
-        />
-        <span className="text-gray-700 text-sm font-medium">{max}</span>
-      </div>
-      <div className="text-sm text-gray-600">
-        {value} {unit}
-      </div>
-    </div>
-  </div>
+  <>
+  <Slider
+    className="w-full font-bold"
+    color="foreground"
+    defaultValue={min}
+    label= {label}
+    maxValue={max}
+    minValue={min}
+    showSteps={true}
+    size="md"
+    step={step}
+    getValue={(hours) => `${hours} ${unit}`}
+    />
+  </>
 );
 
 // Usage Selection Component
@@ -274,25 +259,19 @@ export default function RequestForm() {
 
       {/* Date Selection */}
       <div className="space-y-4">
-        <div>
           <label className="text-sm font-bold block mb-2">Expected Shooting Date</label>
-          <input
-            type="date"
-            className="w-full p-2 border rounded-lg"
-            min={new Date().toISOString().split('T')[0]}
-            onChange={(e) => updateFormData('expectedDate', new Date(e.target.value))}
-          />
-        </div>
-        <div>
+          <RangeCalendar aria-label="Date (No Selection)" />
+      
           <label className="text-sm font-bold block mb-2">Deadline for Recruitment</label>
-          <input
-            type="date"
-            className="w-full p-2 border rounded-lg"
-            min={new Date().toISOString().split('T')[0]}
-            max={formData.expectedDate?.toISOString().split('T')[0]}
-            onChange={(e) => updateFormData('deadlineDate', new Date(e.target.value))}
+          <div className="flex gap-x-4">
+          <RangeCalendar
+            aria-label="Date (Uncontrolled)"
+            defaultValue={{
+              start: today(getLocalTimeZone()),
+              end: today(getLocalTimeZone()).add({weeks: 1}),
+            }}
           />
-        </div>
+    </div>
       </div>
 
       {/* Submit Button */}
