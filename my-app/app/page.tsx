@@ -4,7 +4,6 @@ import Navbar from "./UIComponents/navigation/Navbar";
 import VerticalNavbar from "./UIComponents/navigation/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
 import { PrismaClient } from "@prisma/client";
-import { SessionProvider } from "next-auth/react";
 
 const prisma = new PrismaClient();
 
@@ -21,10 +20,8 @@ export default async function ModelList() {
   const models = await getModels();
  
   return (
-    <div className="bg-zinc-200 min-h-screen">
-      <SessionProvider>
-        <Navbar/>
-      </SessionProvider>
+    <div className="bg-white min-h-screen">
+      <Navbar/>
       <FilterBar />
       <VerticalNavbar />
       <div className="container mx-auto p-4">

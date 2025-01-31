@@ -1,4 +1,3 @@
-import JobCard from "@/app/UIComponents/jobcard";
 import Navbar from "@/app/UIComponents/navigation/Navbar";
 import SavedModelCard from "@/app/UIComponents/savedModelCard";
 import { SessionProvider } from "next-auth/react";
@@ -6,10 +5,8 @@ import { SessionProvider } from "next-auth/react";
 export default function LikedModels() {
   return (
     <div className="h-screen bg-zinc-200">
-      {/* SessionProvider to handle authentication session */}
-      <SessionProvider>
-        <Navbar />
-      </SessionProvider>
+      <Navbar />
+      
       <div className="container mx-auto w-full">
         <div className="flex items-center px-4 m-4 space-x-2">
           <svg

@@ -1,7 +1,7 @@
 'use client'
 import LikeButton from "./likebutton";
 
-export default function ReqBox() {
+export default function ReqBox({enhancedModelDetails,modelId}) {
   const scrollToForm = () => {
     document.getElementById('form')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -11,7 +11,7 @@ export default function ReqBox() {
       <div className="flex flex-col justify-start border rounded-md p-4 bg-gray-50">
         <span className="text-2xl text-black font-bold mb-4">Like or DM the model for proposing your contract</span>
         <div className="flex w-full justify-around space-x-2 mb-4">
-          <LikeButton />
+          <LikeButton modelId={modelId}/>
           <button onClick={scrollToForm} className="border rounded-md px-4 py-2 bg-[#82E0D4] hover:bg-[#6BC4B8] text-white w-5/6 transition-colors duration-200">
             Message
           </button>
