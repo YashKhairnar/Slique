@@ -8,7 +8,6 @@ import ReviewsSection from "@/app/UIComponents/reviewSection";
 import Navbar from "@/app/UIComponents/navigation/Navbar";
 import { PrismaClient } from "@prisma/client";
 import { notFound } from 'next/navigation';
-import { SessionProvider } from "next-auth/react";
 import { Model, User, MediaInfo } from "@prisma/client";
 
 // Create Prisma client outside of component
@@ -76,7 +75,7 @@ export default async function ModelPage({
   params: { userId: string };
 }) {
   const userId = (await params).userId
-  console.log(userId)
+  // console.log(userId)
   // Fetch both model details and S3 images concurrently
   const [modelDetails, s3ImagesData] = await Promise.all([
     getModelDetails(userId),
@@ -103,17 +102,15 @@ export default async function ModelPage({
   // console.log(enhancedModelDetails.mediaInfo.mainImage)
 
   return (
-    <div className="min-h-screen w-full flex flex-col space-y-5 bg-zinc-200">
+    <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
       {/* Navbar */}
-      <SessionProvider>
-        <Navbar />
-      </SessionProvider>
+      <Navbar />
 
       {/* Form Details */}
       <div className="container mx-auto min-h-screen">
         <div className="flex flex-row justify-center items-start space-y-6 h-full">
           <ModelInfoCard modelDetails={enhancedModelDetails} />
-          <ReqBox modelId={enhancedModelDetails} />
+          <ReqBox modelDetails={enhancedModelDetails} modelId={userId}/>
         </div>
         
         {/* Image Gallery */}
