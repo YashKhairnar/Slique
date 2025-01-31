@@ -156,7 +156,7 @@ export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
           <input
             type="text"
             name="govId"
-            placeholder="Enter your Alien Registration Number"
+            placeholder="Enter your Government Registration Number"
             value={formData.govId}
             onChange={handleInputChange}
             className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"

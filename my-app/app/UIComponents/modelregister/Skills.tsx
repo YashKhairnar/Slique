@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import DeleteButton from '../deletebutton';
 
 const SkillsForm = ({ onNext, onPrevious, setSkillsData, handleSubmit}) => {
   const [skills, setSkills] = useState([""]);
@@ -52,7 +53,7 @@ const SkillsForm = ({ onNext, onPrevious, setSkillsData, handleSubmit}) => {
             className="text-gray-500 hover:text-red-500"
             title="Delete skill"
           >
-            🗑️
+            <DeleteButton width={16} height={16} color="red" />
           </button>
         </div>
       ))}
