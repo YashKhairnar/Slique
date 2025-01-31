@@ -7,7 +7,7 @@ export default function ReqBox() {
   };
 
   return (
-    <div className="flex flex-col w-2/6 p-4 m-4 justify-center rounded-lg border border-gray-300 shadow-lg bg-white">
+    <div className="flex flex-col w-2/6 h-[300px] p-4 m-4 justify-center rounded-lg border border-gray-300 shadow-lg bg-white">
       <div className="flex flex-col justify-start border rounded-md p-4 bg-gray-50">
         <span className="text-2xl text-black font-bold mb-4">Like or DM the model for proposing your contract</span>
         <div className="flex w-full justify-around space-x-2 mb-4">

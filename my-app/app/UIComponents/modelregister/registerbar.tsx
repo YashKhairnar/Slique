@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import BasicInfo from "@/app/UIComponents/modelregister/BasicInfo";
 import AgencyVisa from "@/app/UIComponents/modelregister/AgencyVisa";
 import ModelInfo from "@/app/UIComponents/modelregister/ModelInfo";
@@ -9,10 +10,9 @@ import WorkHistory from "@/app/UIComponents/modelregister/WorkHistory";
 import EducationForm from '@/app/UIComponents/modelregister/Education';
 import SkillsForm from '@/app/UIComponents/modelregister/Skills';
 
-
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = useState(0);
-
+  
   // Form data states
   const [basicInfo, setBasicInfo] = useState({});
   const [agencyInfo, setAgencyInfo] = useState({});
@@ -23,38 +23,89 @@ export default function Sidebar() {
   const [eduInfo, setEduInfo] = useState({});
   const [skillsInfo, setSkillsInfo] = useState({});
 
+  const router = useRouter()
+
   // Handle form submission
   const handleSubmit = async () => {
-    const finalData = {
-      basicInfo: basicInfo || {},
-      agencyInfo: agencyInfo || {},
-      modelInfo: modelInfo || {},
-      pricingInfo: pricingPageInfo || {},
-      mediaInfo: mediaInfo || {},
-      workInfo: workInfo || {},
-      eduInfo: eduInfo || {},
-      skillInfo: skillsInfo || {},
-    };
-    console.log(finalData)
     try {
-      const response = await fetch('/api/submitModel', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(finalData),
-      });
+        // Create FormData for file upload
+        const formData = new FormData();
+        
+        // Add main image if it exists
+        if (mediaInfo.mainImage instanceof File) {
+            formData.append('mainImage', mediaInfo.mainImage);
+        }
 
-      if (!response.ok) {
-        throw new Error('Failed to submit form');
-      }
+        // Add detailed images if they exist
+        if (mediaInfo.detailedImages && mediaInfo.detailedImages.length > 0) {
+            mediaInfo.detailedImages.forEach((image: File) => {
+                if (image instanceof File) {
+                    formData.append('detailedImages', image);
+                }
+            });
+        }
 
-      const result = await response.json();
-      console.log('New model created:', result);
+        // Add videos if they exist
+        if (mediaInfo.videos && mediaInfo.videos.length > 0) {
+            mediaInfo.videos.forEach((video: File) => {
+                if (video instanceof File) {
+                    formData.append('videos', video);
+                }
+            });
+        }
+
+        // First upload files to S3
+        const uploadResponse = await fetch('/api/s3upload', {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!uploadResponse.ok) {
+            throw new Error('Failed to upload files');
+        }
+
+        const uploadResult = await uploadResponse.json();
+
+        // Prepare final data with S3 URLs
+        const finalData = {
+            basicInfo: basicInfo || {},
+            agencyInfo: agencyInfo || {},
+            modelInfo: modelInfo || {},
+            pricingInfo: pricingPageInfo || {},
+            mediaInfo: {
+                ...mediaInfo,
+                mainImage: uploadResult.urls.mainImage,
+                detailedImages: uploadResult.urls.detailedImages,
+                videos: uploadResult.urls.videos
+            },
+            workInfo: workInfo || {},
+            eduInfo: eduInfo || {},
+            skillInfo: skillsInfo || {},
+        };
+
+        // Submit the complete form data
+        const submitResponse = await fetch('/api/submitModel', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(finalData),
+        });
+
+        if (!submitResponse.ok) {
+            throw new Error('Failed to submit form');
+        }
+
+        const result = await submitResponse.json();
+        console.log('New model created:', result);
+        router.push('/');
+
     } catch (error) {
-      console.error('Error creating model:', error);
-    }
+        console.error('Error:', error);
+        // Handle error (show error message to user)
+      }
   };
+
 
   // Handle the next button click
   const handleNext = () => {
@@ -79,7 +130,6 @@ export default function Sidebar() {
     { label: 'Work History', component: <WorkHistory onNext={handleNext} onPrevious={handlePrevious} setExperienceData={setWorkInfo} /> },
     { label: 'Education', component: <EducationForm onNext={handleNext} onPrevious={handlePrevious} setEducationData={setEduInfo} /> },
     { label: 'Skills', component: <SkillsForm onNext={handleNext} onPrevious={handlePrevious} setSkillsData={setSkillsInfo} handleSubmit={handleSubmit} /> },
-    // { label: 'Summary', component: <Summary setModelData={setModelData} /> },
   ];
   
   return (

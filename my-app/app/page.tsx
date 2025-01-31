@@ -19,9 +19,9 @@ async function getModels() {
 
 export default async function ModelList() {
   const models = await getModels();
-
+ 
   return (
-    <div className="bg-zinc-200">
+    <div className="bg-zinc-200 min-h-screen">
       <SessionProvider>
         <Navbar/>
       </SessionProvider>
@@ -36,7 +36,7 @@ export default async function ModelList() {
               key={index}
               photo={model.mediaInfo.mainImage}
               location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-              modelId={model.id}
+              userId={model.userId}
             />
           ))}
         </div>
@@ -50,7 +50,7 @@ export default async function ModelList() {
                 key={index}
                 photo={model.mediaInfo.mainImage}
                 location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-                modelId={model.id}
+                userId={model.userId} 
               />
             ))}
           </div>

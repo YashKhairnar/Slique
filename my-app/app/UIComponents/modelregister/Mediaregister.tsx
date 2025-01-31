@@ -12,17 +12,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const [detailedImagePreviews, setDetailedImagePreviews] = useState([]);
   const [videos, setVideos] = useState([]);
   const [videoURLs, setVideoURLs] = useState([""]);
-
-  useEffect(() => {
-    setMediaData({ 
-      mainImageMode, 
-      detailedImageMode, 
-      videoMode, 
-      mainImage, 
-      detailedImages, 
-      videos 
-    });
-  }, [mainImageMode, detailedImageMode, videoMode, mainImage, detailedImages, videos, setMediaData]);
+  const [isUploading, setIsUploading] = useState(false);
 
   // Cleanup URLs when component unmounts
   useEffect(() => {
@@ -32,31 +22,38 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     };
   }, [mainImagePreview, detailedImagePreviews]);
 
+
+
   const handleMainImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
       const imageUrl = URL.createObjectURL(file);
       setMainImagePreview(imageUrl);
-      setMainImage(imageUrl);
+      setMainImage(file); // Store the File object instead of URL
     }
   };
+
+
 
   const handleDetailedImageUpload = (event) => {
     const files = Array.from(event.target.files);
     if (files.length > 0) {
       const imageUrls = files.map(file => URL.createObjectURL(file));
       setDetailedImagePreviews(prev => [...prev, ...imageUrls].slice(0, 10));
-      setDetailedImages(prev => [...prev, ...imageUrls].slice(0, 10));
+      setDetailedImages(prev => [...prev, ...files].slice(0, 10)); // Store File objects
     }
   };
+
+
 
   const handleVideoUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
       const videoUrl = URL.createObjectURL(file);
-      setVideos(prev => [...prev, videoUrl].slice(0, 3));
+      setVideos(prev => [...prev, file].slice(0, 3)); // Store File object
     }
   };
+
 
   const handleAddURLField = () => {
     if (videoURLs.length < 3) {
@@ -77,18 +74,64 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
-  const handleSave = () => {
-    const mediaData = {
-      mainImageMode,
-      detailedImageMode,
-      videoMode,
-      mainImage,
-      detailedImages,
-      videos
-    };
-    console.log('Saved Media Data:', mediaData);
-    setMediaData(mediaData);
+  
+  const handleSave = async () => {
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+
+      // Handle main image
+      if (mainImageMode === 'direct' && mainImage instanceof File) {
+        formData.append('mainImage', mainImage);
+      }
+
+      // Handle detailed images
+      if (detailedImageMode === 'direct') {
+        detailedImages.forEach((image, index) => {
+          if (image instanceof File) {
+            formData.append('detailedImages', image);
+          }
+        });
+      }
+
+      // Handle videos
+      if (videoMode === 'direct') {
+        videos.forEach((video, index) => {
+          if (video instanceof File) {
+            formData.append('videos', video);
+          }
+        });
+      }
+
+      // Prepare media data with uploaded URLs and cloud URLs
+      const mediaData = {
+        mainImageMode,
+        detailedImageMode,
+        videoMode,
+        mainImage: mainImageMode !== 'direct' ? urls[0] : mainImage, // First URL is main image
+        detailedImages: detailedImageMode !== 'direct' 
+          ? urls.slice(1, detailedImages.length + 1) 
+          : detailedImages,
+        videos: videoMode !== 'direct'
+          ? urls.slice(detailedImages.length + 1)
+          : videos,
+      };
+
+      console.log('Saved Media Data:', mediaData);
+      setMediaData(mediaData);
+
+    } catch (error) {
+      console.error('Error uploading files:', error);
+      // Handle error (show error message to user)
+    } finally {
+      setIsUploading(false);
+    }
   };
+
+  // Add loading spinner component
+  const LoadingSpinner = () => (
+    <div className="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+  );
 
   const ToggleSwitch = ({ mode, setMode }) => (
     <div className="toggle-switch">
@@ -262,29 +305,38 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
         )}
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex justify-between items-center">
+       {/* Update Navigation Buttons */}
+       <div className="flex justify-between items-center">
         <button
           type="button"
           onClick={handleSave}
-          className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+          disabled={isUploading}
+          className={`px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 ${
+            isUploading ? 'opacity-50 cursor-not-allowed' : ''
+          }`}
         >
-          Save
+          {isUploading ? <LoadingSpinner /> : 'Save'}
         </button>
         <div className="space-x-4">
           <button
             type="button"
             onClick={onPrevious}
-            className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
+            disabled={isUploading}
+            className={`px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600 ${
+              isUploading ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
           >
             Previous
           </button>
           <button
             type="button"
             onClick={onNext}
-            className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+            disabled={isUploading}
+            className={`px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600 ${
+              isUploading ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
           >
-            Next
+            {isUploading ? <LoadingSpinner /> : 'Next'}
           </button>
         </div>
       </div>

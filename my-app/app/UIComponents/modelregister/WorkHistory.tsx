@@ -117,38 +117,37 @@ const EntertainmentExperience = ({ onNext, onPrevious, setExperienceData }) => {
 
       <button
         onClick={addExperience}
-        className="w-full mt-4 px-4 py-2 bg-white text-black rounded border font-bold border-black-400 hover:bg-gray-100"
+        className="w-full mt-4 mb-6 px-4 py-2 bg-white text-black rounded border font-bold border-black-400 hover:bg-gray-100"
       >
         + Add another position
       </button>
 
-
       {/* Navigation Buttons */}
-        <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center">
+        <button
+          type="button"
+          onClick={handleSave}
+          className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+        >
+          Save
+        </button>
+        <div className="space-x-4">
           <button
             type="button"
-            onClick={handleSave}
-            className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+            onClick={onPrevious}
+            className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
           >
-            Save
+            Previous
           </button>
-          <div className="space-x-4">
-            <button
-              type="button"
-              onClick={onPrevious}
-              className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              onClick={onNext}
-              className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
-            >
-              Next
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onNext}
+            className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+          >
+            Next
+          </button>
         </div>
+      </div>
     </div>
   );
 };

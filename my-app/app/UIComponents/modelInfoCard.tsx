@@ -1,6 +1,6 @@
 export default function ModelInfoCard({ modelDetails }) {
   return (
-    <div className="bg-gray-700 text-white rounded-lg p-6 m-4 w-5/6 border border-gray-500 shadow-lg">
+    <div className="bg-gray-700 text-white rounded-lg p-4 m-4 w-4/6  border border-gray-500 shadow-lg">
       <p className="text-center mb-6 text-sm">
         Model size information is private and only available to clients.
       </p>

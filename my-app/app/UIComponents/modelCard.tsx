@@ -5,7 +5,7 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-export default function ModelCard({ photo, location, modelId }) {
+export default function ModelCard({ photo, location, userId }) {
   const [isLiked, setIsLiked] = useState(false);
 
   const handleLikeButtonClick = (e) => {
@@ -14,7 +14,7 @@ export default function ModelCard({ photo, location, modelId }) {
   };
 
   return (
-    <Link href={`/models/${modelId}`}>
+    <Link href={`/models/${userId}`}>
       <div
         className="rounded-lg bg-white border shadow-sm  hover:shadow-lg transition-shadow duration-300 cursor-pointer"
         data-v0-t="card"
