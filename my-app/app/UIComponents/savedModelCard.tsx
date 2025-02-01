@@ -1,6 +1,10 @@
+'use client'
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
-const ProfileCard = ({ photo, modelInfo, basicInfo }) => {
+const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
+  const router = useRouter()
+
   return (
     <div className="bg-zinc-200 rounded-lg p-6 flex w-full gap-6 shadow-lg hover:shadow-xl transition-shadow">
       <div className="w-1/5">
@@ -33,7 +37,9 @@ const ProfileCard = ({ photo, modelInfo, basicInfo }) => {
         <div className="flex justify-between items-center">
           <h3 className="text-2xl font-semibold">{basicInfo.firstname}</h3>
         </div>
-        <button className="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 w-full bg-[#2DD4BF] hover:bg-[#14B8A6] text-white">
+        <button
+         onClick={()=>router.push(`/models/${modelId}`)}
+         className="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 w-full bg-[#2DD4BF] hover:bg-[#14B8A6] text-white">
           Hire
         </button>
         <div className="flex items-center gap-2">
