@@ -1,12 +1,39 @@
 import Navbar from "@/app/UIComponents/navigation/Navbar";
 import SavedModelCard from "@/app/UIComponents/savedModelCard";
-import { SessionProvider } from "next-auth/react";
+import { PrismaClient } from "@prisma/client";
+import { auth } from "@/app/auth";
 
-export default function LikedModels() {
+const getLikedModels = async () => {
+  const prisma = new PrismaClient();
+  try {
+    const session = await auth();
+    const clientId = session?.user?.id;
+
+    if (!clientId) {
+      throw new Error('Client ID not found in session.');
+    }
+
+    const likedModels = await prisma.like.findMany({
+      where: { clientId: clientId },
+      include: { model: true },
+    });
+
+    return likedModels;
+  } catch (error) {
+    console.error('Error fetching liked models:', error);
+    return [];
+  } finally {
+    await prisma.$disconnect();
+  }
+};
+
+export default async function LikedModels() {
+  const likedModels = await getLikedModels();
+  // console.log(likedModels[0].model.basicInfo.firstname)
   return (
-    <div className="h-screen bg-zinc-200">
+    <div className="h-screen bg-white">
       <Navbar />
-      
+
       <div className="container mx-auto w-full">
         <div className="flex items-center px-4 m-4 space-x-2">
           <svg
@@ -27,10 +54,17 @@ export default function LikedModels() {
         </div>
 
         <h4 className="px-4 m-4">Look up the models that you have liked</h4>
-        
-        <div className="flex flex-col items-center w-full">
+
+        <div className="flex flex-col items-center w-full space-y-4">
           {/* Render the SavedModelCard component */}
-          <SavedModelCard />
+          {likedModels.map((like, index) => (
+            <SavedModelCard
+              key={index}
+              photo={like.model.mediaInfo.mainImage}
+              modelInfo={like.model.modelInfo}
+              basicInfo={like.model.basicInfo}
+            />
+          ))}
         </div>
       </div>
     </div>
