@@ -4,7 +4,9 @@ import next from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
-    domains: ['lh3.googleusercontent.com'], // Add Google's image domain
+    domains: ['lh3.googleusercontent.com',
+      `${process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME}.s3.${process.env.NEXT_PUBLIC_AWS_S3_REGION}.amazonaws.com`
+    ], // Add Google's image domain
   },
 };
 

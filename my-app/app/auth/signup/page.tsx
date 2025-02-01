@@ -19,7 +19,7 @@
           → Redirects back to application */}
 
 import { useState } from "react";
-import Navbar from "@/app/UIComponents/Navbar";
+import Navbar from "@/app/UIComponents/navigation/Navbar";
 import Link from "next/link";
 import { SessionProvider, signIn } from "next-auth/react";
 import { zodResolver } from "@hookform/resolvers/zod";

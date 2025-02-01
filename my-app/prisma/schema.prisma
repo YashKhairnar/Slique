@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -16,32 +13,35 @@ datasource db {
 // 1. User Model
 model User {
   id            String    @id @default(cuid())
-  name          String?   // Optional user name
-  email         String?   @unique  // Optional but unique email
+  type          String? // can be model or client
+  name          String? // Optional user name
+  email         String?   @unique // Optional but unique email
   emailVerified DateTime? // When email was verified
-  image         String?   // Profile picture URL
-  password      String?   // Hashed password (optional for OAuth)
+  image         String? // Profile picture URL
+  password      String? // Hashed password (optional for OAuth)
   accounts      Account[] // Relation to OAuth accounts
   sessions      Session[] // Relation to user sessions
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+  Model         Model[]
+  Jobs          Job[]
+  Client        Client[]
 }
-
 
 // 2. Account Model (for OAuth)
 model Account {
   id                String  @id @default(cuid())
-  userId            String  // Foreign key to User
-  type              String  // OAuth type ("oauth", "email", etc.)
-  provider          String  // Provider name ("google", "github", etc.)
-  providerAccountId String  // User ID from provider
-  refresh_token     String? @db.Text  // OAuth refresh token
-  access_token      String? @db.Text  // OAuth access token
-  expires_at        Int?    // Token expiration timestamp
+  userId            String // Foreign key to User
+  type              String // OAuth type ("oauth", "email", etc.)
+  provider          String // Provider name ("google", "github", etc.)
+  providerAccountId String // User ID from provider
+  refresh_token     String? @db.Text // OAuth refresh token
+  access_token      String? @db.Text // OAuth access token
+  expires_at        Int? // Token expiration timestamp
   token_type        String? // Token type (e.g., "Bearer")
   scope             String? // OAuth scopes
-  id_token         String? @db.Text  // JWT ID token
-  session_state    String? // Session state
+  id_token          String? @db.Text // JWT ID token
+  session_state     String? // Session state
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -51,21 +51,94 @@ model Account {
 // 3. Session Model
 model Session {
   id           String   @id @default(cuid())
-  sessionToken String   @unique  // Unique session identifier
-  userId       String   // Foreign key to User
+  sessionToken String   @unique // Unique session identifier
+  userId       String // Foreign key to User
   expires      DateTime // Session expiration date
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // 4. VerificationToken Model (for email verification)
 model VerificationToken {
-  identifier String   // Usually the user's email
+  identifier String // Usually the user's email
   token      String   @unique // Verification token
   expires    DateTime // Token expiration date
 
   @@unique([identifier, token])
 }
 
+// User ──┬── Account (One-to-Many)
+//        └── Session (One-to-Many)
 
-//User ──┬── Account (One-to-Many)
-//       └── Session (One-to-Many)
+// 5. Model Model
+model Model {
+  userId      String @id
+  user        User   @relation(fields: [userId], references: [id])
+  basicInfo   Json
+  agencyInfo  Json
+  modelInfo   Json
+  pricingInfo Json
+  mediaInfo   Json
+  workInfo    Json
+  eduInfo     Json
+  skillInfo   Json
+
+  likedBy Like[]
+}
+
+// 6. Client Model
+model Client {
+  userId                          String   @id @unique
+  user                            User     @relation(fields: [userId], references: [id])
+  createdAt                       DateTime @default(now())
+  updatedAt                       DateTime @updatedAt
+  email                           String   @unique
+  country                         String
+  companyName                     String
+  businessRegistrationNumber      String
+  contactPerson                   String
+  contactNumber                   String
+  businessRegistrationCertificate String
+  companyWebsite                  String? // Optional
+  instagram                       String? // Optional
+  companyDescription              String? // Optional
+
+  likedModels Like[]
+}
+
+// 7. Like Model to represent many-to-many relationship between Client and Model
+model Like {
+  id        String   @id @default(cuid())
+  clientId  String
+  modelId   String
+  createdAt DateTime @default(now())
+
+  client Client @relation(fields: [clientId], references: [userId])
+  model  Model  @relation(fields: [modelId], references: [userId])
+
+  @@unique([clientId, modelId])
+}
+
+// 8. Job Model
+model Job {
+  id                           String   @id @default(cuid())
+  clientId                     String
+  client                       User     @relation(fields: [clientId], references: [id])
+  title                        String
+  description                  String
+  budget                       Int
+  status                       String
+  recruits                     Int
+  applicants                   Int
+  deadline                     DateTime
+  hours                        Int
+  expected_shooting_data_range DateTime
+  contentType                  String
+  shootingType                 String
+  modelsRequired               Int
+  scope                        String // domestic OR international
+  gender                       String
+  exposure                     String
+  additionalInfo               String
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+}
