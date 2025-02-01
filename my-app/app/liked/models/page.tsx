@@ -29,7 +29,7 @@ const getLikedModels = async () => {
 
 export default async function LikedModels() {
   const likedModels = await getLikedModels();
-  // console.log(likedModels[0].model.basicInfo.firstname)
+
   return (
     <div className="h-screen bg-white">
       <Navbar />
@@ -63,6 +63,7 @@ export default async function LikedModels() {
               photo={like.model.mediaInfo.mainImage}
               modelInfo={like.model.modelInfo}
               basicInfo={like.model.basicInfo}
+              modelId = {like.model.userId}
             />
           ))}
         </div>
