@@ -1,0 +1,24 @@
+// app/auth/verification-success/page.tsx
+
+'use client';
+
+import Link from 'next/link';
+
+export default function VerificationSuccess() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen bg-[#f5f5f5] px-4">
+      <div className="bg-[#E1E1E1] w-full max-w-md rounded-lg shadow-xl border border-gray-200 p-8 text-center">
+        <h1 className="text-2xl font-bold mb-4">Email Verified Successfully!</h1>
+        <p className="text-gray-600 mb-6">
+          Your email has been verified. You can now access all features of your account.
+        </p>
+        <Link 
+          href="/"
+          className="inline-block bg-black text-white px-6 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
+        >
+          Go to Homepage
+        </Link>
+      </div>
+    </div>
+  );
+}
