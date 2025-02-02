@@ -16,7 +16,7 @@ export default function ReqBox({enhancedModelDetails,modelId}) {
             Message
           </button>
         </div>
-        <span className="text-gray-600">Expert responds within 5 mins on average</span>
+       
       </div>
       <div className="flex justify-between mt-4">
         <div className="text-center">
