@@ -24,6 +24,7 @@ const JobDescription = () => {
         }
         const jobDetails = await response.json();
         setJob(jobDetails); // Set job details in state
+        setIsLiked(jobDetails.isLiked); // Set initial liked state
       } catch (error) {
         console.error('Error fetching job details:', error);
       }
@@ -34,6 +35,22 @@ const JobDescription = () => {
     }
   }, [id]);
 
+  const likeJob = async () => {
+    setIsLiked(!isLiked);
+    const method = isLiked ? 'DELETE' : 'PUT';
+    try {
+      const response = await fetch(`/api/likeJob/${id}`, {
+        method,
+      });
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      // Optionally handle the response
+    } catch (error) {
+      console.error(`Error ${isLiked ? 'unliking' : 'liking'} job:`, error);
+    }
+  };
+
   const handleApplyClick = () => {
     setIsModalOpen(true);
   };
@@ -42,7 +59,7 @@ const JobDescription = () => {
     setIsModalOpen(false);
   };
 
-  const handleSubmitApplication = async() => {
+  const handleSubmitApplication = async () => {
     try {
       const response = await fetch('/api/submitApplication', {
         method: 'POST',
@@ -75,7 +92,7 @@ const JobDescription = () => {
 
   return (
     <>
-        {/* Navbar Component */}
+      {/* Navbar Component */}
       <Navbar />
       <div className={`min-h-screen bg-gray-50 ${isModalOpen ? 'blur-sm' : ''}`}>
         <div className="container mx-auto px-4 py-8 max-w-6xl">
@@ -127,7 +144,7 @@ const JobDescription = () => {
                 {/* Like Button */}
                 <button 
                   className={`p-2 rounded-full ${isLiked ? 'text-red-500' : ''}`} 
-                  onClick={() => setIsLiked(!isLiked)}
+                  onClick={likeJob}
                 >
                   <Heart className="w-5 h-5" />
                 </button>
