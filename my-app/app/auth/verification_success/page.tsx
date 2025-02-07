@@ -1,13 +1,19 @@
 // app/auth/verification-success/page.tsx
 
 'use client';
-
 import Link from 'next/link';
+import Lottie from 'lottie-react'
+import doneAnimation from '@/public/animations/successfully-done.json'
 
 export default function VerificationSuccess() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#f5f5f5] px-4">
-      <div className="bg-[#E1E1E1] w-full max-w-md rounded-lg shadow-xl border border-gray-200 p-8 text-center">
+      <div className=" w-full max-w-md rounded-lg shadow-xl border border-gray-200 p-8 text-center">
+        <Lottie
+          animationData={doneAnimation} 
+          loop={true} 
+          className="w-40 mx-auto mb-4" 
+        />
         <h1 className="text-2xl font-bold mb-4">Email Verified Successfully!</h1>
         <p className="text-gray-600 mb-6">
           Your email has been verified. You can now access all features of your account.

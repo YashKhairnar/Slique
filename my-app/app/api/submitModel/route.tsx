@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
 
     // Get the data from request
     const data = await request.json();
-   
+    console.log("data", data)
      // Use a transaction to create model and update user type
      const result = await prisma.$transaction(async (tx) => {
       // Create the model

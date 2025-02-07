@@ -2,6 +2,7 @@
 import { PrismaClient } from '@prisma/client';
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/app/auth'; // Ensure this is your custom auth function
+import { nullable } from 'zod';
 
 const prisma = new PrismaClient();
 
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest) {
         additionalInfo,
         status:'Open',
         recruits:0,
-        applicants:0
+        applicants:null,
       }
     });
 

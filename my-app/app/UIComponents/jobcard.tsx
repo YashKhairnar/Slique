@@ -41,7 +41,10 @@ export default function JobCard({ post }) {
 
         {/* Footer */}
         <div className="px-6 py-4 bg-gray-100 flex justify-end items-center">
-          <Link href={`/jobDescription/${post.id}`}>
+          <Link href={{
+            pathname :'/jobDescription',
+            query : {id : post.id}
+          }}>
             <button className="px-6 py-2 rounded-lg bg-blue-500 text-white font-bold transition-all hover:bg-blue-600">
               Register your interest
             </button>
