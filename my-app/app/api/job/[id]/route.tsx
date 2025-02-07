@@ -1,11 +1,13 @@
 'use server'
 import { PrismaClient } from "@prisma/client";
+import { NextRequest } from "next/server";
 
 const prisma = new PrismaClient();
 
-export async function GET(request, { params }:{params:Promise<{id:string}>}) {
+export async function GET(request:NextRequest, { params }:{params:Promise<{id:string}>}) {
   const id = (await params).id
-
+  // console.log(id)
+  
   try {
     const job = await prisma.job.findUnique({
       where: { id: id },

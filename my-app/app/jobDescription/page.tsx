@@ -3,7 +3,6 @@ import Navbar from '@/app/UIComponents/navigation/Navbar'; // Navbar component i
 import { Avatar } from '@nextui-org/avatar'; // Avatar component import
 import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucide-react'; // Icon imports
 import { useState, useEffect } from 'react'; // React hooks import
-import { SessionProvider } from 'next-auth/react'; // SessionProvider import
 import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date formatting
 import { useSearchParams } from 'next/navigation'; // Hook for accessing search params
 
@@ -40,18 +39,17 @@ const JobDescription = () => {
   };
 
   const handleModalClose = () => {
-    setMessage("")
     setIsModalOpen(false);
   };
 
-  const handleSubmitApplication = async () => {
+  const handleSubmitApplication = async() => {
     try {
-      const response = await fetch(`/api/submitApplication`, {
+      const response = await fetch('/api/submitApplication', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ jobId:id,message }), // Include the message in the request body
+        body: JSON.stringify({ jobId: id, message }), // Include the jobId and message in the request body
       });
 
       if (!response.ok) {
@@ -77,10 +75,8 @@ const JobDescription = () => {
 
   return (
     <>
-      <SessionProvider>
         {/* Navbar Component */}
-        <Navbar />
-      </SessionProvider>
+      <Navbar />
       <div className={`min-h-screen bg-gray-50 ${isModalOpen ? 'blur-sm' : ''}`}>
         <div className="container mx-auto px-4 py-8 max-w-6xl">
           {/* Job Details Card */}
