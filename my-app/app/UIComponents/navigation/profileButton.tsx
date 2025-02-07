@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { getUserType } from '@/app/actions/getUserType';
 import { FaCheck } from 'react-icons/fa'; // Import checkmark icon
+import { Route } from 'lucide-react';
 
 const UserProfilePopup = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -157,7 +158,9 @@ const UserProfilePopup = () => {
                     Model Registration
                     {isModel && <FaCheck className="text-green-700" />}
                   </button>
-                  <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
+                  <button 
+                    onClick={()=>Router.push('/modelManager')}
+                    className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
                     Model Manager
                   </button>
                 </div>
@@ -174,7 +177,9 @@ const UserProfilePopup = () => {
                     Client Registration
                     {isClient && <FaCheck className="text-green-700" />}
                   </button>
-                  <button className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
+                  <button 
+                    onClick={()=>Router.push('/clientManager')}
+                    className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
                     Client Manager
                   </button>
                 </div>

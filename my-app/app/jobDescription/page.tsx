@@ -1,156 +1,233 @@
-import Navbar from '@/app/UIComponents/navigation/Navbar';
-import { useSearchParams } from 'next/navigation';
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Avatar } from '@nextui-org/avatar';
-import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock, Calendar } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { SessionProvider } from 'next-auth/react';
-import { PrismaClient } from '@prisma/client';
-import { formatDistanceToNow, format } from 'date-fns';
+'use client';
+import Navbar from '@/app/UIComponents/navigation/Navbar'; // Navbar component import
+import { Avatar } from '@nextui-org/avatar'; // Avatar component import
+import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucide-react'; // Icon imports
+import { useState, useEffect } from 'react'; // React hooks import
+import { SessionProvider } from 'next-auth/react'; // SessionProvider import
+import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date formatting
+import { useSearchParams } from 'next/navigation'; // Hook for accessing search params
 
-const prisma = new PrismaClient();
+const JobDescription = () => {
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id'); // Extract job id from URL query params
+  const [job, setJob] = useState(null); // State to hold job details
+  const [isLiked, setIsLiked] = useState(false); // State to track if job is liked
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
+  const [message, setMessage] = useState(''); // State for the message
 
-async function getJobDetails(id) {
+  // Fetch job details using API
+  useEffect(() => {
+    const fetchJobDetails = async () => {
+      try {
+        const response = await fetch(`/api/job/${id}`);
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const jobDetails = await response.json();
+        setJob(jobDetails); // Set job details in state
+      } catch (error) {
+        console.error('Error fetching job details:', error);
+      }
+    };
+
+    if (id) {
+      fetchJobDetails();
+    }
+  }, [id]);
+
+  const handleApplyClick = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setMessage("")
+    setIsModalOpen(false);
+  };
+
+  const handleSubmitApplication = async () => {
     try {
-        return await prisma.job.findUnique({
-            where: { id: parseInt(id) },
-            include: { client: true } // Assuming you have a relationship with a client model
-        });
+      const response = await fetch(`/api/submitApplication`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ jobId:id,message }), // Include the message in the request body
+      });
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      const result = await response.json();
+      console.log('Application submitted successfully:', result);
+
+      // Additional logic after successful submission (e.g., showing a success message)
+
     } catch (error) {
-        console.error("Error fetching job details:", error);
-        return null;
+      console.error('Error submitting application:', error);
+      // Handle the error (e.g., show an error message to the user)
+    } finally {
+      setIsModalOpen(false); // Close the modal after submission
     }
-}
+  };
 
-export default function JobDescription() {
-    const searchParams = useSearchParams();
-    const id = searchParams.get('id');
-    const [job, setJob] = useState(null);
-    const [isLiked, setIsLiked] = useState(false);
+  if (!job) {
+    return <div>Loading...</div>; // Loading state
+  }
 
-    useEffect(() => {
-        async function fetchJobDetails() {
-            const jobDetails = await getJobDetails(id);
-            setJob(jobDetails);
-        }
-        if (id) {
-            fetchJobDetails();
-        }
-    }, [id]);
-
-    if (!job) {
-        return <div>Loading...</div>;
-    }
-
-    return (
-        <>
-        <SessionProvider>
-            <Navbar />
-        </SessionProvider>
-        <div className="min-h-screen bg-gray-50">
-            <div className="container mx-auto px-4 py-8 max-w-6xl">
-                <Card>
-                    <CardContent className="p-6">
-                        <div className="flex justify-between items-start">
-                            <div className="flex gap-4">
-                                <Avatar className="h-24 w-24" src="/placeholder.svg?height=96&width=96" />
-                                <div>
-                                    <div className="flex items-center gap-2">
-                                        <h1 className="text-2xl font-bold">{job.client.name}</h1>
-                                        <Badge variant="secondary" className="bg-blue-100">
-                                            <Crown className="w-4 h-4 mr-1" />
-                                            Registered Client
-                                        </Badge>
-                                    </div>
-                                    <div className="flex items-center text-gray-500 mt-2">
-                                        <MapPin className="w-4 h-4 mr-1" />
-                                        {job.client.location} - Posted {formatDistanceToNow(new Date(job.createdAt))} ago
-                                    </div>
-                                    <div className="flex gap-3 mt-3">
-                                        <Badge variant="secondary" className="bg-blue-100">
-                                            <Crown className="w-4 h-4 mr-1" />
-                                            100% Job Success Rate
-                                        </Badge>
-                                        <Badge variant="secondary" className="bg-blue-100">
-                                            <Star className="w-4 h-4 mr-1" />
-                                            Top Rated
-                                        </Badge>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Button variant="ghost" size="icon">
-                                    <MoreHorizontal className="w-5 h-5" />
-                                </Button>
-                                <Button className="px-6 bg-green-600 hover:bg-green-700">Apply</Button>
-                                <Button 
-                                    variant="outline" 
-                                    size="icon"
-                                    onClick={() => setIsLiked(!isLiked)}
-                                    className={isLiked ? "text-red-500" : ""}
-                                >
-                                    <Heart className="w-5 h-5" />
-                                </Button>
-                                <Button variant="ghost" size="icon">
-                                    <Share2 className="w-5 h-5" />
-                                </Button>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <div className="grid grid-cols-3 gap-8 mt-8">
-                    <div className="space-y-6">
-                        <Card>
-                            <CardContent className="p-4">
-                                <div className="space-y-2 text-sm">
-                                    <p><strong>Production:</strong> {job.production}</p>
-                                    <p><strong>Project Title:</strong> {job.projectTitle}</p>
-                                    <p><strong>Director:</strong> {job.director}</p>
-                                    <p><strong>Character Role:</strong> {job.characterRole}</p>
-                                    <p><strong>Gender Recruitment:</strong> {job.gender}</p>
-                                    <p><strong>Contact Person:</strong> {job.contactPerson}</p>
-                                    <p><strong>Application Deadline:</strong> {format(new Date(job.deadline), 'MMMM d, yyyy')}</p>
-                                </div>
-                            </CardContent>
-                        </Card>
-
-                        <div>
-                            <h3 className="font-semibold mb-2">Available Working Hours</h3>
-                            <div className="space-y-2">
-                                <p>As needed - Open for booking</p>
-                                <div className="flex items-center text-gray-500">
-                                    <Clock className="w-4 h-4 mr-1" />
-                                    Response within 24 hours
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 className="font-semibold mb-2">Application Deadline</h3>
-                            <div className="space-y-1">
-                                <p>{format(new Date(job.deadline), 'MMMM d, yyyy')}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="col-span-2 space-y-8">
-                        <div>
-                            <div className="flex justify-between items-start mb-6">
-                                <h2 className="text-2xl font-bold">Appearance Fee</h2>
-                                <div className="text-2xl font-bold">{job.budget.toLocaleString()} Won per session (negotiable)</div>
-                            </div>
-                            <p className="text-gray-600 mb-4">
-                                {job.description}
-                            </p>
-                            <Button variant="link" className="text-green-600 p-0">Read More</Button>
-                        </div>
-                    </div>
+  return (
+    <>
+      <SessionProvider>
+        {/* Navbar Component */}
+        <Navbar />
+      </SessionProvider>
+      <div className={`min-h-screen bg-gray-50 ${isModalOpen ? 'blur-sm' : ''}`}>
+        <div className="container mx-auto px-4 py-8 max-w-6xl">
+          {/* Job Details Card */}
+          <div className="bg-white shadow rounded-lg p-6">
+            <div className="flex justify-between items-start">
+              <div className="flex gap-4">
+                {/* Avatar Component */}
+                <Avatar className="h-24 w-24" src="/placeholder.svg?height=96&width=96" />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-2xl font-bold">{job.title}</h1>
+                    {/* Badge Component */}
+                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
+                      <Crown className="w-4 h-4 mr-1 inline" />
+                      Registered Client
+                    </span>
+                  </div>
+                  {/* Job Location and Posting Time */}
+                  <div className="flex items-center text-gray-500 mt-2">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    {job.client.location} - Posted {formatDistanceToNow(new Date(job.createdAt))} ago
+                  </div>
+                  {/* Additional Badges */}
+                  <div className="flex gap-3 mt-3">
+                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
+                      <Crown className="w-4 h-4 mr-1 inline" />
+                      100% Job Success Rate
+                    </span>
+                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
+                      <Star className="w-4 h-4 mr-1 inline" />
+                      Top Rated
+                    </span>
+                  </div>
                 </div>
+              </div>
+              <div className="flex items-center gap-2">
+                {/* More Options Button */}
+                <button className="p-2 rounded-full hover:bg-gray-200">
+                  <MoreHorizontal className="w-5 h-5" />
+                </button>
+                {/* Apply Button */}
+                <button 
+                  className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+                  onClick={handleApplyClick}
+                >
+                  Apply
+                </button>
+                {/* Like Button */}
+                <button 
+                  className={`p-2 rounded-full ${isLiked ? 'text-red-500' : ''}`} 
+                  onClick={() => setIsLiked(!isLiked)}
+                >
+                  <Heart className="w-5 h-5" />
+                </button>
+                {/* Share Button */}
+                <button className="p-2 rounded-full hover:bg-gray-200">
+                  <Share2 className="w-5 h-5" />
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* Grid Layout for Job Details */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+            <div className="space-y-6 col-span-1">
+              {/* Job Information Card */}
+              <div className="bg-white shadow rounded-lg p-4">
+                <div className="space-y-2 text-sm">
+                  <p><strong>Production:</strong> {job.production}</p>
+                  <p><strong>Project Title:</strong> {job.projectTitle}</p>
+                  <p><strong>Director:</strong> {job.director}</p>
+                  <p><strong>Character Role:</strong> {job.characterRole}</p>
+                  <p><strong>Gender Recruitment:</strong> {job.gender}</p>
+                  <p><strong>Contact Person:</strong> {job.contactPerson}</p>
+                  <p><strong>Application Deadline:</strong> {format(new Date(job.deadline), 'MMMM d, yyyy')}</p>
+                </div>
+              </div>
+
+              {/* Working Hours Section */}
+              <div className="bg-white shadow rounded-lg p-4">
+                <h3 className="font-semibold mb-2">Available Working Hours</h3>
+                <div className="space-y-2">
+                  <p>As needed - Open for booking</p>
+                  <div className="flex items-center text-gray-500">
+                    <Clock className="w-4 h-4 mr-1" />
+                    Response within 24 hours
+                  </div>
+                </div>
+              </div>
+
+              {/* Application Deadline Section */}
+              <div className="bg-white shadow rounded-lg p-4">
+                <h3 className="font-semibold mb-2">Application Deadline</h3>
+                <div className="space-y-1">
+                  <p>{format(new Date(job.deadline), 'MMMM d, yyyy')}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Appearance Fee and Description Section */}
+            <div className="col-span-1 md:col-span-2 space-y-8">
+              <div className="bg-white shadow rounded-lg p-6">
+                <div className="flex justify-between items-start mb-6">
+                  <h2 className="text-2xl font-bold">Appearance Fee</h2>
+                  <div className="text-2xl font-bold">{job.budget.toLocaleString()} Won per session (negotiable)</div>
+                </div>
+                <p className="text-gray-600 mb-4">
+                  {job.description}
+                </p>
+                <button className="text-green-600 p-0">Read More</button>
+              </div>
+            </div>
+          </div>
         </div>
-        </>
-    );
-}
+      </div>
+
+      {/* Modal Component */}
+      {isModalOpen && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="bg-white rounded-lg shadow-lg p-8 max-w-lg w-full">
+            <h2 className="text-xl font-bold mb-4">Write a Message to the Company</h2>
+            <textarea 
+              className="w-full p-2 border rounded mb-4" 
+              rows="5" 
+              value={message} 
+              onChange={(e) => setMessage(e.target.value)} 
+              placeholder="Write your message here..."
+            />
+            <div className="flex justify-end gap-4">
+              <button 
+                className="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded"
+                onClick={handleModalClose}
+              >
+                Cancel
+              </button>
+              <button 
+                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+                onClick={handleSubmitApplication}
+              >
+                Submit Application
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default JobDescription;
