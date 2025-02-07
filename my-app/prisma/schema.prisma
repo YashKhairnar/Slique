@@ -31,7 +31,6 @@ model User {
   verifyTokenExpire DateTime?
 
   Model  Model[]
-  Jobs   Job[]
   Client Client[]
 }
 
@@ -90,6 +89,8 @@ model Model {
   skillInfo   Json
 
   likedBy Like[]
+  Job     Job?    @relation(fields: [jobId], references: [id])
+  jobId   String?
 }
 
 // 6. Client Model
@@ -110,6 +111,7 @@ model Client {
   companyDescription              String? // Optional
 
   likedModels Like[]
+  Job         Job[]
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model
@@ -129,13 +131,13 @@ model Like {
 model Job {
   id                           String   @id @default(cuid())
   clientId                     String
-  client                       User     @relation(fields: [clientId], references: [id])
+  client                       Client   @relation(fields: [clientId], references: [userId])
   title                        String
   description                  String
   budget                       Int
   status                       String
   recruits                     Int
-  applicants                   Int
+  applicants                   Model[]
   deadline                     DateTime
   hours                        Int
   expected_shooting_data_range DateTime
