@@ -88,9 +88,8 @@ model Model {
   eduInfo     Json
   skillInfo   Json
 
-  likedBy Like[]
-  Job     Job?    @relation(fields: [jobId], references: [id])
-  jobId   String?
+  likedBy   Like[]
+  jobsLiked Job[]
 }
 
 // 6. Client Model
