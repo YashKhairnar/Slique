@@ -1,40 +1,22 @@
 import { PrismaClient } from '@prisma/client';
-import { auth } from '@/app/auth';
-import { select } from '@nextui-org/theme';
 
 const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   try {
-    const session = await auth();
-    const modelId = session?.user?.id;
-   
+    const url = new URL(request.url);
+    const clientId = url.searchParams.get('clientId');
 
-    if (!modelId) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 });
+    if (!clientId) {
+      return new Response(JSON.stringify({ error: 'Client ID is required' }), { status: 400 });
     }
 
-    const jobIdsResult = await prisma.likeJob.findMany({
-      where: { modelId: modelId },
-      select: {
-        jobId : true
-      }
+    const jobs = await prisma.job.findMany({
+      where: { clientId: clientId },
+      include : {applicants:true}
     });
 
-     // Extract job IDs from the result
-     const jobIds = jobIdsResult.map(job => job.jobId);
-
-     // Fetch job details using the job IDs
-     const jobs = await prisma.job.findMany({
-       where: {
-         id: {
-           in: jobIds
-         }
-       }
-     });
-
     return new Response(JSON.stringify(jobs), { status: 200 });
-
   } catch (error) {
     console.error('Error fetching jobs:', error);
     return new Response(JSON.stringify({ error: 'Failed to fetch jobs' }), { status: 500 });
