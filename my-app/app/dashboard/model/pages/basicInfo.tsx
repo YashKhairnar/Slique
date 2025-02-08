@@ -1,9 +1,6 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-
-import { Input } from "@/components/ui/input"
-import { Search, MoreVertical } from 'lucide-react'
-
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
+import { Search, MoreVertical } from "lucide-react";
 
 export function BasicInfo() {
   const fields = [
@@ -23,12 +20,10 @@ export function BasicInfo() {
             <AvatarFallback className="bg-purple-50 text-purple-600">JS</AvatarFallback>
           </Avatar>
           <div className="mt-2 flex gap-2">
-            <Button variant="outline" size="sm" className="text-xs">
-              Delete
-            </Button>
-            <Button size="sm" className="text-xs bg-purple-600 hover:bg-purple-700">
+            <button className="text-xs border border-gray-300 rounded px-2 py-1">Delete</button>
+            <button className="text-xs bg-purple-600 hover:bg-purple-700 text-white rounded px-2 py-1">
               ✎
-            </Button>
+            </button>
           </div>
         </div>
 
@@ -41,22 +36,20 @@ export function BasicInfo() {
                   defaultValue={item.value}
                   className="border-gray-200 h-9 bg-white focus-visible:ring-purple-400 w-full"
                 />
-                <Button
-                  size="sm"
-                  className="bg-purple-600 hover:bg-purple-700 text-xs h-9 px-3"
-                >
+                <button className="bg-purple-600 hover:bg-purple-700 text-white text-xs h-9 px-3 rounded">
                   ✎
-                </Button>
+                </button>
               </div>
             </div>
           ))}
         </div>
 
-        <Button variant="ghost" size="icon" className="text-gray-400 hover:text-gray-600">
+        <button className="text-gray-400 hover:text-gray-600 p-2 rounded-full">
           <MoreVertical className="h-4 w-4" />
-        </Button>
+        </button>
       </div>
     </div>
   );
 }
+
 export default BasicInfo;

@@ -17,7 +17,7 @@ export default function Sidebar() {
   const [basicInfo, setBasicInfo] = useState({});
   const [agencyInfo, setAgencyInfo] = useState({});
   const [modelInfo, setModelInfo] = useState({});
-  const [pricingPageInfo, setPricingPageInfo] = useState({});
+  const [pricingPageInfo, setPricingPageInfo] = useState({});  // This will hold the pricing info
   const [mediaInfo, setMediaInfo] = useState({});
   const [workInfo, setWorkInfo] = useState({});
   const [eduInfo, setEduInfo] = useState({});
@@ -103,9 +103,8 @@ export default function Sidebar() {
     } catch (error) {
         console.error('Error:', error);
         // Handle error (show error message to user)
-      }
+    }
   };
-
 
   // Handle the next button click
   const handleNext = () => {
@@ -125,13 +124,13 @@ export default function Sidebar() {
     { label: 'Basic Information & Contact Information', component: <BasicInfo onNext={handleNext} onPrevious={handlePrevious} setBasicInfo={setBasicInfo} /> },
     { label: 'Agency & Visa Information', component: <AgencyVisa onNext={handleNext} onPrevious={handlePrevious} setAgencyInfo={setAgencyInfo} /> },
     { label: 'Model Information', component: <ModelInfo onNext={handleNext} onPrevious={handlePrevious} setModelInfo={setModelInfo} /> },
-    { label: 'Pricing and Basic Questions', component: <PricingPage onNext={handleNext} onPrevious={handlePrevious} setPricingPageInfo={setPricingPageInfo} /> },
+    { label: 'Pricing and Basic Questions', component: <PricingPage onNext={handleNext} onPrevious={handlePrevious} setPricingInfoPage={setPricingPageInfo} /> },  // Updated prop name here
     { label: 'Media Registration', component: <Mediaregister onNext={handleNext} onPrevious={handlePrevious} setMediaData={setMediaInfo} /> },
     { label: 'Work History', component: <WorkHistory onNext={handleNext} onPrevious={handlePrevious} setExperienceData={setWorkInfo} /> },
     { label: 'Education', component: <EducationForm onNext={handleNext} onPrevious={handlePrevious} setEducationData={setEduInfo} /> },
     { label: 'Skills', component: <SkillsForm onNext={handleNext} onPrevious={handlePrevious} setSkillsData={setSkillsInfo} handleSubmit={handleSubmit} /> },
   ];
-  
+
   return (
     <div className="flex w-full min-h-screen">
       {/* Sidebar */}
@@ -167,8 +166,6 @@ export default function Sidebar() {
           {/* Displaying active component */}
           {menuItems[activeIndex].component}
         </div>
-
-        
       </div>
     </div>
   );

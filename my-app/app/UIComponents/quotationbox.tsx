@@ -140,26 +140,12 @@ const ShootingForm = () => {
     }
   ];
 
-<<<<<<< HEAD
-  const initialSliderValues = questions
-    .filter((q) => q.type === "slider")
-    .reduce((acc, q) => {
-      acc[q.key] = q.min;
-      return acc;
-    }, {});
-
-  const [currentStep, setCurrentStep] = useState(0);
-  const [chatLog, setChatLog] = useState([]);
-  const [sliderValues, setSliderValues] = useState(initialSliderValues);
-  const [selectedOptions, setSelectedOptions] = useState({});
-=======
   // State management
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({});
   const [isValid, setIsValid] = useState(false);
   const [showError, setShowError] = useState(false);
   const [submissionError, setSubmissionError] = useState(null); // New state for submission errors
->>>>>>> 3a8f8c2c4cf03cce75419ec324f5bc3295a5680d
 
   // Validate current step
   useEffect(() => {
@@ -207,10 +193,6 @@ const ShootingForm = () => {
       return;
     }
 
-<<<<<<< HEAD
-    if (currentQuestion.type === "slider") {
-      const percentage = ((sliderValues[currentQuestion.key] - currentQuestion.min) / (currentQuestion.max - currentQuestion.min)) * 100;
-=======
     if (currentStep === questions.length - 1) {
       handleSubmit();
     } else {
@@ -218,7 +200,6 @@ const ShootingForm = () => {
       setShowError(false);
     }
   };
->>>>>>> 3a8f8c2c4cf03cce75419ec324f5bc3295a5680d
 
   // Custom Slider Component
   const CustomSlider = ({ question, value, onChange }) => {
@@ -290,44 +271,7 @@ const ShootingForm = () => {
               </button>
             ))}
           </div>
-<<<<<<< HEAD
-        </div>
-      );
-    } else if (currentQuestion.type === "date") {
-      return (
-        <div>
-          <p className="text-sm font-normal text-gray-800 bg-[#f3f3f3] p-4 rounded-lg text-left inline-block">
-            {currentQuestion.question}
-          </p>
-          <div className="mt-4 flex items-center space-x-4">
-            <input
-              type="text"
-              value={selectedDate}
-              readOnly
-              placeholder="Select a date"
-              className="border border-gray-300 rounded-lg p-2 w-full"
-            />
-            <button
-              onClick={() => setShowCustomDatePicker(true)} // Show the CustomDatePicker
-              className="p-2 bg-gray-200 rounded-lg text-gray-600"
-            >
-              <FaCalendarAlt /> {/* Calendar icon */}
-            </button>
-          </div>
-
-          {showCustomDatePicker && (
-            <CustomDatePicker
-              selectedDate={selectedDate}
-              setSelectedDate={setSelectedDate}
-              closeDatePicker={() => setShowCustomDatePicker(false)}
-            />
-          )}
-        </div>
-      );
-    }
-=======
         );
->>>>>>> 3a8f8c2c4cf03cce75419ec324f5bc3295a5680d
 
       case "date":
         return (
@@ -375,45 +319,6 @@ const ShootingForm = () => {
   };
 
   return (
-<<<<<<< HEAD
-    <div className="max-w-3xl mx-auto p-6 bg-white rounded-lg shadow-lg">
-      {/* Render only when there are questions left */}
-      {currentStep < questions.length && (
-        <div className="mb-6 p-4 bg-white rounded-lg shadow-inner flex flex-col space-y-4">
-          {/* Display chat log */}
-          {chatLog.map((log, index) => (
-            <div key={index}>
-              <div>
-                <p className="text-sm font-normal text-gray-800 bg-[#f3f3f3] p-4 rounded-lg text-left inline-block">
-                  {log.question}
-                </p>
-              </div>
-              <div className="mt-2 flex justify-end">
-                <p className="text-sm font-normal text-gray-800 bg-[#dbeafe] p-4 rounded-lg text-left inline-block">
-                  {log.answer}
-                </p>
-              </div>
-            </div>
-          ))}
-  
-          {/* Render the current question */}
-          {renderCurrentQuestion()}
-        </div>
-      )}
-  
-      {/* Render QuotationSum only when all questions are answered */}
-      {currentStep >= questions.length && <QuotationSum chatLog={chatLog} />}
-  
-      {/* Render Next button only when there are questions left */}
-      {currentStep < questions.length && (
-        <button
-          onClick={handleNext}
-          className="w-full mt-4 py-3 text-white font-medium rounded-lg bg-black hover:bg-gray-800 transition-colors"
-        >
-          Next
-        </button>
-      )}
-=======
     <div className="max-w-3xl mx-auto p-8">
       <AnimatePresence mode="wait">
         {currentStep < questions.length ? (
@@ -489,7 +394,6 @@ const ShootingForm = () => {
           </motion.div>
         )}
       </AnimatePresence>
->>>>>>> 3a8f8c2c4cf03cce75419ec324f5bc3295a5680d
     </div>
   );
   

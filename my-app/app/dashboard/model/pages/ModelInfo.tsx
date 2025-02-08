@@ -2,6 +2,13 @@
 
 import type React from "react"
 import { useState } from "react"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Textarea } from "@/components/ui/textarea"
+import { Edit } from "lucide-react"
 
 interface ModelInfo {
   hairColor: string
@@ -38,22 +45,23 @@ const eyeColors = [
   { name: "Blue", color: "bg-blue-500" },
 ]
 
-export default function ModelEditForm() {
-  // In a real application, this would be populated with existing data
-  const [modelInfo, setModelInfo] = useState<ModelInfo>({
-    hairColor: "Black",
-    eyeColor: "Brown",
-    height: "",
-    bust: "",
-    waist: "",
-    hips: "",
-    topSize: "",
-    bottomSize: "",
-    shoeSize: "",
-    hasTattoos: false,
-    tattooDescription: "",
-  })
+const initialModelInfo: ModelInfo = {
+  hairColor: "Brown",
+  eyeColor: "Blue",
+  height: "175",
+  bust: "34",
+  waist: "26",
+  hips: "36",
+  topSize: "36",
+  bottomSize: "38",
+  shoeSize: "250",
+  hasTattoos: true,
+  tattooDescription: "Small butterfly on left ankle",
+}
 
+export default function ModelInfoEdit() {
+  const [isEditing, setIsEditing] = useState(false)
+  const [modelInfo, setModelInfo] = useState<ModelInfo>(initialModelInfo)
   const [hasChanges, setHasChanges] = useState(false)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -70,279 +78,278 @@ export default function ModelEditForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission here
     console.log("Saving changes:", modelInfo)
     setHasChanges(false)
+    setIsEditing(false)
   }
 
   const handleReset = () => {
-    // In a real application, this would reset to the original data
-    setModelInfo({
-      hairColor: "Black",
-      eyeColor: "Brown",
-      height: "",
-      bust: "",
-      waist: "",
-      hips: "",
-      topSize: "",
-      bottomSize: "",
-      shoeSize: "",
-      hasTattoos: false,
-      tattooDescription: "",
-    })
+    setModelInfo(initialModelInfo)
     setHasChanges(false)
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-8 rounded-lg bg-white p-6 shadow">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Edit Model Information</h1>
-        {hasChanges && (
-          <div className="flex gap-4">
-            <button
-              type="button"
-              onClick={handleReset}
-              className="rounded-md bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
-            >
-              Reset Changes
-            </button>
-            <button
-              type="submit"
-              className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700"
-            >
-              Save Changes
-            </button>
+  if (!isEditing) {
+    return (
+      <Card className="border-none shadow-xl bg-white w-full max-w-4xl mx-auto">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-start mb-6">
+            <h2 className="text-xl font-semibold text-purple-900">Model Information</h2>
+            <Button variant="ghost" onClick={() => setIsEditing(true)}>
+              <Edit className="h-4 w-4 mr-2" />
+              Edit Details
+            </Button>
           </div>
-        )}
-      </div>
 
-      {/* Hair Color Selection */}
-      <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">Hair Color</label>
-        <div className="flex flex-wrap gap-4">
-          {hairColors.map(({ name, color }) => (
-            <button
-              key={name}
-              type="button"
-              onClick={() => handleColorSelect("hairColor", name)}
-              className={`h-8 w-8 rounded-full ${color} ${
-                modelInfo.hairColor === name ? "ring-2 ring-offset-2 ring-blue-500" : ""
-              }`}
-            >
-              <span className="sr-only">{name}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Eye Color Selection */}
-      <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">Eye Color</label>
-        <div className="flex flex-wrap gap-4">
-          {eyeColors.map(({ name, color }) => (
-            <button
-              key={name}
-              type="button"
-              onClick={() => handleColorSelect("eyeColor", name)}
-              className={`h-8 w-8 rounded-full ${color} ${
-                modelInfo.eyeColor === name ? "ring-2 ring-offset-2 ring-blue-500" : ""
-              }`}
-            >
-              <span className="sr-only">{name}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Measurements Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <div>
-          <label htmlFor="height" className="block text-sm font-medium text-gray-700">
-            Height
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="height"
-              id="height"
-              value={modelInfo.height}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              cm
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="bust" className="block text-sm font-medium text-gray-700">
-            Bust
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="bust"
-              id="bust"
-              value={modelInfo.bust}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              inch
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="waist" className="block text-sm font-medium text-gray-700">
-            Waist
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="waist"
-              id="waist"
-              value={modelInfo.waist}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              inch
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="hips" className="block text-sm font-medium text-gray-700">
-            Hips
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="hips"
-              id="hips"
-              value={modelInfo.hips}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              inch
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="topSize" className="block text-sm font-medium text-gray-700">
-            Top Size
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="topSize"
-              id="topSize"
-              value={modelInfo.topSize}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              cm
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="bottomSize" className="block text-sm font-medium text-gray-700">
-            Bottom Size
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="bottomSize"
-              id="bottomSize"
-              value={modelInfo.bottomSize}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              cm
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="shoeSize" className="block text-sm font-medium text-gray-700">
-            Shoe Size
-          </label>
-          <div className="mt-1 flex rounded-md shadow-sm">
-            <input
-              type="number"
-              name="shoeSize"
-              id="shoeSize"
-              value={modelInfo.shoeSize}
-              onChange={handleInputChange}
-              className="block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
-              mm
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Tattoos Section */}
-      <div className="space-y-4">
-        <label className="block text-sm font-medium text-gray-700">Do you have Tattoos?</label>
-        <div className="flex gap-4">
-          <div className="flex items-center">
-            <input
-              type="radio"
-              name="hasTattoos"
-              value="yes"
-              checked={modelInfo.hasTattoos}
-              onChange={handleInputChange}
-              className="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500"
-            />
-            <label htmlFor="hasTattoos" className="ml-2 text-sm text-gray-700">
-              YES
-            </label>
-          </div>
-          <div className="flex items-center">
-            <input
-              type="radio"
-              name="hasTattoos"
-              value="no"
-              checked={!modelInfo.hasTattoos}
-              onChange={handleInputChange}
-              className="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500"
-            />
-            <label htmlFor="hasTattoos" className="ml-2 text-sm text-gray-700">
-              NO
-            </label>
-          </div>
-        </div>
-
-        {/* Tattoo Description - Only shown when hasTattoos is true */}
-        {modelInfo.hasTattoos && (
-          <div className="mt-4">
-            <label htmlFor="tattooDescription" className="block text-sm font-medium text-gray-700">
-              Tattoo Description
-            </label>
-            <div className="mt-1">
-              <textarea
-                id="tattooDescription"
-                name="tattooDescription"
-                rows={4}
-                value={modelInfo.tattooDescription}
-                onChange={handleInputChange}
-                placeholder="Please describe your tattoos (location, size, design, etc.)"
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+          <div className="grid grid-cols-2 gap-x-12 gap-y-6">
+            <div className="space-y-2">
+              <Label className="text-gray-500">Hair Color</Label>
+              <div
+                className={`h-8 w-8 rounded-full ${hairColors.find((c) => c.name === modelInfo.hairColor)?.color}`}
               />
             </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Eye Color</Label>
+              <div className={`h-8 w-8 rounded-full ${eyeColors.find((c) => c.name === modelInfo.eyeColor)?.color}`} />
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Height</Label>
+              <p className="font-medium">{modelInfo.height} cm</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Bust</Label>
+              <p className="font-medium">{modelInfo.bust} inch</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Waist</Label>
+              <p className="font-medium">{modelInfo.waist} inch</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Hips</Label>
+              <p className="font-medium">{modelInfo.hips} inch</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Top Size</Label>
+              <p className="font-medium">{modelInfo.topSize} cm</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Bottom Size</Label>
+              <p className="font-medium">{modelInfo.bottomSize} cm</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Shoe Size</Label>
+              <p className="font-medium">{modelInfo.shoeSize} mm</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Tattoos</Label>
+              <p className="font-medium">{modelInfo.hasTattoos ? "Yes" : "No"}</p>
+            </div>
+
+            {modelInfo.hasTattoos && (
+              <div className="col-span-2 space-y-2">
+                <Label className="text-gray-500">Tattoo Description</Label>
+                <p className="font-medium">{modelInfo.tattooDescription}</p>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-    </form>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  return (
+    <Card className="border-none shadow-xl bg-white w-full max-w-4xl mx-auto">
+      <CardContent className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-8">
+          <div className="flex justify-between items-center">
+            <h2 className="text-xl font-semibold text-purple-900">Edit Model Information</h2>
+            <Button variant="ghost" onClick={() => setIsEditing(false)}>
+              Cancel
+            </Button>
+          </div>
+
+          {/* Hair Color Selection */}
+          <div>
+            <Label className="mb-2 block text-sm font-medium text-gray-700">Hair Color</Label>
+            <div className="flex flex-wrap gap-4">
+              {hairColors.map(({ name, color }) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => handleColorSelect("hairColor", name)}
+                  className={`h-8 w-8 rounded-full ${color} ${
+                    modelInfo.hairColor === name ? "ring-2 ring-offset-2 ring-blue-500" : ""
+                  }`}
+                >
+                  <span className="sr-only">{name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Eye Color Selection */}
+          <div>
+            <Label className="mb-2 block text-sm font-medium text-gray-700">Eye Color</Label>
+            <div className="flex flex-wrap gap-4">
+              {eyeColors.map(({ name, color }) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => handleColorSelect("eyeColor", name)}
+                  className={`h-8 w-8 rounded-full ${color} ${
+                    modelInfo.eyeColor === name ? "ring-2 ring-offset-2 ring-blue-500" : ""
+                  }`}
+                >
+                  <span className="sr-only">{name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Measurements Grid */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="height">Height</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input type="number" name="height" id="height" value={modelInfo.height} onChange={handleInputChange} />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  cm
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="bust">Bust</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input type="number" name="bust" id="bust" value={modelInfo.bust} onChange={handleInputChange} />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  inch
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="waist">Waist</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input type="number" name="waist" id="waist" value={modelInfo.waist} onChange={handleInputChange} />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  inch
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="hips">Hips</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input type="number" name="hips" id="hips" value={modelInfo.hips} onChange={handleInputChange} />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  inch
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="topSize">Top Size</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input
+                  type="number"
+                  name="topSize"
+                  id="topSize"
+                  value={modelInfo.topSize}
+                  onChange={handleInputChange}
+                />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  cm
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="bottomSize">Bottom Size</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input
+                  type="number"
+                  name="bottomSize"
+                  id="bottomSize"
+                  value={modelInfo.bottomSize}
+                  onChange={handleInputChange}
+                />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  cm
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="shoeSize">Shoe Size</Label>
+              <div className="mt-1 flex rounded-md shadow-sm">
+                <Input
+                  type="number"
+                  name="shoeSize"
+                  id="shoeSize"
+                  value={modelInfo.shoeSize}
+                  onChange={handleInputChange}
+                />
+                <span className="inline-flex items-center rounded-r-md border border-l-0 border-gray-300 bg-gray-50 px-3 text-gray-500 sm:text-sm">
+                  mm
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Tattoos Section */}
+          <div className="space-y-4">
+            <Label>Do you have Tattoos?</Label>
+            <RadioGroup
+              value={modelInfo.hasTattoos ? "yes" : "no"}
+              onValueChange={(value) =>
+                handleInputChange({
+                  target: { name: "hasTattoos", value, type: "radio" },
+                } as React.ChangeEvent<HTMLInputElement>)
+              }
+            >
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="yes" id="yes" />
+                <Label htmlFor="yes">Yes</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="no" id="no" />
+                <Label htmlFor="no">No</Label>
+              </div>
+            </RadioGroup>
+
+            {modelInfo.hasTattoos && (
+              <div className="mt-4">
+                <Label htmlFor="tattooDescription">Tattoo Description</Label>
+                <Textarea
+                  id="tattooDescription"
+                  name="tattooDescription"
+                  rows={4}
+                  value={modelInfo.tattooDescription}
+                  onChange={handleInputChange}
+                  placeholder="Please describe your tattoos (location, size, design, etc.)"
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="flex justify-between">
+            <Button type="button" variant="outline" onClick={handleReset}>
+              Reset Changes
+            </Button>
+            <Button type="submit">Save Changes</Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
   )
 }
 

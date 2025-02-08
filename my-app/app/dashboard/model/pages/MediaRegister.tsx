@@ -1,112 +1,192 @@
 "use client"
+
+import type React from "react"
 import { useState, useEffect } from "react"
-import MediaRegistration from "@/app/auth/signup/modelregister/Mediaregister"
-import { Trash2 } from "lucide-react"
+import { Trash2, Edit } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
 
+interface MediaData {
+  mainImage: File | null
+  detailedImages: File[]
+  videos: File[]
+}
 
-export default function DashboardPage() {
-  const [mediaData, setMediaData] = useState({
+export default function MediaManagement() {
+  const [isEditing, setIsEditing] = useState(false)
+  const [mediaData, setMediaData] = useState<MediaData>({
     mainImage: null,
     detailedImages: [],
     videos: [],
-  });
+  })
 
   useEffect(() => {
-    const savedMedia = localStorage.getItem("mediaData");
+    const savedMedia = localStorage.getItem("mediaData")
     if (savedMedia) {
-      setMediaData(JSON.parse(savedMedia));
+      // We can't store File objects in localStorage, so we'll need to handle this differently in a real app
+      // For now, we'll just use the saved data to show the structure
+      console.log("Saved media data:", JSON.parse(savedMedia))
     }
-  }, []);
+  }, [])
 
-  const handleSave = (updatedMedia) => {
-    setMediaData(updatedMedia);
-    localStorage.setItem("mediaData", JSON.stringify(updatedMedia));
-  };
+  const handleSave = (updatedMedia: MediaData) => {
+    setMediaData(updatedMedia)
+    // In a real app, you'd want to send this data to your server
+    localStorage.setItem("mediaData", JSON.stringify(updatedMedia))
+    setIsEditing(false)
+  }
 
-  const handleDeleteMainImage = () => setMediaData((prev) => ({ ...prev, mainImage: null }));
-  const handleDeleteDetailedImage = (index) => {
+  const handleDeleteMainImage = () => setMediaData((prev) => ({ ...prev, mainImage: null }))
+  const handleDeleteDetailedImage = (index: number) => {
     setMediaData((prev) => ({
       ...prev,
       detailedImages: prev.detailedImages.filter((_, i) => i !== index),
-    }));
-  };
-  const handleDeleteVideo = (index) => {
+    }))
+  }
+  const handleDeleteVideo = (index: number) => {
     setMediaData((prev) => ({
       ...prev,
       videos: prev.videos.filter((_, i) => i !== index),
-    }));
-  };
+    }))
+  }
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>, type: "main" | "detailed" | "video") => {
+    const files = event.target.files
+    if (files) {
+      if (type === "main") {
+        setMediaData((prev) => ({ ...prev, mainImage: files[0] }))
+      } else if (type === "detailed") {
+        setMediaData((prev) => ({ ...prev, detailedImages: [...prev.detailedImages, ...Array.from(files)] }))
+      } else if (type === "video") {
+        setMediaData((prev) => ({ ...prev, videos: [...prev.videos, ...Array.from(files)] }))
+      }
+    }
+  }
+
+  if (!isEditing) {
+    return (
+      <Card className="w-full max-w-4xl mx-auto">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-start mb-6">
+            <h2 className="text-2xl font-semibold text-purple-900">Media Management</h2>
+            <Button variant="ghost" onClick={() => setIsEditing(true)}>
+              <Edit className="h-4 w-4 mr-2" />
+              Edit Media
+            </Button>
+          </div>
+
+          <div className="space-y-6">
+            <div>
+              <Label className="text-gray-500">Main Image</Label>
+              {mediaData.mainImage ? (
+                <div className="mt-2 relative group">
+                  <img
+                    src={URL.createObjectURL(mediaData.mainImage) || "/placeholder.svg"}
+                    alt="Main"
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                  <Button
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                    onClick={handleDeleteMainImage}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <p className="text-gray-500 mt-2">No main image uploaded</p>
+              )}
+            </div>
+
+            <div>
+              <Label className="text-gray-500">Detailed Images</Label>
+              <div className="grid grid-cols-3 gap-4 mt-2">
+                {mediaData.detailedImages.length > 0 ? (
+                  mediaData.detailedImages.map((img, index) => (
+                    <div key={index} className="relative group">
+                      <img
+                        src={URL.createObjectURL(img) || "/placeholder.svg"}
+                        alt={`Detailed ${index + 1}`}
+                        className="w-full h-32 object-cover rounded-lg"
+                      />
+                      <Button
+                        variant="destructive"
+                        size="icon"
+                        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={() => handleDeleteDetailedImage(index)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-gray-500 col-span-3">No detailed images uploaded</p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-gray-500">Videos</Label>
+              <div className="space-y-2 mt-2">
+                {mediaData.videos.length > 0 ? (
+                  mediaData.videos.map((video, index) => (
+                    <div key={index} className="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                      <span className="text-sm text-gray-600">{video.name}</span>
+                      <Button variant="destructive" size="icon" onClick={() => handleDeleteVideo(index)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-gray-500">No videos uploaded</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-8 w-full  mx-auto">
-      <h2 className="text-2xl font-bold text-purple-800 mb-6">Dashboard - Manage Media</h2>
+    <Card className="w-full max-w-4xl mx-auto">
+      <CardContent className="p-6">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-semibold text-purple-900">Edit Media</h2>
+          <Button variant="ghost" onClick={() => setIsEditing(false)}>
+            Cancel
+          </Button>
+        </div>
 
-      {/* Media Preview Section */}
-      <div className="border-t pt-6">
-        <h3 className="text-lg font-semibold text-purple-800 mb-4">Your Media</h3>
-
-        {/* Main Image */}
-        <div className="bg-gray-50 p-4 rounded-lg mb-4 flex justify-between items-center">
+        <div className="space-y-6">
           <div>
-            <h4 className="text-md font-medium text-gray-700">Main Image</h4>
-            {mediaData.mainImage ? (
-              <img src={URL.createObjectURL(mediaData.mainImage)} alt="Main" className="w-32 h-32 object-cover mt-2" />
-            ) : (
-              <p className="text-gray-500">No image uploaded</p>
-            )}
+            <Label htmlFor="mainImage">Main Image</Label>
+            <Input id="mainImage" type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "main")} />
           </div>
-          <button className="text-red-500 hover:text-red-700" onClick={handleDeleteMainImage}>
-            <Trash2 className="h-5 w-5" />
-          </button>
-        </div>
 
-        {/* Detailed Images */}
-        <div className="mb-4">
-          <h4 className="text-md font-medium text-gray-700 mb-2">Detailed Images</h4>
-          <div className="grid grid-cols-3 gap-2">
-            {mediaData.detailedImages.length > 0 ? (
-              mediaData.detailedImages.map((img, index) => (
-                <div key={index} className="relative group">
-                  <img src={URL.createObjectURL(img)} alt="Detailed" className="w-24 h-24 object-cover rounded" />
-                  <button
-                    className="absolute top-0 right-0 bg-white p-1 rounded-full opacity-0 group-hover:opacity-100"
-                    onClick={() => handleDeleteDetailedImage(index)}
-                  >
-                    <Trash2 className="h-4 w-4 text-red-500" />
-                  </button>
-                </div>
-              ))
-            ) : (
-              <p className="text-gray-500">No images uploaded</p>
-            )}
+          <div>
+            <Label htmlFor="detailedImages">Detailed Images</Label>
+            <Input
+              id="detailedImages"
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={(e) => handleFileUpload(e, "detailed")}
+            />
           </div>
-        </div>
 
-        {/* Videos */}
-        <div>
-          <h4 className="text-md font-medium text-gray-700 mb-2">Videos</h4>
-          <div className="space-y-2">
-            {mediaData.videos.length > 0 ? (
-              mediaData.videos.map((video, index) => (
-                <div key={index} className="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
-                  <span className="text-sm text-gray-600">{typeof video === "string" ? video : video.name}</span>
-                  <button className="text-red-500 hover:text-red-700" onClick={() => handleDeleteVideo(index)}>
-                    <Trash2 className="h-5 w-5" />
-                  </button>
-                </div>
-              ))
-            ) : (
-              <p className="text-gray-500">No videos uploaded</p>
-            )}
+          <div>
+            <Label htmlFor="videos">Videos</Label>
+            <Input id="videos" type="file" accept="video/*" multiple onChange={(e) => handleFileUpload(e, "video")} />
           </div>
-        </div>
-      </div>
 
-      {/* Edit Media */}
-      <div className="mt-8 border-t pt-6">
-        <h3 className="text-lg font-semibold text-purple-800 mb-4">Edit Your Media</h3>
-        <MediaRegistration onSave={handleSave} />
-      </div>
-    </div>
-  );
+          <Button onClick={() => handleSave(mediaData)}>Save Changes</Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
 }
+

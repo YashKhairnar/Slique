@@ -22,8 +22,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     };
   }, [mainImagePreview, detailedImagePreviews]);
 
-
-
   const handleMainImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -32,8 +30,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
       setMainImage(file); // Store the File object instead of URL
     }
   };
-
-
 
   const handleDetailedImageUpload = (event) => {
     const files = Array.from(event.target.files);
@@ -44,8 +40,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
-
-
   const handleVideoUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -53,7 +47,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
       setVideos(prev => [...prev, file].slice(0, 3)); // Store File object
     }
   };
-
 
   const handleAddURLField = () => {
     if (videoURLs.length < 3) {
@@ -74,7 +67,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
-  
   const handleSave = async () => {
     setIsUploading(true);
     try {
@@ -108,12 +100,12 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
         mainImageMode,
         detailedImageMode,
         videoMode,
-        mainImage: mainImageMode !== 'direct' ? urls[0] : mainImage, // First URL is main image
+        mainImage: mainImageMode !== 'direct' ? videoURLs[0] : mainImage, // First URL is main image
         detailedImages: detailedImageMode !== 'direct' 
-          ? urls.slice(1, detailedImages.length + 1) 
+          ? videoURLs.slice(1, detailedImages.length + 1) 
           : detailedImages,
         videos: videoMode !== 'direct'
-          ? urls.slice(detailedImages.length + 1)
+          ? videoURLs.slice(detailedImages.length + 1)
           : videos,
       };
 
@@ -183,7 +175,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
 
       {/* Main Image Registration */}
       <div className="mb-6">
-        
         <h2 className="font-semibold mb-2">Main Image Registration (Required)</h2>
         <span className="text-sm text-gray-600">{mainImage ? "1/1" : "0/1"}</span>
         <ToggleSwitch mode={mainImageMode} setMode={setMainImageMode} />

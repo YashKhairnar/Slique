@@ -8,8 +8,8 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
-import { Upload } from "lucide-react"
-import type React from "react" // Added import for React
+import { Upload, Calendar, Edit } from "lucide-react"
+import type React from "react"
 
 interface ModelAgencyInfo {
   hasAgency: string
@@ -26,21 +26,24 @@ interface ModelAgencyInfo {
   portfolioUrl: string
 }
 
+const initialAgencyInfo: ModelAgencyInfo = {
+  hasAgency: "yes",
+  agencyName: "Elite Model Management",
+  contractStartDate: "2023-01-01",
+  contractEndDate: "2024-01-01",
+  exclusiveContract: "yes",
+  agencyLocation: "Seoul, South Korea",
+  agencyContactPerson: "John Smith",
+  agencyContactEmail: "john.smith@elitemodel.com",
+  agencyContactPhone: "+82 10-1234-5678",
+  modelType: "fashion",
+  specialties: "Runway, Editorial, Commercial",
+  portfolioUrl: "https://portfolio.elitemodel.com/model123",
+}
+
 export default function ModelAgencyEdit() {
-  const [agencyInfo, setAgencyInfo] = useState<ModelAgencyInfo>({
-    hasAgency: "no",
-    agencyName: "",
-    contractStartDate: "",
-    contractEndDate: "",
-    exclusiveContract: "no",
-    agencyLocation: "",
-    agencyContactPerson: "",
-    agencyContactEmail: "",
-    agencyContactPhone: "",
-    modelType: "",
-    specialties: "",
-    portfolioUrl: "",
-  })
+  const [isEditing, setIsEditing] = useState(false)
+  const [agencyInfo, setAgencyInfo] = useState<ModelAgencyInfo>(initialAgencyInfo)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -55,10 +58,101 @@ export default function ModelAgencyEdit() {
     setAgencyInfo((prev) => ({ ...prev, [name]: value }))
   }
 
+  const handleSave = () => {
+    setIsEditing(false)
+    // Here you would typically save the data to your backend
+    console.log("Saving:", agencyInfo)
+  }
+
+  if (!isEditing) {
+    return (
+      <Card className="border-none shadow-xl bg-white w-full max-w-4xl mx-auto">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-start mb-6">
+            <div>
+              <h2 className="text-xl font-semibold text-purple-900">Agency Information</h2>
+              <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
+                <Calendar className="h-4 w-4" />
+                Contract Period: {agencyInfo.contractStartDate} to {agencyInfo.contractEndDate}
+              </div>
+            </div>
+            <Button variant="ghost" onClick={() => setIsEditing(true)}>
+              <Edit className="h-4 w-4 mr-2" />
+              Edit Details
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-12 gap-y-6">
+            <div className="space-y-2">
+              <Label className="text-gray-500">Agency Status</Label>
+              <p className="font-medium">
+                {agencyInfo.hasAgency === "yes" ? "Currently Represented" : "Not Represented"}
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Agency Name</Label>
+              <p className="font-medium">{agencyInfo.agencyName}</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Contract Type</Label>
+              <p className="font-medium">{agencyInfo.exclusiveContract === "yes" ? "Exclusive" : "Non-exclusive"}</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Location</Label>
+              <p className="font-medium">{agencyInfo.agencyLocation}</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Contact Person</Label>
+              <p className="font-medium">{agencyInfo.agencyContactPerson}</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Contact Email</Label>
+              <p className="font-medium">{agencyInfo.agencyContactEmail}</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Contact Phone</Label>
+              <p className="font-medium">{agencyInfo.agencyContactPhone}</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-gray-500">Model Type</Label>
+              <p className="font-medium capitalize">{agencyInfo.modelType}</p>
+            </div>
+
+            <div className="col-span-2 space-y-2">
+              <Label className="text-gray-500">Specialties</Label>
+              <p className="font-medium">{agencyInfo.specialties}</p>
+            </div>
+
+            <div className="col-span-2 space-y-2">
+              <Label className="text-gray-500">Portfolio URL</Label>
+              <p className="font-medium text-purple-600 hover:underline">
+                <a href={agencyInfo.portfolioUrl} target="_blank" rel="noopener noreferrer">
+                  {agencyInfo.portfolioUrl}
+                </a>
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
   return (
     <Card className="border-none shadow-xl bg-white w-full max-w-4xl mx-auto">
       <CardContent className="p-6 space-y-6">
-        <h2 className="text-xl font-semibold text-purple-900">Edit Agency Information</h2>
+        <div className="flex justify-between items-center">
+          <h2 className="text-xl font-semibold text-purple-900">Edit Agency Information</h2>
+          <Button variant="ghost" onClick={() => setIsEditing(false)}>
+            Cancel
+          </Button>
+        </div>
 
         <div>
           <Label className="text-sm font-medium text-gray-700">Do you currently have an agency?</Label>
@@ -85,7 +179,9 @@ export default function ModelAgencyEdit() {
           onChange={handleInputChange}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4">
+          {" "}
+          {/* Changed to grid-cols-2 */}
           <div>
             <Label>Contract Start Date</Label>
             <Input
@@ -204,7 +300,9 @@ export default function ModelAgencyEdit() {
           </Button>
         </div>
 
-        <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">Save Changes</Button>
+        <Button onClick={handleSave} className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+          Save Changes
+        </Button>
       </CardContent>
     </Card>
   )
