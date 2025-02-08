@@ -55,6 +55,7 @@ export default function Sidebar() {
         }
 
         // First upload files to S3
+        
         const uploadResponse = await fetch('/api/s3upload', {
             method: 'POST',
             body: formData,
@@ -82,7 +83,7 @@ export default function Sidebar() {
             eduInfo: eduInfo || {},
             skillInfo: skillsInfo || {},
         };
-
+        // console.log(finalData)
         // Submit the complete form data
         const submitResponse = await fetch('/api/submitModel', {
             method: 'POST',

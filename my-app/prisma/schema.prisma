@@ -8,20 +8,26 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  type          String?
-  name          String?
-  email         String?   @unique
-  emailVerified DateTime?
-  image         String?
-  password      String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  accounts      Account[]
-  Client        Client?
-  Jobs          Job[]
-  Model         Model?
-  sessions      Session[]
+  id    String  @id @default(cuid())
+  type  String? // can be model or client
+  name  String? // Optional user name
+  email String? @unique // Optional but unique email
+
+  image     String? // Profile picture URL
+  password  String? // Hashed password (optional for OAuth)
+  accounts  Account[] // Relation to OAuth accounts
+  sessions  Session[] // Relation to user sessions
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  //for email verification
+  emailVerified     DateTime?
+  isVerified        Boolean   @default(false)
+  verifyToken       String?
+  verifyTokenExpire DateTime?
+
+  Model  Model[]
+  Client Client[]
 }
 
 model Account {
@@ -68,8 +74,11 @@ model Model {
   workInfo    Json
   eduInfo     Json
   skillInfo   Json
-  likedBy     Like[]
-  user        User   @relation(fields: [userId], references: [id])
+
+  likedBy   Like[]
+  jobsLiked LikeJob[]
+  Job       Job?      @relation(fields: [jobId], references: [id])
+  jobId     String?
 }
 
 model Client {
@@ -83,13 +92,15 @@ model Client {
   contactPerson                   String
   contactNumber                   String
   businessRegistrationCertificate String
-  companyWebsite                  String?
-  instagram                       String?
-  companyDescription              String?
-  user                            User     @relation(fields: [userId], references: [id])
-  likedModels                     Like[]
+  companyWebsite                  String? // Optional
+  instagram                       String? // Optional
+  companyDescription              String? // Optional
+
+  likedModels Like[]
+  Job         Job[]
 }
 
+// 7. Like Model to represent many-to-many relationship between Client and Model
 model Like {
   id        String   @id @default(cuid())
   clientId  String
@@ -101,15 +112,30 @@ model Like {
   @@unique([clientId, modelId])
 }
 
+model LikeJob {
+  id        String   @id @default(cuid())
+  jobId     String
+  modelId   String
+  createdAt DateTime @default(now())
+
+  Job   Job   @relation(fields: [jobId], references: [id])
+  model Model @relation(fields: [modelId], references: [userId])
+
+  @@unique([jobId, modelId])
+}
+
+// 8. Job Model
 model Job {
-  id                           String   @id @default(cuid())
+  id                           String    @id @default(cuid())
   clientId                     String
+  client                       Client    @relation(fields: [clientId], references: [userId])
   title                        String
   description                  String
   budget                       Int
   status                       String
   recruits                     Int
-  applicants                   Int
+  applicants                   Model[]
+  likedBy                      LikeJob[]
   deadline                     DateTime
   hours                        Int
   expected_shooting_data_range DateTime
@@ -120,7 +146,6 @@ model Job {
   gender                       String
   exposure                     String
   additionalInfo               String
-  createdAt                    DateTime @default(now())
-  updatedAt                    DateTime @updatedAt
-  client                       User     @relation(fields: [clientId], references: [id])
+  createdAt                    DateTime  @default(now())
+  updatedAt                    DateTime  @updatedAt
 }

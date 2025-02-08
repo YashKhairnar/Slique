@@ -1,23 +1,4 @@
 'use client'
-// → Form data is validated using Zod schema
-// → registerUser function is called
-// → Checks if email already exists
-// → If new email:
-//   - Password is hashed using bcrypt
-//   - New user is created in database
-// → After successful registration:
-//   - Automatically logs user in using credentials provider
-//   - Redirects to homepage or dashboard
-
-{/* → Redirects to Google OAuth consent screen
-          → User authorizes the application
-          → Google returns user data
-          → NextAuth creates:
-            - New user record (if email doesn't exist)
-            - New account record (linking Google account)
-            - New session
-          → Redirects back to application */}
-
 import { useState } from "react";
 import Navbar from "@/app/UIComponents/navigation/Navbar";
 import Link from "next/link";
@@ -26,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerUser } from "@/app/actions/authActions";
 import {signUpSchema} from "@/app/zod"
+import { NextResponse } from "next/server";
 
 export default function SignUp() {
   const [error, setError] = useState<string>('')
@@ -43,7 +25,17 @@ export default function SignUp() {
         return
       }
 
-      // After successful registration, sign in using credentials provider
+      //give a call to the emial verificaiton api
+      const emailsentresult = await fetch('/api/send_verification_email',{
+        method : "POST",
+        headers : {
+          'Content-Type':'application/json'
+        },
+        body:JSON.stringify({email:data.email}),
+      })
+
+      alert('Please check your email to verify your account!')
+      // After successful registration and email verification, sign in using credentials provider
       const signInResult = await signIn('credentials', {
         email: data.email,
         password: data.password,
