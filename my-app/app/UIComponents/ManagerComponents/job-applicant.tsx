@@ -2,52 +2,14 @@
 import { useState, useEffect } from 'react';
 import { Download, Eye, UserCircle2 } from 'lucide-react';
 
-interface Applicant {
-  id: number;
-  name: string;
-  age: number;
-  gender: string;
-  experience: string;
-  phone: string;
-}
-
-const generateApplicants = (count: number): Applicant[] => {
-  const firstNames = ['Kim', 'Lee', 'Park', 'Choi', 'Jung', 'Kang', 'Cho', 'Yoon', 'Jang', 'Lim'];
-  const lastNames = [
-    'Minjun',
-    'Seojun',
-    'Doyun',
-    'Yejun',
-    'Siwoo',
-    'Juwon',
-    'Hajun',
-    'Jiho',
-    'Jihoo',
-    'Junseo',
-  ];
-  const genders = ['Male', 'Female'];
-  const experiences = ['Newbie', '1 Year', '2 Years', '3 Years', '5+ Years'];
-
-  return Array.from({ length: count }, (_, i) => ({
-    id: i + 1,
-    name:
-      firstNames[Math.floor(Math.random() * firstNames.length)] +
-      ' ' +
-      lastNames[Math.floor(Math.random() * lastNames.length)],
-    age: Math.floor(Math.random() * 20) + 20,
-    gender: genders[Math.floor(Math.random() * genders.length)],
-    experience: experiences[Math.floor(Math.random() * experiences.length)],
-    phone: `010-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`,
-  }));
-};
 
 interface JobApplicantsListProps {
   jobId: string;
-  onNext: (selectedApplicants: Applicant[]) => void;
+  onNext: (selectedApplicants) => void;
 }
 
 export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListProps) {
-  const [applicants, setApplicants] = useState<Applicant[]>([]);
+  const [applicants, setApplicants] = useState([]);
   const [selectedApplicants, setSelectedApplicants] = useState<number[]>([]);
 
   const toggleSelection = (id: number) => {
@@ -63,21 +25,25 @@ export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListPr
     onNext(selectedApplicantsList);
   };
 
-  useEffect(() => {
-    // Simulate fetching applicants based on jobId
-    const applicantCounts: { [key: string]: number } = {
-      '1': 15,
-      '2': 8,
-      '3': 25,
-      '4': 20,
-    };
-    const count = applicantCounts[jobId] || 0;
-    setApplicants(generateApplicants(count));
-  }, [jobId]);
+  useEffect(()=>{
+    const fetchApplicants = async()=>{
+      const response = await fetch(`/api/fetchJobApplicants?jobId=${jobId}`)
+      if(!response.ok){
+        throw new Error("Failed to fetch applicants")
+      }
+      const dataObj = await response.json()
+      // console.log("data",data.applicants)
+      setApplicants(dataObj.applicants)
+    }
 
+    fetchApplicants();
+  },[jobId])
+
+  // console.log(applicants)
   return (
     <div className="p-6 relative">
-      <h2 className="text-2xl font-bold mb-4">Job Posting {jobId} - Applicants List</h2>
+      <h2 className="text-2xl font-bold mb-4">Applicant List</h2>
+      <h5>Job ID : {jobId}</h5>
       <div className=" bg-white border-b py-0 flex justify-end">
         <button
           className="px-4 py-2 bg-black text-white rounded hover:bg-gray-600"
@@ -101,18 +67,16 @@ export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListPr
               <th className="px-4 py-2 ">1st Selection</th>
             </tr>
           </thead>
+
           <tbody>
-            {applicants.map((applicant) => (
+            {applicants.map((applicant,index) => (
               <tr
-                key={applicant.id}
-                className={`cursor-pointer ${
-                  selectedApplicants.includes(applicant.id) ? 'bg-blue-50' : 'border-b border-gray-300 hover:bg-gray-50'
-                }`}
-                onClick={() => toggleSelection(applicant.id)}
+                key={index}
+                // onClick={() => toggleSelection(applicant.id)}
               >
-                <td className="px-4 py-2 ">{applicant.name}</td>
-                <td className="px-4 py-2 ">{applicant.age}</td>
-                <td className="px-4 py-2 ">{applicant.gender}</td>
+                <td className="px-4 py-2 ">{applicant.basicInfo.firstname}</td>
+                <td className="px-4 py-2 ">{applicant.basicInfo.age}</td>
+                <td className="px-4 py-2 ">{applicant.basicInfo.gender}</td>
                 <td className="px-4 py-2 ">{applicant.experience}</td>
                 <td className="px-4 py-2 ">{applicant.phone}</td>
                 <td className="px-4 py-2 ">

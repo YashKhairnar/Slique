@@ -50,10 +50,9 @@ export default function DashboardView() {
     };
     fetchJobs();
   }, [clientId]);
-
-
-  const handleJobApplicantsView = (jobId: number) => {
-    setSelectedJobId(jobId.toString());
+  
+  const handleJobApplicantsView = (jobId:string) => {
+    setSelectedJobId(jobId);
     setCurrentView('Job Posting Applicants');
   };
 
@@ -91,9 +90,9 @@ export default function DashboardView() {
         //   />
         // );
       case 'Job Posting Applicants':
-        // return selectedJobId ? (
-        //   <JobApplicantsList jobId={selectedJobId} onNext={handleApplicantSelection} />
-        // ) : null;
+        return selectedJobId ? (
+          <JobApplicantsList jobId={selectedJobId} onNext={handleApplicantSelection} />
+        ) : null;
       case 'Model Request List':
         // return <ModelRequestList onMoveToContractProcess={handleViewContractProcess} />;
       case 'Contract Process':

@@ -10,7 +10,6 @@ export default function MiscellaneousPost({jobs,onViewApplicants}) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);
   
-
   const handlePostToggle = useCallback((id: number, isActive: boolean) => {
     setPosts(posts.map(post =>
       post.id === id ? { ...post, isActive: !isActive } : post
@@ -95,7 +94,7 @@ export default function MiscellaneousPost({jobs,onViewApplicants}) {
                   <button
                     onClick={() => onViewApplicants(post.id)}
                   >
-                    {post.applicants}
+                    {post.applicants.length}
                   </button>
                 </td>
 
