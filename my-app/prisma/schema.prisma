@@ -89,7 +89,9 @@ model Model {
   skillInfo   Json
 
   likedBy   Like[]
-  jobsLiked Job[]
+  jobsLiked LikeJob[]
+  Job       Job?      @relation(fields: [jobId], references: [id])
+  jobId     String?
 }
 
 // 6. Client Model
@@ -126,17 +128,30 @@ model Like {
   @@unique([clientId, modelId])
 }
 
+model LikeJob {
+  id        String   @id @default(cuid())
+  jobId     String
+  modelId   String
+  createdAt DateTime @default(now())
+
+  Job   Job   @relation(fields: [jobId], references: [id])
+  model Model @relation(fields: [modelId], references: [userId])
+
+  @@unique([jobId, modelId])
+}
+
 // 8. Job Model
 model Job {
-  id                           String   @id @default(cuid())
+  id                           String    @id @default(cuid())
   clientId                     String
-  client                       Client   @relation(fields: [clientId], references: [userId])
+  client                       Client    @relation(fields: [clientId], references: [userId])
   title                        String
   description                  String
   budget                       Int
   status                       String
   recruits                     Int
   applicants                   Model[]
+  likedBy                      LikeJob[]
   deadline                     DateTime
   hours                        Int
   expected_shooting_data_range DateTime
@@ -147,6 +162,6 @@ model Job {
   gender                       String
   exposure                     String
   additionalInfo               String
-  createdAt                    DateTime @default(now())
-  updatedAt                    DateTime @updatedAt
+  createdAt                    DateTime  @default(now())
+  updatedAt                    DateTime  @updatedAt
 }

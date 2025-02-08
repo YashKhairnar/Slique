@@ -12,8 +12,12 @@ export default function LikedModels() {
         const fetchLikedJobs = async () => {
             try {
                 const response = await fetch("/api/getJobs");
-                const data = await response.json();
-                setJobs(data);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const jobs = await response.json();
+                
+                setJobs(jobs);
             } catch (error) {
                 console.error("Error fetching liked jobs:", error);
             }
@@ -33,8 +37,8 @@ export default function LikedModels() {
                 
                 <h4 className="px-4 m-4">Look up jobs that you've saved</h4>
                 <div className="flex flex-col justify-start w-100">
-                    {jobs.map((post) => (
-                        <JobCard key={post.id} post={post} />
+                    {jobs.map((job, id) => (
+                             <JobCard key={id} post={job}/>
                     ))}
                 </div>
             </div>
