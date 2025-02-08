@@ -4,22 +4,20 @@ import { auth } from '@/app/auth'; // Adjust the import path as needed
 
 const prisma = new PrismaClient();
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(req: NextRequest) {
     const session = await auth();
     const userId = session?.user?.id;
-    const { id } = params; // Assuming job ID is passed as a query parameter
+    const {jobId} = await req.json() // Assuming job jobId is passed as a query parameter
 
     if (!userId) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     try {
-        const response = await prisma.model.update({
-            where: { userId: userId },
+        const response = await prisma.likeJob.create({
             data: {
-                jobsLiked: {
-                    connect: { id: parseInt(id) }
-                }
+                jobId: jobId,
+                modelId : userId
             }
         });
         return NextResponse.json(response);
@@ -29,22 +27,20 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req:NextRequest) {
     const session = await auth();
     const userId = session?.user?.id;
-    const { id } = params; // Assuming job ID is passed as a query parameter
+    const {jobId} = await req.json()// Assuming job jobId is passed as a query parameter
 
     if (!userId) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     try {
-        const response = await prisma.model.update({
-            where: { userId: userId },
-            data: {
-                jobsLiked: {
-                    disconnect: { id: parseInt(id) }
-                }
+        const response = await prisma.likeJob.deleteMany({
+            where: {
+                jobId: jobId,
+                modelId : userId
             }
         });
         return NextResponse.json(response);

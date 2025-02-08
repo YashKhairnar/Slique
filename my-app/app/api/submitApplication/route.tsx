@@ -4,7 +4,7 @@ import { auth } from "@/app/auth";
 
 const prisma = new PrismaClient();
 
-export async function GET(req: NextRequest) {
+export async function POST(req: NextRequest) {
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -19,10 +19,9 @@ export async function GET(req: NextRequest) {
       where: { id: body.jobId },
       data: {
         applicants: {
-          connect: { id: userId }
-        }
-      }
-    });
+          connect: { userId: userId },
+        },
+    }});
 
     return NextResponse.json({ message: "Application submitted successfully", response });
   } catch (error) {

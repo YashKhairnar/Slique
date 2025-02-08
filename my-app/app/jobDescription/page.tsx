@@ -8,39 +8,40 @@ import { useSearchParams } from 'next/navigation'; // Hook for accessing search 
 
 const JobDescription = () => {
   const searchParams = useSearchParams();
-  const id = searchParams.get('id'); // Extract job id from URL query params
+  const jobId = searchParams.get('id'); // Extract job id from URL query params
   const [job, setJob] = useState(null); // State to hold job details
-  const [isLiked, setIsLiked] = useState(false); // State to track if job is liked
   const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
   const [message, setMessage] = useState(''); // State for the message
+  const [isLiked, setLiked] = useState()
 
   // Fetch job details using API
   useEffect(() => {
     const fetchJobDetails = async () => {
       try {
-        const response = await fetch(`/api/job/${id}`);
+        const response = await fetch(`/api/job/${jobId}`);
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }
         const jobDetails = await response.json();
-        setJob(jobDetails); // Set job details in state
-        setIsLiked(jobDetails.isLiked); // Set initial liked state
+        setJob(jobDetails.job); // Set job details in state
+        setLiked(jobDetails.liked)
       } catch (error) {
         console.error('Error fetching job details:', error);
       }
     };
 
-    if (id) {
+    if (jobId) {
       fetchJobDetails();
     }
-  }, [id]);
+  }, [jobId]);
+
 
   const likeJob = async () => {
-    setIsLiked(!isLiked);
-    const method = isLiked ? 'DELETE' : 'PUT';
+    const method = isLiked ? 'DELETE' : 'POST';
     try {
-      const response = await fetch(`/api/likeJob/${id}`, {
+      const response = await fetch(`/api/likeJob`, {
         method,
+        body : JSON.stringify({jobId})
       });
       if (!response.ok) {
         throw new Error('Network response was not ok');
@@ -66,7 +67,7 @@ const JobDescription = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ jobId: id, message }), // Include the jobId and message in the request body
+        body: JSON.stringify({ jobId: jobId, message }), // Include the jobId and message in the request body
       });
 
       if (!response.ok) {
@@ -104,7 +105,7 @@ const JobDescription = () => {
                 <Avatar className="h-24 w-24" src="/placeholder.svg?height=96&width=96" />
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="text-2xl font-bold">{job.title}</h1>
+                    <h1 className="text-2xl font-bold">{job.client.companyName}</h1>
                     {/* Badge Component */}
                     <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
                       <Crown className="w-4 h-4 mr-1 inline" />
@@ -114,7 +115,7 @@ const JobDescription = () => {
                   {/* Job Location and Posting Time */}
                   <div className="flex items-center text-gray-500 mt-2">
                     <MapPin className="w-4 h-4 mr-1" />
-                    {job.client.location} - Posted {formatDistanceToNow(new Date(job.createdAt))} ago
+                    {job.client.country} - Posted {formatDistanceToNow(new Date(job.createdAt))} ago
                   </div>
                   {/* Additional Badges */}
                   <div className="flex gap-3 mt-3">
@@ -143,10 +144,10 @@ const JobDescription = () => {
                 </button>
                 {/* Like Button */}
                 <button 
-                  className={`p-2 rounded-full ${isLiked ? 'text-red-500' : ''}`} 
+                  className={`p-2 rounded-full`} 
                   onClick={likeJob}
                 >
-                  <Heart className="w-5 h-5" />
+                  <Heart  fill={`${isLiked ? 'red' : 'none'}`} className={`w-5 h-5 ${isLiked ? 'text-red-500' : 'text-black'}`}/>
                 </button>
                 {/* Share Button */}
                 <button className="p-2 rounded-full hover:bg-gray-200">
@@ -162,12 +163,11 @@ const JobDescription = () => {
               {/* Job Information Card */}
               <div className="bg-white shadow rounded-lg p-4">
                 <div className="space-y-2 text-sm">
-                  <p><strong>Production:</strong> {job.production}</p>
-                  <p><strong>Project Title:</strong> {job.projectTitle}</p>
+                  <p><strong>Project Title:</strong> {job.title}</p>
                   <p><strong>Director:</strong> {job.director}</p>
                   <p><strong>Character Role:</strong> {job.characterRole}</p>
                   <p><strong>Gender Recruitment:</strong> {job.gender}</p>
-                  <p><strong>Contact Person:</strong> {job.contactPerson}</p>
+                  <p><strong>Contact Person:</strong> {job.client.contactPerson}</p>
                   <p><strong>Application Deadline:</strong> {format(new Date(job.deadline), 'MMMM d, yyyy')}</p>
                 </div>
               </div>
