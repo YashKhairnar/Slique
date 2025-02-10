@@ -21,11 +21,14 @@ export default function DashboardView() {
   const router = useRouter()
 
   const [jobs, setJobs] = useState([]);
-  const [currentView, setCurrentView] = useState<'Miscellaneous Post' | 'Applicant Selection' | 'Job Posting Applicants' | 'Model Request List' | 'Contract Process' | 'contractStatus'>('contractStatus');
+  const [currentView, setCurrentView] = useState<'Job Posts' | 'Job Applicants' | 'Selection of Applicants' | 'Contract Process' | 'Write a Review' | 'Invite Model List' | 'Contract Status' >('Contract Status');
+  
   const [selectedApplicants, setSelectedApplicants] = useState([]);
   const [confirmedApplicants, setConfirmedApplicants] = useState([])
+  
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [selectedContractId, setSelectedContractId] = useState<string | null>(null);
+  
   const [showOnlyConfirmed, setShowOnlyConfirmed] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
 
@@ -46,12 +49,12 @@ export default function DashboardView() {
   
   const handleJobApplicantsView = (jobId:string) => {
     setSelectedJobId(jobId);
-    setCurrentView('Job Posting Applicants');
+    setCurrentView('Job Applicants');
   };
 
   const handleApplicantSelection = (applicants) => {
     setSelectedApplicants(applicants);
-    setCurrentView('Applicant Selection');
+    setCurrentView('Selection of Applicants');
   };
 
   const handleViewContract = (jobId: string) => {
@@ -67,20 +70,31 @@ export default function DashboardView() {
   const handleViewConfirmedApplicants = (jobId: number) => {
     setSelectedJobId(jobId.toString());
     setShowOnlyConfirmed(true);
-    setCurrentView('Applicant Selection');
+    setCurrentView('Selection of Applicants');
   };
 
   const renderContent = () => {
     switch (currentView) {
-      case 'Miscellaneous Post':
+      case 'Contract Status':
+        return (
+          <ContractStatus
+            onViewApplicants={handleJobApplicantsView}
+            onViewContract={handleViewContract}
+            onViewContractProcess={handleViewContractProcess}
+            onViewConfirmedApplicants={handleViewConfirmedApplicants}
+            jobs={jobs}
+          />
+        );
+        
+      case 'Job Posts':
         return <MiscellaneousPost jobs={jobs} onViewApplicants={handleJobApplicantsView} />;
       
-      case 'Job Posting Applicants':
+      case 'Job Applicants':
         return selectedJobId ? (
           <JobApplicantsList jobId={selectedJobId} onNext={handleApplicantSelection} />
         ) : null;
 
-      case 'Applicant Selection':
+      case 'Selection of Applicants':
           return (
             <ApplicantSelection
               selectedApplicants={selectedApplicants}
@@ -94,27 +108,22 @@ export default function DashboardView() {
               <ContractProcess jobId={selectedJobId} contractId={selectedContractId} confirmedApplicants={confirmedApplicants} setConfirmedApplicants={setConfirmedApplicants}/>
             ) : null;
 
-      case 'Model Request List':
+      case 'Invite Model List':
         // return <ModelRequestList onMoveToContractProcess={handleViewContractProcess} />;
       
-      case 'contractStatus':
-        return (
-          <ContractStatus
-            onViewApplicants={handleJobApplicantsView}
-            onViewContract={handleViewContract}
-            onViewContractProcess={handleViewContractProcess}
-            onViewConfirmedApplicants={handleViewConfirmedApplicants}
-          />
-        );
+      
       default:
         return <div>No view selected.</div>;
     }
   };
 
   const renderSteps = () => {
-    const steps = currentView === 'Model Request List'
-      ? ["Invite Model List", "Contract Process", "Write Review"]
-      : ["Miscellaneous Post", "Job Posting Applicants", "Applicant Selection", "Contract Process", "Write Review"];
+   
+    const steps = currentView === 'Invite Model List'
+    ? ["Invite Model List", "Contract Process", "Write Review"]
+    : currentView === 'Job Posts'
+      ? ["Miscellaneous Post", "Job Posting Applicants", "Applicant Selection", "Contract Process", "Write Review"]
+      : [];
 
     return (
       <div className="flex">
@@ -151,7 +160,7 @@ export default function DashboardView() {
         <nav className="space-y-2 p-2">
           <button 
             className="w-full flex items-center justify-start p-2 gap-2 text-gray-600 hover:bg-purple-50 hover:text-purple-600"
-            onClick={() => setCurrentView('contractStatus')}
+            onClick={() => setCurrentView('Contract Status')}
           >
             <FileText />
             <span>Contract Status</span>
@@ -159,18 +168,18 @@ export default function DashboardView() {
 
           <button 
            className="w-full flex items-center justify-start p-2 gap-2 text-gray-600 hover:bg-purple-50 hover:text-purple-600"
-            onClick={() => setCurrentView('Miscellaneous Post')}
+            onClick={() => setCurrentView('Job Posts')}
           >
             <List className="h-5 w-5" />
-            Campaign List
+            <span>Campaign List</span>
           </button>
           
           <button 
             className="w-full flex items-center justify-start p-2 gap-2 text-gray-600 hover:bg-purple-50 hover:text-purple-600"
-            onClick={() => setCurrentView('Model Request List')}
+            onClick={() => setCurrentView('Invite Model List')}
           >
             <UserPlus className="h-5 w-5" />
-            Model Request List
+            <span>Invited Models List</span>
           </button>
 
           <button 
@@ -178,7 +187,7 @@ export default function DashboardView() {
             onClick={() => setIsChatOpen(true)}
           >
             <Headphones className="h-5 w-5" />
-            Customer Support
+            <span>Customer Support</span>
           </button>
         </nav>
       </div>

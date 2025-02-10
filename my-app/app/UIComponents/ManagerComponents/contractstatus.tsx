@@ -1,78 +1,9 @@
 import { useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
-import { button } from "@heroui/button";
 import {Input} from "@heroui/input";
-import {Badge} from "lucide-react";
 
-interface JobPost {
-  id: string;
-  jobId: number;
-  title: string;
-  createdAt: string;
-  proposals: {
-    total: number;
-  };
-  hired: number;
-  messaged: number;
-  status: "active" | "ended";
-}
 
-interface Contract {
-  id: string;
-  modelName: string;
-  projectName: string;
-  amount: number;
-  location: string;
-  shootingDate: string;
-  status: "active" | "ended";
-  rating?: number;
-  imageUrl: string;
-}
-
-const sampleJobPosts: JobPost[] = [
-  {
-    id: "1",
-    jobId: 1,
-    title: "Seeking 30s male and female sub-models for milk",
-    createdAt: "October 21, 2024",
-    proposals: { total: 15 },
-    hired: 1,
-    messaged: 0,
-    status: "active",
-  },
-  {
-    id: "2",
-    jobId: 2,
-    title: "[Dog Toothpaste Expert Concept] Seeking trustw30",
-    createdAt: "October 21, 2024",
-    proposals: { total: 8 },
-    hired: 0,
-    messaged: 7,
-    status: "ended",
-  },
-  {
-    id: "3",
-    jobId: 3,
-    title: "Google Play Store Commercial",
-    createdAt: "October 21, 2024",
-    proposals: { total: 25 },
-    hired: 1,
-    messaged: 0,
-    status: "ended",
-  },
-  {
-    id: "4",
-    jobId: 4,
-    title: "Direct Model Request",
-    createdAt: "October 21, 2024",
-    proposals: { total: 20 },
-    hired: 2,
-    messaged: 0,
-    status: "ended",
-  },  
-];
-
-const sampleContracts: Contract[] = [
+const sampleContract = [
   {
     id: "1",
     modelName: "Jackie Park",
@@ -118,25 +49,20 @@ const sampleContracts: Contract[] = [
   },
 ];
 
-interface ContractStatusProps {
-  onViewApplicants: (jobId: number) => void;
-  onViewContract: (jobId: number) => void;
-  onViewContractProcess: (contractId: string) => void;
-  onViewConfirmedApplicants: (jobId: number) => void;
-}
+
 
 export default function ContractStatus({
   onViewApplicants,
   onViewContract,
   onViewContractProcess,
   onViewConfirmedApplicants,
-}: ContractStatusProps) {
+  jobs
+}) {
   const [currentTab, setCurrentTab] = useState<"all-jobs" | "all-contracts">("all-jobs");
-  const [contracts, setContracts] = useState<Contract[]>(sampleContracts);
-  const [jobPosts, setJobPosts] = useState<JobPost[]>(sampleJobPosts);
+  const [contracts, setContracts] = useState(sampleContract);
+  const [jobPosts, setJobPosts] = useState(jobs);
   const [searchTerm, setSearchTerm] = useState("");
   
-
   const totalValue = contracts.reduce((sum, contract) => sum + contract.amount, 0);
   const activeContracts = contracts.filter((contract) => contract.status === "active").length;
   const pendingContracts = contracts.filter((contract) => contract.status === "ended").length;
@@ -158,6 +84,8 @@ export default function ContractStatus({
     }
   };
 
+
+  
   return (
     <div className="p-6 space-y-6">
       <div className="grid gap-4 md:grid-cols-3">
@@ -190,7 +118,9 @@ export default function ContractStatus({
         </div>
       </div>
 
+      {/* job and contract posts  */}
       <div className="space-y-4">
+        {/* job and contract toggle  */}
         <div className="flex gap-1">
           <button
             className={`px-4 py-2 rounded w-full md:w-auto ${
@@ -252,28 +182,27 @@ export default function ContractStatus({
                   </div>
                   <div className="flex items-center gap-4">
                     <button
-                      
                       onClick={() => onViewApplicants(post.jobId)}
                       className="font-medium text-blue-600 hover:underline"
                     >
-                      {post.proposals.total}
+                      {post.applicants.length}
                     </button>
                     <button
                       
-                      onClick={() => onViewConfirmedApplicants(post.jobId)}
+                      onClick={() => onViewConfirmedApplicants(post.id)}
                       className="font-medium text-blue-600 hover:underline"
                     >
-                      {post.hired}
+                      hired
                     </button>
                     {/* <Badge variant={post.status === "active" ? "default" : "secondary"}>
                       {post.status === "active" ? "Active" : "Ended"}
                     </Badge> */}
-                    <button
+                    {/* <button
                      
                       onClick={() => onViewContract(post.jobId)}
                     >
                       See Contract
-                    </button>
+                    </button> */}
                   </div>
                 </div>
               ))}
