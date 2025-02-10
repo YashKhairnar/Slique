@@ -1,11 +1,6 @@
-interface ConfirmationModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    onConfirm: (applicant: { id: number; name: string; age: number; gender: string }) => void;
-    applicant: { id: number; name: string; age: number; gender: string };
-  }
+
   
-  export function ConfirmationModal({ isOpen, onClose, onConfirm, applicant }: ConfirmationModalProps) {
+export function ConfirmationModal({ isOpen, onClose, onConfirm, applicant }) {
     return (
       <div
         className={`fixed inset-0 bg-gray-600 bg-opacity-50 flex justify-center items-center transition-opacity ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
@@ -14,9 +9,6 @@ interface ConfirmationModalProps {
           <div className="text-xl font-semibold mb-4">Final Confirmation</div>
           <div className="space-y-2 mb-4">
             <p>Will you make your final choice on the next applicant?</p>
-            <p>Name: {applicant.name}</p>
-            <p>Age: {applicant.age}</p>
-            <p>Gender: {applicant.gender}</p>
           </div>
           <div className="flex justify-end gap-4">
             <button
@@ -26,7 +18,7 @@ interface ConfirmationModalProps {
               Cancelation
             </button>
             <button
-              onClick={() => onConfirm(applicant)}
+              onClick={()=>onConfirm(applicant)}
               className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-900"
             >
               Confirmation

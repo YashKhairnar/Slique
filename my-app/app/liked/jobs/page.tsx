@@ -11,7 +11,7 @@ export default function LikedModels() {
     useEffect(() => {
         const fetchLikedJobs = async () => {
             try {
-                const response = await fetch("/api/getJobs");
+                const response = await fetch("/api/getLikedJobs");
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }

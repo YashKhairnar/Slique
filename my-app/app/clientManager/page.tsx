@@ -12,14 +12,6 @@ import { AdminChatModal } from '@/app/UIComponents/ManagerComponents/adminchat';
 import { useRouter } from 'next/navigation';
 import { CiHome } from "react-icons/ci";
 
-interface Applicant {
-  id: number;
-  name: string;
-  age: number;
-  gender: string;
-  experience: string;
-  phone: string;
-}
 
 
 
@@ -30,7 +22,8 @@ export default function DashboardView() {
 
   const [jobs, setJobs] = useState([]);
   const [currentView, setCurrentView] = useState<'Miscellaneous Post' | 'Applicant Selection' | 'Job Posting Applicants' | 'Model Request List' | 'Contract Process' | 'contractStatus'>('contractStatus');
-  const [selectedApplicants, setSelectedApplicants] = useState<Applicant[]>([]);
+  const [selectedApplicants, setSelectedApplicants] = useState([]);
+  const [confirmedApplicants, setConfirmedApplicants] = useState([])
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [selectedContractId, setSelectedContractId] = useState<string | null>(null);
   const [showOnlyConfirmed, setShowOnlyConfirmed] = useState(false);
@@ -56,7 +49,7 @@ export default function DashboardView() {
     setCurrentView('Job Posting Applicants');
   };
 
-  const handleApplicantSelection = (applicants: Applicant[]) => {
+  const handleApplicantSelection = (applicants) => {
     setSelectedApplicants(applicants);
     setCurrentView('Applicant Selection');
   };
@@ -81,24 +74,29 @@ export default function DashboardView() {
     switch (currentView) {
       case 'Miscellaneous Post':
         return <MiscellaneousPost jobs={jobs} onViewApplicants={handleJobApplicantsView} />;
-      case 'Applicant Selection':
-        // return (
-        //   <ApplicantSelection
-        //     selectedApplicants={selectedApplicants}
-        //     setCurrentView={setCurrentView}
-        //     showOnlyConfirmed={showOnlyConfirmed}
-        //   />
-        // );
+      
       case 'Job Posting Applicants':
         return selectedJobId ? (
           <JobApplicantsList jobId={selectedJobId} onNext={handleApplicantSelection} />
         ) : null;
+
+      case 'Applicant Selection':
+          return (
+            <ApplicantSelection
+              selectedApplicants={selectedApplicants}
+              setCurrentView={setCurrentView}
+              // showOnlyConfirmed={showOnlyConfirmed}
+            />
+          );
+
+      case 'Contract Process':
+            return selectedJobId || selectedContractId ? (
+              <ContractProcess jobId={selectedJobId} contractId={selectedContractId} confirmedApplicants={confirmedApplicants} setConfirmedApplicants={setConfirmedApplicants}/>
+            ) : null;
+
       case 'Model Request List':
         // return <ModelRequestList onMoveToContractProcess={handleViewContractProcess} />;
-      case 'Contract Process':
-        // return selectedJobId || selectedContractId ? (
-        //   <ContractProcess jobId={selectedJobId} contractId={selectedContractId} />
-        // ) : null;
+      
       case 'contractStatus':
         return (
           <ContractStatus

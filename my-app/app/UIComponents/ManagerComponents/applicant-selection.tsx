@@ -3,118 +3,93 @@ import { Download, Eye, UserCircle2, MessageCircle, Camera } from 'lucide-react'
 import { QuestionModal } from '@/app/UIComponents/ManagerComponents/question-model';
 import { ConfirmationModal } from '@/app/UIComponents/ManagerComponents/confirmation-model';
 
-interface Applicant {
-  id: number;
-  name: string;
-  age: number;
-  gender: string;
-  experience: string;
-  phone: string;
-}
 
 
-const sampleConfirmedApplicant: Applicant = {
-  id: 1001,
-  name: "Hwang Seoyoon",
-  age: 28,
-  gender: "Female",
-  experience: "3 years",
-  phone: "010-1234-5678"
-};
-
-interface ApplicantSelectionProps {
-  selectedApplicants: Applicant[];
-  setCurrentView: (view: string) => void;
-}
-
-export default function ApplicantSelection({selectedApplicants, setCurrentView, }: ApplicantSelectionProps) {
+export default function ApplicantSelection({selectedApplicants, setCurrentView }) {
   const [isQuestionModalOpen, setIsQuestionModalOpen] = useState(false);
   const [isConfirmationModalOpen, setIsConfirmationModalOpen] = useState(false);
-  const [confirmedApplicants, setConfirmedApplicants] = useState<Applicant[]>([sampleConfirmedApplicant]);
-  const [remainingApplicants, setRemainingApplicants] = useState<Applicant[]>(selectedApplicants);
-  const [selectedApplicantForConfirmation, setSelectedApplicantForConfirmation] = useState<Applicant | null>(null);
+  const [confirmedApplicants, setConfirmedApplicants] = useState([]);
+  const [remainingApplicants, setRemainingApplicants] = useState(selectedApplicants);
+  const [selectedApplicantForConfirmation, setSelectedApplicantForConfirmation] = useState(null);
 
+  //to update selected and confirmed applicants
   useEffect(() => {
     setRemainingApplicants(selectedApplicants.filter(applicant => 
-      !confirmedApplicants.some(confirmed => confirmed.id === applicant.id) && applicant.id !== sampleConfirmedApplicant.id
+      !confirmedApplicants.some(confirmed => confirmed.id === applicant.id)
     ));
   }, [selectedApplicants, confirmedApplicants]);
 
-  const handleConfirmation = (applicant: Applicant) => {
+  const handleConfirmation = (applicant) => {
     setConfirmedApplicants(prev => [...prev, applicant]);
     setIsConfirmationModalOpen(false);
-    setSelectedApplicantForConfirmation(null);
+    // setSelectedApplicantForConfirmation(null);
     setCurrentView('Contract Process');
   };
 
-  const renderApplicantTable = (applicants: Applicant[], isConfirmed: boolean) => (
+  const renderApplicantTable = (applicants, isConfirmed: boolean) => (
     <div className="overflow-x-auto">
       <table className="min-w-full table-auto border-seperate borde-spacing-y-1">
         <thead>
-          <tr className='hover:bg-gray-50'>
-            <th className="px-4 py-2 text-left border-y">Name</th>
-            <th className="px-4 py-2 text-left border-y">Age</th>
-            <th className="px-4 py-2 text-left border-y">Gender</th>
-            <th className="px-4 py-2 text-left border-y">Experience</th>
-            <th className="px-4 py-2 text-left border-y">Phone</th>
-            <th className="px-4 py-2 text-left border-y">Profile</th>
-            <th className="px-4 py-2 text-left border-y">Comp Card</th>
-            <th className="px-4 py-2 text-left border-y">Download</th>
-            <th className="px-4 py-2 text-left border-y">Photo Question</th>
-            <th className="px-4 py-2 text-left border-y">Final Confirm</th>
-            <th className="px-4 py-2 text-left border-y">Chat</th>
+          <tr className="bg-gray-200 text-center">
+            <th className="px-4 py-2 ">Name</th>
+            <th className="px-4 py-2 ">Age</th>
+            <th className="px-4 py-2 ">Gender</th>
+            <th className="px-4 py-2 ">Experience</th>
+            <th className="px-4 py-2 ">Phone</th>
+            <th className="px-4 py-2 ">Profile</th>
+            <th className="px-4 py-2 ">Comp Card</th>
+            <th className="px-4 py-2 ">Download</th>
+            <th className="px-4 py-2 ">Photo Question</th>
+            <th className="px-4 py-2 ">Final Confirm</th>
+            <th className="px-4 py-2 ">Chat</th>
           </tr>
         </thead>
+        
         <tbody>
-          {applicants.map((applicant) => (
-            <tr className='hover:bg-gray-50' key={applicant.id}>
+          {applicants.map((applicant,index) => (
+            <tr className='hover:bg-gray-50 text-center' key={index}>
               <td className="px-4 py-2 border-y">{applicant.name}</td>
               <td className="px-4 py-2 border-y">{applicant.age}</td>
               <td className="px-4 py-2 border-y">{applicant.gender}</td>
               <td className="px-4 py-2 border-y">{applicant.experience}</td>
               <td className="px-4 py-2 border-y">{applicant.phone}</td>
               <td className="px-4 py-2 border-y">
-                <button  >
+                <button className='flex items-center'>
                   <UserCircle2 className="mr-2 h-4 w-4" />
-                  Profile
+                  <span>Profile</span>
                 </button>
               </td>
               <td className="px-4 py-2 border-y">
-                <button   className='hover:bg-gray-200'>
+                <button  className='flex items-center'>
                   <Eye className="mr-2 h-4 w-4 "  />
-                  View Comp Card
+                  <span> Comp Card</span>
                 </button>
               </td>
               <td className="px-4 py-2 border-y">
-                <button   className='hover:bg-gray-200'>
+                <button className='flex items-center'>
                   <Download className="mr-2 h-4 w-4" />
-                  Download
+                  <span>Download</span>
                 </button>
               </td>
               <td className="px-4 py-2 border-y">
-                <button 
-                  className='hover:bg-gray-200'
-                   
-                  
+                <button className='flex items-center'
                   onClick={() => setIsQuestionModalOpen(true)}
                 >
                   <Camera className="mr-2 h-4 w-4" />
-                  Ask Photo Question
+                  <span>Ask Question</span>
                 </button>
               </td>
-              <td className="px-4 py-2 border-y">
+              <td className="border-y">
                 {isConfirmed ? (
                   <button 
-                    variant="default"
-                    
-                    className="bg-green-500 hover:bg-green-600 text-white"
+                    className="bg-green-500 hover:bg-green-600 text-white p-1 rounded-lg"
                     disabled
                   >
-                    Final Confirmation completed
+                    Confirmed
                   </button>
                 ) : (
                   <button 
-                     className="bg-blue-500 hover:bg-blue-600 text-white"
+                     className="bg-blue-500 hover:bg-blue-600 text-white p-1 rounded-lg"
                      onClick={() => {
                      if (applicant) {  // Check if the applicant is valid before proceeding
                      setSelectedApplicantForConfirmation(applicant);
@@ -122,19 +97,15 @@ export default function ApplicantSelection({selectedApplicants, setCurrentView, 
                     }
                   }}
                 >
-                  Final Confirmation
+                  Confirm
                 </button>
 
                 )}
               </td>
-              <td className="px-4 py-2">
-                <button 
-                  className='hover:bg-gray-200'
-                  
-                  
+              <td className="px-4 py-2 text-center">
+                <button className='hover:bg-gray-200 flex items-center' 
                 >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  Let's have a conversation
+                  <MessageCircle className="h-4 w-4" />
                 </button>
               </td>
             </tr>
@@ -164,23 +135,23 @@ export default function ApplicantSelection({selectedApplicants, setCurrentView, 
           </div>
         </div>
       )}
-      <QuestionModal
+      {/* <QuestionModal
         isOpen={isQuestionModalOpen}
         onClose={() => setIsQuestionModalOpen(false)}        
-      />
+      /> */}
       <ConfirmationModal
        isOpen={isConfirmationModalOpen}
        onClose={() => {
-       setIsConfirmationModalOpen(false);
-       setSelectedApplicantForConfirmation(null);  
-  }}
-  onConfirm={() => {
-    if (selectedApplicantForConfirmation) {
-    handleConfirmation(selectedApplicantForConfirmation);
-    } 
-  }}
-  applicant={selectedApplicantForConfirmation || remainingApplicants[0]}
-/>
+        setIsConfirmationModalOpen(false);
+        setSelectedApplicantForConfirmation(null);  
+        }}
+        onConfirm={() => {
+          if (selectedApplicantForConfirmation) {
+          handleConfirmation(selectedApplicantForConfirmation);
+          } 
+        }}
+        applicant={selectedApplicantForConfirmation}
+        />
 
     </div>
   );

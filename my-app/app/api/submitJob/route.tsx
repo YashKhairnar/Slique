@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
         additionalInfo,
         status:'Open',
         recruits:0,
-        applicants:0,
+        // applicants:,
       }
     });
 

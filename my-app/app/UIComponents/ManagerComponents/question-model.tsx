@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { Dialog, DialogContent } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
+import { Button } from "@heroui/button"
 import  { ScrollArea } from '@/components/ui/scrollarea'
 import  Badge  from "@/components/ui/badge"
 import  Input  from "@/components/ui/input"

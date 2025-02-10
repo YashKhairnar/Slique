@@ -3,24 +3,20 @@ import { useState, useEffect } from 'react';
 import { Download, Eye, UserCircle2 } from 'lucide-react';
 
 
-interface JobApplicantsListProps {
-  jobId: string;
-  onNext: (selectedApplicants) => void;
-}
 
-export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListProps) {
+export default function JobApplicantsList({ jobId, onNext }) {
   const [applicants, setApplicants] = useState([]);
-  const [selectedApplicants, setSelectedApplicants] = useState<number[]>([]);
+  const [selectedApplicants, setSelectedApplicants] = useState<string[]>([]);
 
-  const toggleSelection = (id: number) => {
+  const toggleSelection = (userId) => {
     setSelectedApplicants((prev) =>
-      prev.includes(id) ? prev.filter((applicantId) => applicantId !== id) : [...prev, id]
+      prev.includes(userId) ? prev.filter((applicantId) => applicantId !== userId) : [...prev, userId]
     );
   };
 
   const handleNext = () => {
     const selectedApplicantsList = applicants.filter((applicant) =>
-      selectedApplicants.includes(applicant.id)
+      selectedApplicants.includes(applicant.userId)
     );
     onNext(selectedApplicantsList);
   };
@@ -44,7 +40,7 @@ export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListPr
     <div className="p-6 relative">
       <h2 className="text-2xl font-bold mb-4">Applicant List</h2>
       <h5>Job ID : {jobId}</h5>
-      <div className=" bg-white border-b py-0 flex justify-end">
+      <div className=" bg-white border-b py-2 flex justify-end">
         <button
           className="px-4 py-2 bg-black text-white rounded hover:bg-gray-600"
           onClick={handleNext}
@@ -55,7 +51,7 @@ export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListPr
       <div className="rounded-md border overflow-auto ">
         <table className="min-w-full ">
           <thead>
-            <tr className="bg-white border-b border-gray-300 hover:bg-gray-50">
+            <tr className="bg-gray-200 text-center">
               <th className="px-4 py-2 ">Name</th>
               <th className="px-4 py-2 ">Age</th>
               <th className="px-4 py-2 ">Gender</th>
@@ -72,41 +68,41 @@ export default function JobApplicantsList({ jobId, onNext }: JobApplicantsListPr
             {applicants.map((applicant,index) => (
               <tr
                 key={index}
-                // onClick={() => toggleSelection(applicant.id)}
+                onClick={() => toggleSelection(applicant.userId)}
               >
-                <td className="px-4 py-2 ">{applicant.basicInfo.firstname}</td>
-                <td className="px-4 py-2 ">{applicant.basicInfo.age}</td>
-                <td className="px-4 py-2 ">{applicant.basicInfo.gender}</td>
-                <td className="px-4 py-2 ">{applicant.experience}</td>
-                <td className="px-4 py-2 ">{applicant.phone}</td>
-                <td className="px-4 py-2 ">
-                  <button className="px-2 py-1 border rounded hover:bg-gray-200">
+                <td className="px-4 py-2 text-center">{applicant.basicInfo.firstname}</td>
+                <td className="px-4 py-2 text-center">{applicant.basicInfo.age}</td>
+                <td className="px-4 py-2 text-center">{applicant.basicInfo.gender}</td>
+                <td className="px-4 py-2 text-center">{applicant.experience}</td>
+                <td className="px-4 py-2 text-center">{applicant.phone}</td>
+                <td className="px-4 py-2 text-center">
+                  <button className="px-2 py-1 border rounded hover:bg-gray-200 text-center">
                     <UserCircle2 className="inline h-4 w-4 mr-2" />
                     View Profile
                   </button>
                 </td>
-                <td className="px-4 py-2 ">
+                <td className="px-4 py-2 text-center">
                   <button className="px-2 py-1 border rounded hover:bg-gray-200">
                     <Eye className="inline h-4 w-4 mr-2" />
                     View Card
                   </button>
                 </td>
-                <td className="px-4 py-2 ">
+                <td className="px-4 py-2 text-center">
                   <button className="px-2 py-1 border rounded hover:bg-gray-200">
                     <Download className="inline h-4 w-4 mr-2" />
                     Download
                   </button>
                 </td>
-                <td className="px-4 py-2 ">
+                <td className="px-4 py-2 text-center">
                   <button
                     className={`px-2 py-1 rounded ${
-                      selectedApplicants.includes(applicant.id)
+                      selectedApplicants.includes(applicant.userId)
                         ? 'bg-blue-500 text-white hover:bg-blue-600'
                         : 'border hover:bg-gray-200'
                     }`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleSelection(applicant.id);
+                      toggleSelection(applicant.userId);
                     }}
                   >
                   1st Selection

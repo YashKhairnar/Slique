@@ -1,15 +1,10 @@
 import React, { useState, ChangeEvent } from "react";
-import { Button } from "@heroui/button"
-import {Input} from "@heroui/input";
-import {Checkbox} from "@heroui/checkbox";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectItem } from "@/components/ui/select";
-import { AiOutlineDelete } from "react-icons/ai"; 
+import { Button, Input, Textarea, Checkbox, Select, SelectItem } from "@heroui/react";
+import { AiOutlineDelete } from "react-icons/ai";
 import { IoArrowDownOutline, IoArrowUpOutline } from "react-icons/io5";
-import { ContractModal } from "./contactModal"; 
-import { OptionsEditModal } from "./OptionEditModal"; 
+import { OptionsEditModal } from "@/app/UIComponents/ManagerComponents/OptionEditModal";
 
-
+//phases of a contract
 const initialPhases = [
   "Request",
   "Negotiating Terms",
@@ -25,8 +20,8 @@ const initialPhases = [
 ];
 
 const Badge = ({ status }: { status: string }) => {
-  let badgeColor = "bg-gray-100 text-black"; 
-  
+  let badgeColor = "bg-gray-100 text-black";
+
   if (status === "In Progress") {
     badgeColor = "bg-green-400 text-white";
   } else if (status === "Completed") {
@@ -40,19 +35,19 @@ const Badge = ({ status }: { status: string }) => {
   );
 };
 
-const ContractProcess = () => {
+//main component
+export default function ContractProcess({ jobId, contractId,confirmedApplicants,setConfirmedApplicants}) {
   const [note, setNote] = useState("");
   const [isComplete, setIsComplete] = useState(false);
   const [isAdminMode, setIsAdminMode] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false); // State to manage modal visibility
-  const [isOptionEditOpen, setIsOptionEditOpen] = useState(false); 
-  const [editingPhase, setEditingPhase] = useState<string | null>(null); 
-
+  const [isOptionEditOpen, setIsOptionEditOpen] = useState(false);
+  const [editingPhase, setEditingPhase] = useState<string | null>(null);
   const [phaseData, setPhaseData] = useState(
     initialPhases.reduce((acc, phase) => {
-      acc[phase] = { action: "Atmosphere", state: "Pending", contentType: "Descriptive", guidance: "Don't Select", content: "", file: null, options: [] };
+      acc[phase] = { action: "Pending", state: "Pending", contentType: "Descriptive", guidance: "Don't Select", content: "", file: null, options: [] };
       return acc;
-    }, {} as Record<string, { action: string; state: string; contentType: string; guidance: string; content: string; file: File | null; options: string[] }> )
+    }, {} as Record<string, { action: string; state: string; contentType: string; guidance: string; content: string; file: File | null; options: string[] }>)
   );
 
   const handleNoteChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
@@ -129,7 +124,7 @@ const ContractProcess = () => {
   };
 
   const updatePhaseOrder = (newOrder: string[]) => {
-    const newPhaseData = {} as Record<string, { action: string; state: string; contentType: string; guidance: string; content: string; file: File | null; options: string[] }> ;
+    const newPhaseData = {} as Record<string, { action: string; state: string; contentType: string; guidance: string; content: string; file: File | null; options: string[] }>;
     newOrder.forEach((phase) => {
       newPhaseData[phase] = phaseData[phase];
     });
@@ -137,11 +132,11 @@ const ContractProcess = () => {
   };
 
   const handleOpenModal = () => {
-    setIsModalOpen(true); 
+    setIsModalOpen(true);
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false); 
+    setIsModalOpen(false);
   };
 
   const handleComplete = () => {
@@ -168,42 +163,41 @@ const ContractProcess = () => {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold mb-4">Job Id:1</h2>
       <div className="mb-6 p-3 bg-purple-100 rounded-lg ">
-      <h2 className="text-2xl font-bold mb-4">Contract Process</h2>
-          <div className="flex flex-row space-x-72">
-          <div >
+        <h2 className="text-2xl font-bold mb-4">Contract Process :</h2>
+        <div className="flex flex-row space-x-72">
+          <div>
             <p className="text-lg font-semibold">Name:</p>
             <p className="text-xl">John Doe</p>
-        </div>
-        <div>
+          </div>
+          <div>
             <p className="text-lg font-semibold">Age:</p>
             <p className="text-xl">30</p>
-        </div>
-        <div>
+          </div>
+          <div>
             <p className="text-lg font-semibold">Gender:</p>
             <p className="text-xl">Male</p>
-        </div>
+          </div>
         </div>
       </div>
       <div className="text-2xl font-bold mb-4">Progress</div>
 
+      {/* admin mode    */}
       <div className="flex justify-start mb-4">
-        <Button onClick={toggleAdminMode} className="bg-white text-black hover:bg-gray-100">
+        <button onClick={toggleAdminMode} className="bg-gray-300 text-black p-2 rounded-lg">
           {isAdminMode ? "Exit Admin Mode" : "Admin Mode"}
-        </Button>
+        </button>
       </div>
-
       {isAdminMode && (
-        <div className="mt-6 p-4 bg-orange-100 rounded-lg shadow-md">
+        <div className="mt-6 p-4 bg-yellow-200 rounded-lg shadow-md">
           <h3 className="text-xl font-bold mb-2">Admin Mode</h3>
           <p className="text-sm text-gray-700 mb-4">In this mode, you can manage and edit contract details.</p>
-          <Button 
-            className="bg-white text-black hover:bg-gray-100 px-4 py-2 rounded" 
+          <button
+            className="bg-white text-black hover:bg-gray-100 px-4 py-2 rounded"
             onClick={handleOpenModal}
           >
             Manage Contract Details
-          </Button>
+          </button>
         </div>
       )}
 
@@ -211,40 +205,46 @@ const ContractProcess = () => {
         <table className="w-full bg-white table-auto">
           <thead>
             <tr className="bg-white hover:bg-gray-50 border-b">
-              <th className="px-4 py-2 text-left text-sm font-semibold">Phase</th>
-              <th className="px-4 py-2 text-left text-sm font-semibold">State</th>
-              {isAdminMode && <th className="px-4 py-2 text-left text-sm font-semibold">Action</th>}
-              {isAdminMode && <th className="px-4 py-2 text-left text-sm font-semibold">Content Type</th>}
-              <th className="px-4 py-2 text-left text-sm font-semibold">Content</th>
-              <th className="px-4 py-2 text-left text-sm font-semibold">Guidance</th>
-              {isAdminMode && <th className="px-4 py-2 text-left text-sm font-semibold">Guided Settings</th>}
-              {isAdminMode && <th className="px-4 py-2 text-left text-sm font-semibold">Administration</th>}
+              <th className="px-4 py-2 text-left text-md font-semibold">Phase</th>
+              <th className="px-4 py-2 text-left text-md font-semibold">State</th>
+              {isAdminMode && <th className="px-4 py-2 text-left text-md font-semibold">Action</th>}
+              {isAdminMode && <th className="px-4 py-2 text-left text-md font-semibold">Content Type</th>}
+              <th className="px-4 py-2 text-left text-md font-semibold">Content</th>
+              <th className="px-4 py-2 text-left text-md font-semibold">Guidance</th>
+              {isAdminMode && <th className="px-4 py-2 text-left text-md font-semibold">Guided Settings</th>}
+              {isAdminMode && <th className="px-4 py-2 text-left text-md font-semibold">Administration</th>}
             </tr>
           </thead>
           <tbody>
             {Object.keys(phaseData).map((phase, index) => (
-              <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
-                <td className="px-4 py-2 text-sm">{phase}</td>
-                <td className="px-4 py-2 text-sm">
+              <tr key={index} className="border-b border-gray-200">
+                {/* phase */}
+                <td className="p-2 text-sm">{phase}</td>
+                {/* state */}
+                <td className="p-2 text-sm">
                   <Badge status={phaseData[phase].state} />
                 </td>
+                {/* action */}
                 {isAdminMode && (
-                  <td className="px-4 py-2 text-sm ">
+                  <td className="px-4 py-2 text-sm">
                     <Select
                       defaultValue={phaseData[phase].action}
-                      onChange={(value) => handleActionChange(phase, value)}
+                      onChange={(e) => handleActionChange(phase, e.target.value)}
+                      className="w-[150px]"
                     >
-                      <SelectItem value="Atmosphere">Atmosphere</SelectItem>
+                      <SelectItem value="Pending">Pending</SelectItem>
                       <SelectItem value="Progress">Progress</SelectItem>
                       <SelectItem value="Completion">Completion</SelectItem>
                     </Select>
                   </td>
                 )}
+                {/* content type */}
                 {isAdminMode && (
                   <td className="px-4 py-2 text-sm">
                     <Select
                       defaultValue={phaseData[phase].contentType}
-                      onChange={(value) => handleContentTypeChange(phase, value)}
+                      onChange={(e) => handleContentTypeChange(phase, e.target.value)}
+                      className="w-[150px]"
                     >
                       <SelectItem value="Descriptive">Descriptive</SelectItem>
                       <SelectItem value="File Attachment">File Attachment</SelectItem>
@@ -253,6 +253,7 @@ const ContractProcess = () => {
                     </Select>
                   </td>
                 )}
+                {/* content */}
                 <td className="px-4 py-2 text-sm">
                   {isAdminMode && phaseData[phase].contentType === "Descriptive" ? (
                     <Input
@@ -268,17 +269,16 @@ const ContractProcess = () => {
                       onChange={(e) => handleFileChange(phase, e.target.files?.[0] || null)}
                       className="w-full border-none rounded p-2"
                     />
+                  ) : isAdminMode && (phaseData[phase].contentType === "Single Choice" || phaseData[phase].contentType === "Multiple Choice") ? (
+                    <button
+                      className="bg-blue-500 text-white px-2 py-1 rounded"
+                      onClick={() => handleOpenOptionEdit(phase)}
+                    >
+                      Edit Options
+                    </button>
                   ) : (
-                    isAdminMode && (phaseData[phase].contentType === "Single Choice" || phaseData[phase].contentType === "Multiple Choice") ? (
-                      <Button
-                        className="bg-blue-500 text-white px-2 py-1 rounded"
-                        onClick={() => handleOpenOptionEdit(phase)}
-                      >
-                        Edit Options
-                      </Button>
-                    ) : (
-                    phaseData[phase].content || "No content"
-                  ))}
+                    <span>{phaseData[phase].content}</span>
+                  )}
                 </td>
                 <td className="px-4 py-2 text-sm">
                   {phaseData[phase].guidance === "Don't Select" ? "-" : phaseData[phase].guidance}
@@ -287,7 +287,7 @@ const ContractProcess = () => {
                   <td className="px-4 py-2 text-sm">
                     <Select
                       defaultValue="Don't Select"
-                      onChange={(value) => handleGuidanceChange(phase, value)}
+                      onChange={(e) => handleGuidanceChange(phase, e.target.value)}
                     >
                       <SelectItem value="Don't Select">Don't Select</SelectItem>
                       <SelectItem value="Guest Input">Guest Input</SelectItem>
@@ -310,7 +310,7 @@ const ContractProcess = () => {
                         size="sm"
                         onClick={() => movePhase(phase, "up")}
                       >
-                        <IoArrowUpOutline/>
+                        <IoArrowUpOutline />
                       </Button>
                       <Button
                         size="sm"
@@ -331,11 +331,12 @@ const ContractProcess = () => {
         <label htmlFor="note" className="block text-sm font-medium mb-2">
           Progress notes
         </label>
-        <div  className="w-full rounded p-2">
-        <Textarea
-          value={note}
-          onChange={handleNoteChange}
-          placeholder="Enter a note about the progress of the agreement"        />
+        <div className="w-full rounded p-2">
+          <Textarea
+            value={note}
+            onChange={handleNoteChange}
+            placeholder="Enter a note about the progress of the agreement"
+          />
         </div>
       </div>
 
@@ -343,9 +344,9 @@ const ContractProcess = () => {
         <Checkbox
           id="completion-check"
           checked={isComplete}
-          onCheckedChange={(checked) => setIsComplete(checked)}
+          onChange={(e) => setIsComplete(e.target.checked)}
         />
-        <label htmlFor="completion-check" className="text-sm ">
+        <label htmlFor="completion-check" className="text-sm">
           All progress and work have been achieved
         </label>
       </div>
@@ -354,28 +355,20 @@ const ContractProcess = () => {
         <Button
           onClick={() => alert("Contract process completed")}
           disabled={!isComplete}
-          className="w-full bg-black text-white p-2 rounded "
+          className="w-full bg-black text-white p-2 rounded"
         >
           Mark as Complete
         </Button>
       </div>
 
-      <ContractModal 
-        isOpen={isModalOpen} // Modal visibility state
-        onClose={handleCloseModal} // Close handler
-        onComplete={handleComplete} // Completion handler
-      />
-
-{editingPhase && (
-          <OptionsEditModal
-            isOpen={isOptionEditOpen}
-            onClose={() => setIsOptionEditOpen(false)}
-            options={phaseData[editingPhase]?.options || []}
-            onSave={handleOptionEditSave}
-          />
-        )}
+      {editingPhase && (
+        <OptionsEditModal
+          isOpen={isOptionEditOpen}
+          onClose={() => setIsOptionEditOpen(false)}
+          options={phaseData[editingPhase]?.options || []}
+          onSave={handleOptionEditSave}
+        />
+      )}
     </div>
   );
-};
-
-export default ContractProcess;
+}
