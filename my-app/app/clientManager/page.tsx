@@ -121,19 +121,18 @@ export default function DashboardView() {
         {steps.map((step, index) => {
           const isActive = step === currentView;
           return (
-            <button
+            <div
               key={index}
               className={`flex-1 relative ${
                 index === steps.length - 1 ? '' : 'after:content-[">"] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:text-gray-400'
               } ${
                 isActive ? 'bg-purple-100' : 'bg-slate-200 hover:bg-slate-300'
               }`}
-              onClick={() => setCurrentView(step)}
             >
               <span className="px-4 py-3 block text-sm text-gray-600">
                 {step === "Contract Process" ? "Contract Process" : step}
               </span>
-            </button>
+            </div>
           );
         })}
       </div>
