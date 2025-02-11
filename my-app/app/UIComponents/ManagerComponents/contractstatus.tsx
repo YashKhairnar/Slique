@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Badge, Search, SlidersHorizontal } from "lucide-react";
 import {Input} from "@heroui/input";
-
+import {format} from 'date-fns'
 
 const sampleContract = [
   {
@@ -168,7 +168,6 @@ export default function ContractStatus({
                   <option>Descending</option>
                 </select>
               </div>
-              <span className="text-sm text-gray-500 text-muted-foreground">13 total</span>
             </div>
           </div>
 
@@ -176,35 +175,46 @@ export default function ContractStatus({
             <div className="space-y-4">
               {jobPosts.map((post) => (
                 <div key={post.id} className="flex items-center justify-between border-b py-4">
+
                   <div>
                     <h3 className="font-medium">{post.title}</h3>
-                    <p className="text-sm text-gray-500">Created: {post.createdAt}</p>
+                    <p className="text-sm text-gray-500">Created: {format(new Date(post.createdAt), 'dd/MM/yyyy')}</p>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <button
-                      onClick={() => onViewApplicants(post.jobId)}
-                      className="font-medium text-blue-600 hover:underline"
-                    >
-                      {post.applicants.length}
+              
+                  <div className="flex justify-evenly items-center gap-10">
+                    <div className="flex flex-col items-center gap-4">
+                      <button
+                        onClick={() => onViewApplicants(post.jobId)}
+                        className="font-medium text-blue-600 hover:underline"
+                      >
+                        {post.applicants.length}
+                      </button>
+                      <span className="text-sm">Number of applicants</span>
+                    </div> {/* Fixed div closing tag */}
+                
+                    <div className="flex flex-col items-center gap-4">
+                      <button
+                        onClick={() => onViewConfirmedApplicants(post.id)}
+                        className="font-medium text-blue-600 hover:underline"
+                      >
+                        #hired
+                      </button>
+                      <span className="text-sm">Hired</span>
+                    </div> {/* Fixed div closing tag */}
+
+                    <div className={post.status === "Open" ? "bg-green-300 px-2 text-black rounded-lg" : "bg-gray-100 px-2 text-black rounded-lg"}>
+                        {post.status}
+                    </div>
+
+                    <button 
+                        className="border border-black px-2 py-1 rounded-md"
+                        onClick={() => onViewContract(post.jobId)}>
+                        See Contract
                     </button>
-                    <button
-                      
-                      onClick={() => onViewConfirmedApplicants(post.id)}
-                      className="font-medium text-blue-600 hover:underline"
-                    >
-                      hired
-                    </button>
-                    {/* <Badge variant={post.status === "active" ? "default" : "secondary"}>
-                      {post.status === "active" ? "Active" : "Ended"}
-                    </Badge> */}
-                    {/* <button
-                     
-                      onClick={() => onViewContract(post.jobId)}
-                    >
-                      See Contract
-                    </button> */}
                   </div>
+
                 </div>
+
               ))}
             </div>
           ) : (
