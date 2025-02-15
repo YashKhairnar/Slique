@@ -6,7 +6,7 @@ export default function ModelCard({ photo, location, userId }) {
   return (
     <Link href={`/models/${userId}`}>
       <div
-        className="rounded-lg bg-white border shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+        className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
         data-v0-t="card"
       >
         <div className="relative">

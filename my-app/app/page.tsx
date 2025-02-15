@@ -26,7 +26,7 @@ export default async function ModelList() {
       <VerticalNavbar />
       <div className="container mx-auto p-4">
         {/* Recommended Models Section */}
-        <h2 className="mb-6 text-xl font-semibold">Recommended Models</h2>
+        <h2 className="my-6 text-3xl font-semibold">Recommended Models</h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {models.map((model,index) => (
             <ModelCard
@@ -40,7 +40,7 @@ export default async function ModelList() {
 
         {/* Featured Models Section */}
         <section className="mb-12">
-          <h2 className="mb-6 text-xl font-semibold">Featured Models</h2>
+          <h2 className="my-6 text-3xl font-semibold">Featured Models</h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {models.map((model, index) => (
               <ModelCard

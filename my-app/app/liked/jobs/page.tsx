@@ -27,7 +27,7 @@ export default function LikedModels() {
     }, []);
 
     return (
-        <div className="h-screen bg-zinc-200">
+        <div className="h-screen">
             <Navbar />
             <div className="container mx-auto">
                 <div className="flex items-center px-4 m-4 space-x-2">
@@ -36,6 +36,7 @@ export default function LikedModels() {
                 </div>
                 
                 <h4 className="px-4 m-4">Look up jobs that you've saved</h4>
+                
                 <div className="flex flex-col justify-start w-100">
                     {jobs.map((job, id) => (
                              <JobCard key={id} post={job}/>

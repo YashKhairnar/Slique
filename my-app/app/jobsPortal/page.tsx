@@ -19,7 +19,7 @@ export default async function JobPortal() {
     const jobs = await getJobs();
 
     return (
-        <div className="flex flex-col h-screen bg-zinc-200">
+        <div className="flex flex-col h-screen">
             <SessionProvider>
                 <Navbar />
                 <JobNavBar />
