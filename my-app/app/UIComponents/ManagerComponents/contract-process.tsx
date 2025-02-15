@@ -5,7 +5,7 @@ import { IoArrowDownOutline, IoArrowUpOutline } from "react-icons/io5";
 import { OptionsEditModal } from "@/app/UIComponents/ManagerComponents/OptionEditModal";
 
 //phases of a contract
-const initialPhases = [
+const contractPhases = [
   "Request",
   "Negotiating Terms",
   "Recording Time",
@@ -19,15 +19,14 @@ const initialPhases = [
   "Issuance of Tax Invoice",
 ];
 
+//phase status badge
 const Badge = ({ status }: { status: string }) => {
   let badgeColor = "bg-gray-100 text-black";
-
   if (status === "In Progress") {
     badgeColor = "bg-green-400 text-white";
   } else if (status === "Completed") {
     badgeColor = "bg-black text-white";
   }
-
   return (
     <span className={`px-3 py-1 text-sm font-semibold rounded-full ${badgeColor}`}>
       {status}
@@ -44,20 +43,27 @@ export default function ContractProcess({ jobId, contractId,confirmedApplicants,
   const [isOptionEditOpen, setIsOptionEditOpen] = useState(false);
   const [editingPhase, setEditingPhase] = useState<string | null>(null);
   const [phaseData, setPhaseData] = useState(
-    initialPhases.reduce((acc, phase) => {
+    contractPhases.reduce((acc, phase) => {
       acc[phase] = { action: "Pending", state: "Pending", contentType: "Descriptive", guidance: "Don't Select", content: "", file: null, options: [] };
       return acc;
     }, {} as Record<string, { action: string; state: string; contentType: string; guidance: string; content: string; file: File | null; options: string[] }>)
   );
 
+  const saveContract = ()=>{
+    //save contract steps in db
+  }
+
+  //the progress notes
   const handleNoteChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setNote(e.target.value);
   };
 
+  //to toggle into admin model
   const toggleAdminMode = () => {
     setIsAdminMode((prev) => !prev);
   };
 
+  //change the state of a phase in admin mode
   const handleActionChange = (phase: string, action: string) => {
     setPhaseData((prev) => {
       const updatedPhase = { ...prev[phase], action };
@@ -68,11 +74,11 @@ export default function ContractProcess({ jobId, contractId,confirmedApplicants,
       } else {
         updatedPhase.state = "Pending";
       }
-
       return { ...prev, [phase]: updatedPhase };
     });
   };
 
+  //change the type of content in admin mode
   const handleContentTypeChange = (phase: string, contentType: string) => {
     setPhaseData((prev) => ({
       ...prev,
@@ -80,6 +86,7 @@ export default function ContractProcess({ jobId, contractId,confirmedApplicants,
     }));
   };
 
+  //
   const handleGuidanceChange = (phase: string, guidance: string) => {
     setPhaseData((prev) => ({
       ...prev,
@@ -191,12 +198,12 @@ export default function ContractProcess({ jobId, contractId,confirmedApplicants,
       {isAdminMode && (
         <div className="mt-6 p-4 bg-yellow-200 rounded-lg shadow-md">
           <h3 className="text-xl font-bold mb-2">Admin Mode</h3>
-          <p className="text-sm text-gray-700 mb-4">In this mode, you can manage and edit contract details.</p>
+          <p className="text-sm text-gray-700 mb-4">In this mode, you can manage and edit contract steps.</p>
           <button
             className="bg-white text-black hover:bg-gray-100 px-4 py-2 rounded"
-            onClick={handleOpenModal}
+            onClick={saveContract}
           >
-            Manage Contract Details
+            Save Contract Details
           </button>
         </div>
       )}
@@ -205,7 +212,7 @@ export default function ContractProcess({ jobId, contractId,confirmedApplicants,
         <table className="w-full bg-white table-auto">
           <thead>
             <tr className="bg-white hover:bg-gray-50 border-b">
-              <th className="px-4 py-2 text-left text-md font-semibold">Phase</th>
+              <th className="px-4 py-2 text-left text-md font-semibold">Step</th>
               <th className="px-4 py-2 text-left text-md font-semibold">State</th>
               {isAdminMode && <th className="px-4 py-2 text-left text-md font-semibold">Action</th>}
               {isAdminMode && <th className="px-4 py-2 text-left text-md font-semibold">Content Type</th>}

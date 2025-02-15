@@ -20,7 +20,6 @@ model User {
   image     String? // Profile picture URL
   password  String? // Hashed password (optional for OAuth)
   accounts  Account[] // Relation to OAuth accounts
-  sessions  Session[] // Relation to user sessions
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
@@ -54,27 +53,6 @@ model Account {
   @@unique([provider, providerAccountId])
 }
 
-// 3. Session Model
-model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique // Unique session identifier
-  userId       String // Foreign key to User
-  expires      DateTime // Session expiration date
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-// 4. VerificationToken Model (for email verification)
-model VerificationToken {
-  identifier String // Usually the user's email
-  token      String   @unique // Verification token
-  expires    DateTime // Token expiration date
-
-  @@unique([identifier, token])
-}
-
-// User ──┬── Account (One-to-Many)
-//        └── Session (One-to-Many)
-
 // 5. Model Model
 model Model {
   userId      String @id
@@ -87,12 +65,11 @@ model Model {
   workInfo    Json
   eduInfo     Json
   skillInfo   Json
-
-  likedBy   Like[]
-  jobsLiked LikeJob[]
-  Job       Job?       @relation(fields: [jobId], references: [id])
-  jobId     String?
-  Contract  Contract[]
+  likedBy    Like[]
+  jobsLiked  LikeJob[]
+  JobApplied Job[]       
+  Contracts   Contract[]
+  JobInvitation Invitation[]
 }
 
 // 6. Client Model
@@ -111,10 +88,10 @@ model Client {
   companyWebsite                  String? // Optional
   instagram                       String? // Optional
   companyDescription              String? // Optional
-
-  likedModels Like[]
-  Job         Job[]
-  Contract    Contract[]
+  likedModels                     Like[]
+  JobsCreated                     Job[]
+  Contracts                       Contract[]
+  JobInvitationSent               Invitation[]
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model
@@ -123,10 +100,8 @@ model Like {
   clientId  String
   modelId   String
   createdAt DateTime @default(now())
-
   client Client @relation(fields: [clientId], references: [userId])
   model  Model  @relation(fields: [modelId], references: [userId])
-
   @@unique([clientId, modelId])
 }
 
@@ -135,18 +110,16 @@ model LikeJob {
   jobId     String
   modelId   String
   createdAt DateTime @default(now())
-
   Job   Job   @relation(fields: [jobId], references: [id])
   model Model @relation(fields: [modelId], references: [userId])
-
   @@unique([jobId, modelId])
 }
 
 // 8. Job Model
 model Job {
-  id                           String     @id @default(cuid())
+  id                           String       @id @default(cuid())
   clientId                     String
-  client                       Client     @relation(fields: [clientId], references: [userId])
+  client                       Client       @relation(fields: [clientId], references: [userId])
   title                        String
   description                  String
   budget                       Int
@@ -164,9 +137,21 @@ model Job {
   gender                       String
   exposure                     String
   additionalInfo               String
-  createdAt                    DateTime   @default(now())
-  updatedAt                    DateTime   @updatedAt
+  createdAt                    DateTime     @default(now())
+  updatedAt                    DateTime     @updatedAt
   Contract                     Contract[]
+  InvitesSent                  Invitation[]
+}
+
+model Invitation {
+  id       String @id @default(cuid())
+  jobId    String
+  clientId String
+  modelId  String
+  status   String @default("Pending") //accepted, decline, pending
+  client Client @relation(fields: [clientId], references: [userId])
+  model  Model  @relation(fields: [modelId], references: [userId])
+  job    Job    @relation(fields: [jobId], references: [id])
 }
 
 model Contract {
@@ -175,7 +160,6 @@ model Contract {
   clientId      String
   modelId       String
   contractSteps Json
-
   client Client @relation(fields: [clientId], references: [userId])
   model  Model  @relation(fields: [modelId], references: [userId])
   job    Job    @relation(fields: [jobId], references: [id])

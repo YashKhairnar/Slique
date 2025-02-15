@@ -11,7 +11,7 @@ export default function ImageGallery({
   const SelectedMainImage = mainImage[0]
 
   // Fallback image URL
-  const fallbackImageUrl = "/imgs/placeholder-image.jpg";
+  const fallbackImageUrl = "my-app/public/imgs/placeholder-image.jpg"
   console.log(detailedImages)
 
   return (

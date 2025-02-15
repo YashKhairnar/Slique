@@ -6,11 +6,11 @@ import MiscellaneousPost from '@/app/UIComponents/ManagerComponents/Miscellaneou
 import ApplicantSelection from '@/app/UIComponents/ManagerComponents/applicant-selection';
 import JobApplicantsList from '@/app/UIComponents/ManagerComponents/job-applicant';
 import ContractProcess from '@/app/UIComponents/ManagerComponents/contract-process';
-import ModelRequestList from '@/app/UIComponents/ManagerComponents/ModelRequest';
 import ContractStatus from '@/app/UIComponents/ManagerComponents/contractstatus';
 import { AdminChatModal } from '@/app/UIComponents/ManagerComponents/adminchat';
 import { useRouter } from 'next/navigation';
 import { CiHome } from "react-icons/ci";
+import InvitationsList from '../UIComponents/ManagerComponents/ModelInviteList';
 
 
 
@@ -109,7 +109,7 @@ export default function DashboardView() {
             ) : null;
 
       case 'Invite Model List':
-        // return <ModelRequestList onMoveToContractProcess={handleViewContractProcess} />;
+        return <InvitationsList/>
       
       
       default:

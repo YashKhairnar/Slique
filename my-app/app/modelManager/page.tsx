@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { ChevronRight, FileText, List, Headphones, UserPlus } from 'lucide-react'
 import {Button, ButtonGroup} from "@heroui/button";
-import ModelRequestList from '@/app/UIComponents/ManagerComponents/model-request-list';
+import ModelRequestList from '@/app/UIComponents/ManagerComponents/ModelInviteList';
 import ContractProcess from '@/app/UIComponents/ManagerComponents/contract-process';
 import ModelSelection from '@/app/UIComponents/ManagerComponents/customer-request';
 import ContractStatus from '@/app/UIComponents/ManagerComponents/Contract-statuss';

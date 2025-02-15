@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import LikeButton from "./likebutton";
 import { IoChatbubbleOutline } from "react-icons/io5";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function ReqBox({ enhancedModelDetails, modelId }) {
   const {data:session} = useSession()
@@ -11,6 +12,7 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
   const [jobs, setJobs] = useState([])
   const [loading, setLoading] = useState(false); 
   const [selectedJobs, setSelectedJobs] = useState([]);
+  const router = useRouter()
 
   const handleSelectJob = (jobId) => {
     setSelectedJobs((prevSelected) =>
@@ -28,7 +30,15 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
     setIsModalOpen(false);
   };
 
-  const sendInvite = () => {
+  const sendInvite = async() => {
+    //send invite to model
+    const response = await fetch('/api/sendInvite',{
+      method : "POST",
+      headers : {
+        'Content-Type' : 'application/json'
+      },
+      body : JSON.stringify({selectedJobs,modelId})
+    })
     setIsModalOpen(false); // Close the modal after submission
   };
 
@@ -114,7 +124,12 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
                     </div>
                   ))
               ) : (
-                <p>No open jobs found.</p>
+                <div>
+                   <p>No open jobs found.</p>
+                   <button>Create a new Job Post</button>
+                </div>
+               
+                
               )}
 
               {/* Selected Jobs Summary */}
@@ -126,20 +141,32 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
             </div>
 
 
-            <div className="flex justify-end gap-4 mt-4">
+            <div className="flex justify-end gap-4 mt-6">
+              {/* Cancel Button */}
               <button
-                className="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded"
+                className="px-5 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-all"
                 onClick={handleModalClose}
               >
                 Cancel
               </button>
+
+              {/* Create Job Post Button */}
+              <button 
+                className="px-5 py-2 bg-blue-600 text-white font-medium rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-all"
+                onClick={() => router.push('/quotation')}
+              >
+                Create Job Post
+              </button>
+
+              {/* Send Invitation Button */}
               <button
-                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+                className="px-5 py-2 bg-green-600 text-white font-medium rounded-lg flex items-center gap-2 hover:bg-green-700 transition-all"
                 onClick={sendInvite}
               >
                 Send Invitation
               </button>
             </div>
+
           </div>
         </div>
       )}
