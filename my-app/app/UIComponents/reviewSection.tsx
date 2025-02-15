@@ -80,7 +80,7 @@ const ReviewsSection = () => {
   const averageRating = REVIEWS.reduce((acc, review) => acc + review.rating, 0) / REVIEWS.length;
 
   return (
-    <div className="w-full px-4 py-8">
+    <div className=" relative w-full mx-auto p-6">
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
         <div>

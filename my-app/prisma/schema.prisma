@@ -90,8 +90,9 @@ model Model {
 
   likedBy   Like[]
   jobsLiked LikeJob[]
-  Job       Job?      @relation(fields: [jobId], references: [id])
+  Job       Job?       @relation(fields: [jobId], references: [id])
   jobId     String?
+  Contract  Contract[]
 }
 
 // 6. Client Model
@@ -113,6 +114,7 @@ model Client {
 
   likedModels Like[]
   Job         Job[]
+  Contract    Contract[]
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model
@@ -142,9 +144,9 @@ model LikeJob {
 
 // 8. Job Model
 model Job {
-  id                           String    @id @default(cuid())
+  id                           String     @id @default(cuid())
   clientId                     String
-  client                       Client    @relation(fields: [clientId], references: [userId])
+  client                       Client     @relation(fields: [clientId], references: [userId])
   title                        String
   description                  String
   budget                       Int
@@ -162,6 +164,19 @@ model Job {
   gender                       String
   exposure                     String
   additionalInfo               String
-  createdAt                    DateTime  @default(now())
-  updatedAt                    DateTime  @updatedAt
+  createdAt                    DateTime   @default(now())
+  updatedAt                    DateTime   @updatedAt
+  Contract                     Contract[]
+}
+
+model Contract {
+  id            String @id @default(cuid())
+  jobId         String
+  clientId      String
+  modelId       String
+  contractSteps Json
+
+  client Client @relation(fields: [clientId], references: [userId])
+  model  Model  @relation(fields: [modelId], references: [userId])
+  job    Job    @relation(fields: [jobId], references: [id])
 }

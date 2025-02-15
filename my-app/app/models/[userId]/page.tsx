@@ -123,21 +123,17 @@ export default async function ModelPage({
         </div>
 
         {/* Catalogue, reviews and Request Form */}
-         <div className="flex w-full justify-center items-start space-x-4 p-4">
-         {/* Left Side (Scrollable) */}
-          <div className="flex flex-col w-4/6 items-start max-h-screen">
-            <div className="w-full">
-              <Catalogue modelDetails={enhancedModelDetails} />
-            </div>
+        <div className="flex flex-col w-full justify-center items-start space-x-4 p-4">
+          {/* Catelogue */}
+           <Catalogue modelDetails={enhancedModelDetails} />
             {/* Reviews Section */}
            <ReviewsSection />
-          </div>
-
-          {/* Right Side (Sticky Request Form) */}
-          <div className="w-2/6 sticky top-4">                                                          
-            <RequestForm modelId={enhancedModelDetails.userId} />
-          </div>
         </div>
+          {/* Right Side (Sticky Request Form) */}
+          {/*<div className="w-2/6 sticky top-4">                                                          
+            <RequestForm modelId={enhancedModelDetails.userId} />
+          </div>*/}
+        
       </div> 
     </div>
   );

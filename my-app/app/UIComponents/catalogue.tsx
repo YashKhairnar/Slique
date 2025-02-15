@@ -67,7 +67,7 @@ export default function Catalogue() {
   };
 
   return (
-    <div className="relative h-[500px] mx-auto p-6 flex flex-col shadow-lg rounded-xl bg-white">
+    <div className="relative h-[1000px] w-full mx-auto p-6 flex flex-col shadow-lg rounded-xl bg-white">
       <div className="sticky top-0 justify-between p-2 border-b z-10 ">
         {TABS.map((tab) => (
           <TabButton
