@@ -31,6 +31,12 @@ model User {
 
   Model  Model[]
   Client Client[]
+
+  conversationsA Conversation[] @relation("userA")
+  conversationsB Conversation[] @relation("userB")
+
+  sentMessages     Message[] @relation("sender")
+  receivedMessages Message[] @relation("receiver")
 }
 
 // 2. Account Model (for OAuth)
@@ -55,30 +61,30 @@ model Account {
 
 // 5. Model Model
 model Model {
-  userId      String @id
-  user        User   @relation(fields: [userId], references: [id])
-  basicInfo   Json
-  agencyInfo  Json
-  modelInfo   Json
-  pricingInfo Json
-  mediaInfo   Json
-  workInfo    Json
-  eduInfo     Json
-  skillInfo   Json
-  likedBy    Like[]
-  jobsLiked  LikeJob[]
-  JobApplied Job[]       
-  Contracts   Contract[]
+  userId        String       @id
+  user          User         @relation(fields: [userId], references: [id])
+  basicInfo     Json
+  agencyInfo    Json
+  modelInfo     Json
+  pricingInfo   Json
+  mediaInfo     Json
+  workInfo      Json
+  eduInfo       Json
+  skillInfo     Json
+  likedBy       Like[]
+  jobsLiked     LikeJob[]
+  JobApplied    Job[]
+  Contracts     Contract[]
   JobInvitation Invitation[]
 }
 
 // 6. Client Model
 model Client {
-  userId                          String   @id @unique
-  user                            User     @relation(fields: [userId], references: [id])
-  createdAt                       DateTime @default(now())
-  updatedAt                       DateTime @updatedAt
-  email                           String   @unique
+  userId                          String       @id @unique
+  user                            User         @relation(fields: [userId], references: [id])
+  createdAt                       DateTime     @default(now())
+  updatedAt                       DateTime     @updatedAt
+  email                           String       @unique
   country                         String
   companyName                     String
   businessRegistrationNumber      String
@@ -100,8 +106,9 @@ model Like {
   clientId  String
   modelId   String
   createdAt DateTime @default(now())
-  client Client @relation(fields: [clientId], references: [userId])
-  model  Model  @relation(fields: [modelId], references: [userId])
+  client    Client   @relation(fields: [clientId], references: [userId])
+  model     Model    @relation(fields: [modelId], references: [userId])
+
   @@unique([clientId, modelId])
 }
 
@@ -110,8 +117,9 @@ model LikeJob {
   jobId     String
   modelId   String
   createdAt DateTime @default(now())
-  Job   Job   @relation(fields: [jobId], references: [id])
-  model Model @relation(fields: [modelId], references: [userId])
+  Job       Job      @relation(fields: [jobId], references: [id])
+  model     Model    @relation(fields: [modelId], references: [userId])
+
   @@unique([jobId, modelId])
 }
 
@@ -149,9 +157,9 @@ model Invitation {
   clientId String
   modelId  String
   status   String @default("Pending") //accepted, decline, pending
-  client Client @relation(fields: [clientId], references: [userId])
-  model  Model  @relation(fields: [modelId], references: [userId])
-  job    Job    @relation(fields: [jobId], references: [id])
+  client   Client @relation(fields: [clientId], references: [userId])
+  model    Model  @relation(fields: [modelId], references: [userId])
+  job      Job    @relation(fields: [jobId], references: [id])
 }
 
 model Contract {
@@ -160,7 +168,35 @@ model Contract {
   clientId      String
   modelId       String
   contractSteps Json
-  client Client @relation(fields: [clientId], references: [userId])
-  model  Model  @relation(fields: [modelId], references: [userId])
-  job    Job    @relation(fields: [jobId], references: [id])
+  client        Client @relation(fields: [clientId], references: [userId])
+  model         Model  @relation(fields: [modelId], references: [userId])
+  job           Job    @relation(fields: [jobId], references: [id])
+}
+
+model Message {
+  message_id     String       @id @default(cuid())
+  senderId       String
+  receiverId     String
+  content        String       @db.Text
+  conversationId String
+  createdAt      DateTime     @default(now())
+  read           Boolean      @default(false)
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  sender         User         @relation("sender", fields: [senderId], references: [id])
+  receiver       User         @relation("receiver", fields: [receiverId], references: [id])
+}
+
+model Conversation {
+  id       String    @id @default(cuid())
+  userAId  String
+  userBId  String
+  messages Message[]
+
+  userA User @relation("userA", fields: [userAId], references: [id])
+  userB User @relation("userB", fields: [userBId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userAId, userBId]) // Ensures no duplicate conversations between same users
 }

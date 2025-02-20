@@ -42,6 +42,9 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
     setIsModalOpen(false); // Close the modal after submission
   };
 
+  const startConversation = async()=>{
+    //send a start / create convo request
+  }
   useEffect(()=>{
     const getjobs = async()=>{
       if(isModalOpen){
@@ -64,7 +67,10 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
         </span>
         <div className="flex w-full justify-around space-x-2 mb-4">
           <LikeButton modelId={modelId} />
-          <button className="border rounded-md px-4 py-2">
+          <button className="border rounded-md px-4 py-2" 
+                  onClick={()=>{
+                    startConversation
+                  }}>
             <IoChatbubbleOutline />
           </button>
           <button

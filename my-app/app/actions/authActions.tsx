@@ -2,7 +2,7 @@
 
 import {signIn, signOut} from "@/app/auth"
 import { AuthError } from "next-auth"
-import {prisma} from "@/prisma"
+import {prisma} from "@/lib/prisma"
 import {hash} from "bcrypt"
 
 //registers new user

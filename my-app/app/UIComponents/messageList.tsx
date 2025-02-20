@@ -3,39 +3,12 @@
 import { Search } from 'lucide-react';
 import Image from 'next/image';
 
-const conversations = [
-  {
-    id: 1,
-    name: 'Vivek Shah',
-    title: 'Model Request',
-    lastMessage: 'Thank you for your message',
-    time: 'Yesterday',
-    isActive: true,
-  },
-  {
-    id: 2,
-    name: 'Waheed Amir',
-    title: 'Model Request',
-    lastMessage: 'Hi Jackie Park, thank you',
-    time: 'Yesterday',
-    isActive: false,
-  },
-  {
-    id: 3,
-    name: 'Abdulkarim G',
-    title: 'Model Request',
-    lastMessage: 'Ok Jackie, thank you',
-    time: 'Yesterday',
-    isActive: false,
-  },
-];
-
-export function MessageList() {
+export function MessageList({conversations}) {
   return (
     <div className="h-screen border-r">
       {/* Header */}
       <div className="p-4 border-b bg-white">
-        <h1 className="text-2xl font-semibold mb-4">Messages</h1>
+        <h1 className="text-2xl font-semibold mb-4">Conversations</h1>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <input
@@ -48,33 +21,20 @@ export function MessageList() {
 
       {/* Conversation List */}
       <div className="h-[calc(100vh-13rem)] overflow-y-auto bg-gray-50">
-        {conversations.map(({ id, name, title, lastMessage, time, isActive }) => (
+        {conversations.map((convo,index) => (
           <div
-            key={id}
-            className={`p-4 cursor-pointer transition-colors ${
-              isActive ? 'bg-blue-100' : 'hover:bg-gray-100'
-            }`}
+            key={index}
+            className={`p-4 cursor-pointer transition-colors`}
           >
             <div className="flex gap-3 items-center">
               {/* Profile Picture */}
               <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gray-200 relative overflow-hidden">
                 <Image
                   src="/placeholder.svg"
-                  alt={`Profile picture of ${name}`}
+                  alt={`Profile picture of ${convo.id}`}
                   layout="fill"
                   className="object-cover"
                 />
-              </div>
-              {/* Message Details */}
-              <div className="flex-1 min-w-0">
-                <div className="flex justify-between items-center mb-1">
-                  <h3 className="font-medium truncate">{name}</h3>
-                  <span className="text-xs text-gray-500 whitespace-nowrap ml-2">
-                    {time}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-600 truncate">{title}</p>
-                <p className="text-sm text-gray-500 truncate">{lastMessage}</p>
               </div>
             </div>
           </div>

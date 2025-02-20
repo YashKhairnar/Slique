@@ -1,7 +1,7 @@
 // 1. Import statements
 import NextAuth from "next-auth"  // Core NextAuth library
 import { PrismaAdapter } from "@auth/prisma-adapter"  // Adapter for database operations
-import { prisma } from "@/prisma"  // Your Prisma client instance
+import { prisma } from "@/lib/prisma"  // Your Prisma client instance
 import GoogleProvider from "next-auth/providers/google"  // Google OAuth provider
 import KakaoProvider from "next-auth/providers/kakao"  // Kakao OAuth provider
 import CredentialsProvider from "next-auth/providers/credentials"  // Email/password provider
