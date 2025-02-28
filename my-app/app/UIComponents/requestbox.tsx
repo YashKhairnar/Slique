@@ -43,8 +43,16 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
   };
 
   const startConversation = async()=>{
-    //send a start / create convo request
+    //create a new convo or go to existing one
+    const response = await fetch('/api/conversation',{
+      method: "POST",
+      headers : {
+        'Content-Type':'application/json'
+      },
+      body : JSON.stringify({userAId:clientId, userBId:modelId})
+    })
   }
+
   useEffect(()=>{
     const getjobs = async()=>{
       if(isModalOpen){
@@ -68,9 +76,8 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
         <div className="flex w-full justify-around space-x-2 mb-4">
           <LikeButton modelId={modelId} />
           <button className="border rounded-md px-4 py-2" 
-                  onClick={()=>{
-                    startConversation
-                  }}>
+                  onClick={startConversation}
+                  >
             <IoChatbubbleOutline />
           </button>
           <button

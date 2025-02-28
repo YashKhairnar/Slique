@@ -3,11 +3,11 @@
 import { Search } from 'lucide-react';
 import Image from 'next/image';
 
-export function MessageList({conversations}) {
+export function MessageList({ conversations, setActiveConvo }) {
   return (
-    <div className="h-screen border-r">
+    <div className=" h-screen border-r bg-white">
       {/* Header */}
-      <div className="p-4 border-b bg-white">
+      <div className="sticky top-0 z-10 p-4 border-b bg-gray-100">
         <h1 className="text-2xl font-semibold mb-4">Conversations</h1>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -20,21 +20,26 @@ export function MessageList({conversations}) {
       </div>
 
       {/* Conversation List */}
-      <div className="h-[calc(100vh-13rem)] overflow-y-auto bg-gray-50">
-        {conversations.map((convo,index) => (
+      <div className="h-[calc(100vh-8rem)] overflow-y-auto bg-gray-50">
+        {conversations.map((convo, index) => (
           <div
             key={index}
-            className={`p-4 cursor-pointer transition-colors`}
+            className="p-4 cursor-pointer transition-colors hover:bg-blue-50 border-b"
+            onClick={()=>setActiveConvo(convo)}
           >
             <div className="flex gap-3 items-center">
               {/* Profile Picture */}
               <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gray-200 relative overflow-hidden">
                 <Image
-                  src="/placeholder.svg"
-                  alt={`Profile picture of ${convo.id}`}
+                  src={convo.userB.image}
+                  alt={`Profile picture of ${convo.userB.name}`}
                   layout="fill"
                   className="object-cover"
                 />
+              </div>
+              <div>
+                <p className="font-semibold">{convo.userB.name}</p>
+                <p className="text-sm text-gray-500">{convo.lastMessage}</p>
               </div>
             </div>
           </div>

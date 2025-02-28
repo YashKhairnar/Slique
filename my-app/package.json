@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dev:socket": "ts-node --project tsconfig.server.json server.tsx"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
@@ -68,6 +69,7 @@
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "theme": "^0.0.3",
+    "ts-node": "^10.9.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
