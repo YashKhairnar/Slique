@@ -1,17 +1,24 @@
 import { NextRequest,NextResponse } from "next/server";
 import {prisma} from "@/lib/prisma"
-
+import { auth } from "@/app/auth";
 
 export async function GET(req:NextRequest){
     const {searchParams} = new URL(req.url)
     const userId = searchParams.get("userId")
+    const session = await auth()
+    const userAId = session?.user?.id
+
+    const userType = await prisma.user.findUnique({
+      where : { id : userAId},
+      select : {type : true}
+    })
 
     const conversations = await prisma.conversation.findMany({
-        where: { OR: [{ userAId: userId }, { userBId: userId }] },
+        where: { OR: [ {userAId: userId}, {userBId : userId} ] },
         include: { userA:true, userB:true, messages:{orderBy:{createdAt:"desc"},take:1}}
     })
 
-    return NextResponse.json(conversations)
+    return NextResponse.json({conversations: conversations, userType: userType})
 }
 
 export async function POST(req: NextRequest) {

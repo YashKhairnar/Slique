@@ -9,6 +9,7 @@ import Navbar from "@/app/UIComponents/navigation/Navbar";
 import { PrismaClient } from "@prisma/client";
 import { notFound } from 'next/navigation';
 import { Model, User, MediaInfo } from "@prisma/client";
+import { getUserType } from "@/app/actions/getUserType";
 
 // Create Prisma client outside of component
 const prisma = new PrismaClient();
@@ -69,6 +70,9 @@ async function getS3Images(userId: string) {
   }
 }
 
+
+
+
 export default async function ModelPage({
   params,
 }: {
@@ -110,7 +114,7 @@ export default async function ModelPage({
       <div className="container mx-auto min-h-screen">
         <div className="flex flex-row justify-center items-start space-y-6 h-full">
           <ModelInfoCard modelDetails={enhancedModelDetails} />
-          <ReqBox modelDetails={enhancedModelDetails} modelId={userId}/>
+          <ReqBox modelDetails={enhancedModelDetails} modelId={userId}></ReqBox>
         </div>
         
         {/* Image Gallery */}

@@ -3,7 +3,7 @@
 import { Search } from 'lucide-react';
 import Image from 'next/image';
 
-export function MessageList({ conversations, setActiveConvo }) {
+export function MessageList({ conversations, userType, setActiveConvo }) {
   return (
     <div className=" h-screen border-r bg-white">
       {/* Header */}
@@ -25,21 +25,18 @@ export function MessageList({ conversations, setActiveConvo }) {
           <div
             key={index}
             className="p-4 cursor-pointer transition-colors hover:bg-blue-50 border-b"
-            onClick={()=>setActiveConvo(convo)}
+            onClick={()=>{
+              setActiveConvo(convo)
+              
+            }}
           >
             <div className="flex gap-3 items-center">
               {/* Profile Picture */}
               <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gray-200 relative overflow-hidden">
-                <Image
-                  src={convo.userB.image}
-                  alt={`Profile picture of ${convo.userB.name}`}
-                  layout="fill"
-                  className="object-cover"
-                />
+                <Image src={ userType=='model' ? (convo.userA.image||'/imgs/default_pfp.png') : (convo.userB.image || '/imgs/default_pfp.png')} alt="pfp" fill className="object-cover" />
               </div>
               <div>
-                <p className="font-semibold">{convo.userB.name}</p>
-                <p className="text-sm text-gray-500">{convo.lastMessage}</p>
+                <p className="font-semibold">{userType=='model' ? convo.userA.name : convo.userB.name}</p>
               </div>
             </div>
           </div>

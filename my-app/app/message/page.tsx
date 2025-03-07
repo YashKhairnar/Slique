@@ -11,6 +11,7 @@ export default function MessagePage() {
 
   const [conversations, setConversations] = useState([]);
   const [activeConvo, setActiveConvo] = useState();
+  const [userType, setType] = useState();
 
   useEffect(() => {
     const getConvos = async () => {
@@ -20,8 +21,10 @@ export default function MessagePage() {
           throw new Error("Failed to fetch the conversations for the user");
         }
 
-        const convos = await res.json();
-        setConversations(convos);
+        const {conversations,userType} = await res.json();
+        setConversations(conversations);
+        setType(userType.type)
+        // console.log(userType.type)
       } catch (error) {
         console.error("Could not fetch conversations:", error);
       }
@@ -36,11 +39,11 @@ export default function MessagePage() {
       <Navbar />
       <div className="flex flex-1 overflow-hidden">
         <div className="w-1/4 h-full border-r overflow-y-auto">
-          <MessageList conversations={conversations} setActiveConvo={setActiveConvo} />
+          <MessageList conversations={conversations} userType={userType} setActiveConvo={setActiveConvo} />
         </div>
         <div className="w-3/4 h-full overflow-y-auto">
           {activeConvo ? (
-            <MessageDetail convo={activeConvo} />
+            <MessageDetail convo={activeConvo} userType={userType} />
           ) : (
             <div className="text-center text-gray-500 flex items-center space-x-2">
               <img width="50" height="50" src="https://img.icons8.com/ios/50/speech-bubble-with-dots--v1.png" alt="speech-bubble-with-dots--v1" />

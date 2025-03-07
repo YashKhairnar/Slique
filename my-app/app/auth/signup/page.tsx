@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerUser } from "@/app/actions/authActions";
 import {signUpSchema} from "@/app/zod"
-import { NextResponse } from "next/server";
+
 
 export default function SignUp() {
   const [error, setError] = useState<string>('')
