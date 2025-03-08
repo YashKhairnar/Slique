@@ -5,6 +5,8 @@ import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucid
 import { useState, useEffect } from 'react'; // React hooks import
 import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date formatting
 import { useSearchParams } from 'next/navigation'; // Hook for accessing search params
+import { getUserType } from '../actions/getUserType';
+import { useSession } from 'next-auth/react';
 
 const JobDescription = () => {
   const searchParams = useSearchParams();
@@ -13,6 +15,9 @@ const JobDescription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
   const [message, setMessage] = useState(''); // State for the message
   const [isLiked, setLiked] = useState()
+  const [userType, setType] = useState("")
+  const {data:session} = useSession()
+  const userId = session?.user?.id
 
   // Fetch job details using API
   useEffect(() => {
@@ -33,7 +38,22 @@ const JobDescription = () => {
     if (jobId) {
       fetchJobDetails();
     }
+
   }, [jobId]);
+
+  useEffect(() => {
+    async function fetchUserType() {
+      if (userId) {
+        try {
+          const result = await getUserType(userId);
+          setType(result?.type?.toLowerCase() || "");
+        } catch (error) {
+          console.error("Error fetching user type:", error);
+        }
+      }
+    }
+    fetchUserType();
+  }, [userId]);
 
 
   const likeJob = async () => {
@@ -131,12 +151,11 @@ const JobDescription = () => {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                {/* More Options Button */}
-                <button className="p-2 rounded-full hover:bg-gray-200">
-                  <MoreHorizontal className="w-5 h-5" />
-                </button>
-                {/* Apply Button */}
-                <button 
+
+              {/* Apply Button */}
+              {userType==='model' && (
+                <div>
+                  <button 
                   className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
                   onClick={handleApplyClick}
                 >
@@ -149,10 +168,8 @@ const JobDescription = () => {
                 >
                   <Heart  fill={`${isLiked ? 'red' : 'none'}`} className={`w-5 h-5 ${isLiked ? 'text-red-500' : 'text-black'}`}/>
                 </button>
-                {/* Share Button */}
-                <button className="p-2 rounded-full hover:bg-gray-200">
-                  <Share2 className="w-5 h-5" />
-                </button>
+                </div>
+              )}
               </div>
             </div>
           </div>
