@@ -133,7 +133,7 @@ interface QuestionModalProps {
   onClose: () => void
 }
 
-export function QuestionModal({ isOpen, onClose }: QuestionModalProps) {
+export default function QuestionModal({ isOpen, onClose }: QuestionModalProps) {
   const [selectedQuestions, setSelectedQuestions] = useState<QuestionSummary[]>([])
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editText, setEditText] = useState('')

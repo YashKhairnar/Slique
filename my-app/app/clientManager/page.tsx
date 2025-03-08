@@ -36,7 +36,7 @@ export default function DashboardView() {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const response = await fetch(`/api/getJobs?clientId=${clientId}`);
+        const response = await fetch(`/api/getClientJobs?clientId=${clientId}`);
         if (!response.ok) throw new Error('Failed to fetch jobs');
         const data = await response.json();
         setJobs(data);

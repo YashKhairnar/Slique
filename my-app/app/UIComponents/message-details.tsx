@@ -86,7 +86,7 @@ export function MessageDetail({ convo, userType }) {
   //fetching msg history
   const fetchMsgHistory = async () => {
     try {
-      const res = await fetch(`/api/fetchMessages/${conversationId}`);
+      const res = await fetch(`/api/fetchConvoMessages/${conversationId}`);
       if (!res.ok) throw new Error("Failed to fetch messages");
   
       const body = await res.json();

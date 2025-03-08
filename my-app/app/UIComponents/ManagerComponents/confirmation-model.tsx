@@ -1,6 +1,6 @@
 
   
-export function ConfirmationModal({ isOpen, onClose, onConfirm, applicant }) {
+export default function ConfirmationModal({ isOpen, onClose, onConfirm, applicant }) {
     return (
       <div
         className={`fixed inset-0 bg-gray-600 bg-opacity-50 flex justify-center items-center transition-opacity ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
