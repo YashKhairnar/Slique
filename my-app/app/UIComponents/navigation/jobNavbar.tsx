@@ -2,34 +2,12 @@
 import { FaSearch } from "react-icons/fa";
 import { useState } from 'react';
 import { DatePicker } from "@heroui/date-picker";
-import { useSession } from "next-auth/react";
-import { useEffect } from "react";
-import { getUserType } from "@/app/actions/getUserType";
 import { useRouter } from "next/navigation";
 
-export default function JobNavBar() {
+export default function JobNavBar({userType}) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
-  const [userType, setUserType] = useState<string|null>(null)
-  const {data:session} = useSession()
   const router = useRouter()
-  
-   // Fetch user type when component mounts
-    useEffect(() => {
-        async function fetchUserType() {
-          if (session?.user?.id) {
-            try {
-              const result = await getUserType(session.user.id);
-              const type = result.type?.toLowerCase() || null;
-              setUserType(type);
-            } catch (error) {
-              console.error('Error fetching user type:', error);
-            }
-          }
-        }
-        
-      fetchUserType();
-    }, [session?.user?.id]);
   
 
   const categories = [
