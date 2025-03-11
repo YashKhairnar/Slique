@@ -2,6 +2,10 @@
 import { Table, TableHeader, TableBody, TableColumn, TableRow, TableCell } from "@heroui/table";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import { FaRegCircleUser } from "react-icons/fa6";
+import Link from "next/link";
+import { MdDeleteOutline } from "react-icons/md";
+import {Select, SelectSection, SelectItem} from "@heroui/select";
 
 const milestones = {
     1: 'List of Job Postings',
@@ -11,9 +15,112 @@ const milestones = {
     5: 'Write Review'
 };
 
+const progress = [
+    {key:"text", label:"Text"},
+    {key:"file", label:"File"},
+    {key:"checkbox", label:"Checkbox"},
+    {key:"form", label:"Form"},
+    {key:"signature", label:"Signature"}
+]
+const defaultContractSteps = [
+    {
+      "step": 1,
+      "title": "Introduction & Agreement Overview",
+      "description": "Briefly describe the purpose of the contract, define roles, and mention legal enforceability.",
+      "status": "completed",
+      "contentType": "text",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 2,
+      "title": "Personal & Contact Information",
+      "description": "Collect model and client details including name, contact, and identification if necessary.",
+      "status": "completed",
+      "contentType": "form",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 3,
+      "title": "Scope of Work",
+      "description": "Define type of work, deliverables, and exclusivity clauses if applicable.",
+      "status": "in-progress",
+      "contentType": "text",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 4,
+      "title": "Payment & Compensation",
+      "description": "Specify payment structure, deposit, final settlement, and payment method.",
+      "status": "pending",
+      "contentType": "form",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 5,
+      "title": "Usage & Rights",
+      "description": "Outline ownership of content, usage rights, and duration.",
+      "status": "pending",
+      "contentType": "checkbox",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 6,
+      "title": "Confidentiality & Non-Disclosure",
+      "description": "Define NDA clauses and ensure confidentiality of business discussions.",
+      "status": "pending",
+      "contentType": "file",
+      "content" : "",
+      "included": false
+    },
+    {
+      "step": 7,
+      "title": "Code of Conduct & Expectations",
+      "description": "Specify dress code, behavior, and professional expectations.",
+      "status": "pending",
+      "contentType": "text",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 8,
+      "title": "Cancellations & Rescheduling",
+      "description": "Define cancellation fees, rescheduling terms, and force majeure conditions.",
+      "status": "pending",
+      "contentType": "checkbox",
+      "content" : "",
+      "included": true
+    },
+    {
+      "step": 9,
+      "title": "Legal Considerations & Liability",
+      "description": "Clarify insurance coverage, liability waivers, and indemnification clauses.",
+      "status": "pending",
+      "contentType": "file",
+      "content" : "",
+      "included": false
+    },
+    {
+      "step": 10,
+      "title": "Final Confirmation & Signature",
+      "description": "Review the contract, sign digitally or physically, and confirm execution date.",
+      "status": "pending",
+      "contentType": "signature",
+      "content" : "",
+      "included": true
+    }
+  ]
+  
+
 // Show different processes based on the step
-export function ShowProcess({ id, jobs, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants }) {
-    
+export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps,setContractSteps}) {
+    const [modalData, setModalData] = useState();
+    const [adminMode, setAdminMode] = useState(false);
+    const [tempContractSteps, applySteps] = useState(contractSteps)
 
     //this useeffect is only for the job applicants milestone
     useEffect(() => {
@@ -35,7 +142,8 @@ export function ShowProcess({ id, jobs, setStep, jobId, setJobId, applicants, se
     useEffect(()=>{
         console.log("selected",selectedApplicants)
         console.log("applicants",applicants)
-    },[applicants,selectedApplicants])
+        console.log("confirmed",confirmedApplicants)
+    },[applicants,selectedApplicants,confirmedApplicants])
 
     //toggle selection
     function toggleSelection(applicant) {
@@ -46,7 +154,28 @@ export function ShowProcess({ id, jobs, setStep, jobId, setJobId, applicants, se
         );
     }
     
+    //toggle chat modal
+    function OpenModel(applicant){
+        setIsOpen(true); //open the modal first
+        setModalData(applicant);
+    }
 
+    const createContract = async (applicantId,jobId) => {
+        const res = await fetch('/api/contract', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"  
+            },
+            body: JSON.stringify({steps:tempContractSteps, applicantId:applicantId, jobId:jobId})
+        });
+    
+        if (!res.ok) {
+            console.error("Failed to create contract:", res.statusText);
+        } else {
+            console.log("Contract created successfully!");
+        }
+    };
+    
 
     switch (id) {
         case 1: // Show job listings
@@ -162,8 +291,10 @@ export function ShowProcess({ id, jobs, setStep, jobId, setJobId, applicants, se
                             <TableColumn>NAME</TableColumn>
                             <TableColumn>GENDER</TableColumn>
                             <TableColumn>EXPERIENCE</TableColumn>
+                            <TableColumn>PROFILE</TableColumn>
                             <TableColumn>COMCARD</TableColumn>
-                            <TableColumn>CONFIRM</TableColumn>
+                            <TableColumn>FINAL SELECTION</TableColumn>
+                            <TableColumn>TALK</TableColumn>
                         </TableHeader>
 
                         {selectedApplicants.length > 0 ? (
@@ -173,15 +304,27 @@ export function ShowProcess({ id, jobs, setStep, jobId, setJobId, applicants, se
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
                                         <TableCell>Male</TableCell>
                                         <TableCell>5 years</TableCell>
+                                        <TableCell>
+                                            <div>
+                                                <Link href={`/models/${applicant.userId}`}>
+                                                    <FaRegCircleUser/>
+                                                </Link>
+                                            </div>
+                                        </TableCell>
                                         <TableCell>comcard</TableCell>
                                         <TableCell>
                                             <button
-                                                // onClick={() => toggleChatModel(applicant.userId)}
-                                                className="px-3 py-1 rounded-md bg-blue-500 text-white"
+                                                onClick={()=>OpenModel(applicant)}
+                                                className={`px-3 py-1 rounded-md bg-blue-500 text-white ${
+                                                    confirmedApplicants.some(a => a.userId === applicant.userId) 
+                                                    ? "bg-red-500 text-white" 
+                                                    : "bg-green-500 text-white"
+                                                  }`}    
                                             >
-                                                Confirm
+                                                {confirmedApplicants.some(a=>a.userId===applicant.userId) ? "Confirmed":"Confirm"}
                                             </button>
                                         </TableCell>
+                                        <TableCell>Chat</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -190,17 +333,170 @@ export function ShowProcess({ id, jobs, setStep, jobId, setJobId, applicants, se
                         )}
                     </Table>
 
-                    <div className="flex justify-between">
-                        <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => setStep((prev) => prev - 1)}>Previous</button>
-                        <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => setStep((prev) => prev + 1)}>Next</button>
-                    </div>
+
+
+                    {/* Modal Overlay */}
+                    {isOpen && (
+                      <div
+                        className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex justify-center items-center"
+                        onClick={() => setIsOpen(false)} // Close on background click
+                      >
+                        {/* Modal Content */}
+                        <div
+                          className="bg-white p-6 rounded-2xl shadow-xl w-96 relative"
+                          onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
+                        >
+                          <h2 className="text-2xl font-semibold">Confirm Applicant</h2>
+                          <p className="mt-2 text-gray-600 text-xl">Confirm and start a contract ?</p>
+                    
+                          {/* Close Button */}
+                          <button
+                            onClick={() => {
+                                confirmApplicants((prev)=>
+                                    prev.some(a=>a.userId === modalData.userId) 
+                                    ? prev.filter(a=>a.userId !== modalData.userId)
+                                    : [...prev, modalData]
+                                   )
+                                setIsOpen(false)
+                                setStep(prev=>prev+1)
+                                
+                            }}
+                            className="mt-4 w-full bg-black text-white py-2 rounded-lg hover:bg-red-600 transition"
+                          >
+                            Start a contract
+                          </button>
+                          {/* start contract button */}
+                          <button
+                            onClick={() => setIsOpen(false)}
+                            className="mt-4 w-full bg-black text-white py-2 rounded-lg hover:bg-red-600 transition"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
                 </div>
             );
 
-        case 4:
-            return <div>Contract Process</div>;
+        case 4: //for contract process
+            return (
+            <div>
+                <div className="flex  flex-col justify-between p-4">
+                    <h1 className="text-lg font-semibold">Contract Process</h1>
+                    <h2 className="text-italic">Job ID : {jobId}</h2>
+                </div>
+
+                {/* applicant card  */}
+                <div className="shadow-lg rounded-xl p-6 w-full bg-violet-100">
+                  <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
+                  <div className="text-gray-600 flex justify-evenly items-center ">
+                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.basicInfo.firstname}</p>
+                    <p><span className="font-medium text-gray-800">Age:</span> 100</p>
+                    <p><span className="font-medium text-gray-800">Gender:</span> Female</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col p-6 justify-start items-center">
+                    <div className="flex justify-between w-full">
+                        <h1 className=" text-bold text-2xl">Progress Status</h1>
+                        <button className="rounded p-2 shadow-md border border-black"
+                                onClick={()=>setAdminMode(prev=>!prev)}>
+                            {adminMode?"Exit Admin Mode":"Admin Mode"}
+                        </button>
+                    </div>
+                    {adminMode && (
+                        <div className="w-full mt-4 p-3 text-start bg-green-200 rounded-md ">
+                            In this mode you can edit and save the contract steps.
+                        </div>
+                    )}
+                </div>
+
+                {/* progress table  */}
+                {adminMode===false ? (
+                <Table aria-label="Contract steps table">
+                        <TableHeader className="text-2xl">
+                            <TableColumn>Sr. No.</TableColumn>
+                            <TableColumn>STEP</TableColumn>
+                            <TableColumn>DESCRIPTION</TableColumn>
+                            <TableColumn>STATUS</TableColumn>
+                            <TableColumn>CONTENT</TableColumn>
+                        </TableHeader>
+
+                        {contractSteps.length > 0 ? (
+                            <TableBody>
+                                {contractSteps.map((step, index) => 
+                                 step.included && (
+                                    <TableRow key={index}>
+                                        <TableCell>{step.step}</TableCell>
+                                        <TableCell>{step.title}</TableCell>
+                                        <TableCell>{step.description}</TableCell>
+                                        <TableCell>{step.status}</TableCell>
+                                        <TableCell>content</TableCell>
+                                    </TableRow>
+                                )
+                            )}
+                            </TableBody>
+                        ) : (
+                            <TableBody emptyContent={"Select applicants in previous step."}>{[]}</TableBody>
+                        )}
+                    </Table>
+                ):(
+                    <Table aria-label="Edit contract steps">
+                        <TableHeader className="text-2xl">
+                            <TableColumn>STEP</TableColumn>
+                            <TableColumn>TITLE</TableColumn>
+                            <TableColumn>DESCRIPTION</TableColumn>
+                            <TableColumn>CONTENT TYPE</TableColumn>
+                            <TableColumn>INCLUDED</TableColumn>
+                            <TableColumn>DELETE</TableColumn>
+                        </TableHeader>
+
+                        {contractSteps.length > 0 ? (
+                            <TableBody>
+                                {contractSteps.map((step, index) => (
+                                    <TableRow key={index}>
+                                        <TableCell>{step.step}</TableCell>
+                                        <TableCell>{step.title}</TableCell>
+                                        <TableCell>{step.description}</TableCell>
+                                        <TableCell>
+                                            <Select className="w-[150px]">
+                                                {progress.map((option,key)=>(
+                                                    <SelectItem key={key}>{option.label}</SelectItem>
+                                                ))}
+                                            </Select>
+                                        </TableCell>
+                                        <TableCell>{step.included ? "Yes":"No"}</TableCell>
+                                        <TableCell>
+                                            <MdDeleteOutline />
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        ) : (
+                            <TableBody emptyContent={"Select applicants in previous step."}>{[]}</TableBody>
+                        )}
+                    </Table>
+                    
+                )}
+
+                {/* add step button  */}
+                {adminMode && (
+                    <div className="m-4 flex justify-between mx-auto w-full">
+                        <button className="rounded-md p-2 text-md font-bold bg-blue-500 text-white" >+ Add step</button>
+                        <button className="rounded-md p-2 text-md font-bold bg-green-500 text-white">Save Contract</button>
+                    </div>
+                    
+                )}
+
+
+                <div className="flex justify-between">
+                        <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
+                            onClick={() => setStep((prev) => prev - 1)}>Previous</button>
+                        <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
+                            onClick={() => createContract(modalData.userId,jobId)}>Create Contract</button>
+                    </div>
+            </div>
+            );
 
         case 5:
             return <div>Write Review</div>;
@@ -220,6 +516,8 @@ export default function JobPostings() {
     const [applicants, setApplicants] = useState([])
     const [selectedApplicants, selectApplicant] = useState([])
     const [confirmedApplicants, ConfirmApplicants] = useState([])
+    const [isOpen, setIsOpen] = useState(false)
+    const [contractSteps, setContractSteps] = useState(defaultContractSteps)
 
     useEffect(() => {
         if (!clientId) return;
@@ -255,6 +553,8 @@ export default function JobPostings() {
 
             <ShowProcess 
                 jobs={jobs} 
+                isOpen={isOpen}
+                setIsOpen={setIsOpen}
                 id={currentStep} 
                 setStep={setStep} 
                 jobId={jobId} 
@@ -264,7 +564,11 @@ export default function JobPostings() {
                 selectedApplicants={selectedApplicants} 
                 selectApplicants={selectApplicant}
                 confirmedApplicants={confirmedApplicants} 
-                confirmApplicants={ConfirmApplicants}/>
+                confirmApplicants={ConfirmApplicants}
+                contractSteps = {contractSteps}
+                setContractSteps = {setContractSteps}
+            />
+
         </div>
 
     );

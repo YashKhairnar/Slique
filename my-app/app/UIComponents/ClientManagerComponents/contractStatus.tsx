@@ -1,10 +1,11 @@
 'use client'
 import { Input } from "@heroui/input";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 
 export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...props }) => {
+
   return (
     <svg
       aria-hidden="true"
@@ -34,17 +35,74 @@ export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...pro
   );
 };
 
+const ContractCard = ({ contract }) => {
+  return (
+    <div className="flex items-center justify-between bg-white shadow-md rounded-lg p-4 border border-gray-200 w-full h-[200px] m-1">
+     
+     {/* left  */}
+      <div className="flex items-center space-x-4 h-full">
+         {/* Model Image */}
+        <div className="w-[120px] h-[100px] bg-gray-200 rounded-lg flex items-center justify-center">
+          {contract.model.mediaInfo.mainImage ? (
+            <img
+              src={contract.model.mediaInfo.mainImage}
+              alt="Model"
+              className="object-cover rounded-lg"
+            />
+          ) : (
+            <span className="text-gray-400">No Image</span>
+          )}
+        </div>
+
+        {/* Middle - Contract Details */}
+        <div className="flex flex-col space-y-2">
+          <h1 className="text-2xl font-bold">{contract.model.basicInfo.firstname} {contract.model.basicInfo.lastname}</h1>
+          <p className="text-green-600 font-semibold text-lg">Budget : {contract.job.budget} Won</p>
+          <p className="text-gray-600 text-md">Job Shooting location: {contract.job.location}</p>
+          <p className="text-gray-600 text-md">Job Shooting date: {contract.job.date}</p>
+          <p className="text-gray-600 text-md">Job Description: {contract.job.description}</p>
+        </div>
+      </div>
+
+      {/* Right - Action Buttons */}
+      <div className="flex space-x-3">
+        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100">See contract</button>
+        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100">Rehire</button>
+      </div>
+
+    </div>
+  );
+};
+
+
+
 
 
 export default function ContractStatus() {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+  const [contracts, setContracts] = useState([])
+
+  //fetch the contracts first
+  useEffect(()=>{
+    const getContracts = async() =>{
+      const res = await fetch('/api/contract')
+      const body = await res.json()
+      setContracts(body.contracts)
+    }
+
+    getContracts()
+  },[])
+
+  useEffect(()=>{
+    console.log(contracts)
+  },[contracts])
 
   function toggleSortOrder() {
     setSortOrder(sortOrder === "asc" ? "desc" : "asc");
   }
 
   return (
-    <div className="p-6">
+    <div className="p-6 w-full">
       {/* Cards Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
@@ -54,7 +112,7 @@ export default function ContractStatus() {
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Contracts in Progress</h1>
-          <span className="text-2xl font-bold text-orange-500">6</span>
+          <span className="text-2xl font-bold text-orange-500">{contracts.length}</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
@@ -64,7 +122,7 @@ export default function ContractStatus() {
       </div>
 
       {/* Filters Section */}
-      <div className="mt-6">
+      <div className="mt-6 w-full">
         <h1 className="text-xl font-bold mb-3">All Contracts</h1>
         <div className="flex flex-col sm:flex-row gap-4 items-center w-full">
           {/* Search Bar */}
@@ -91,8 +149,10 @@ export default function ContractStatus() {
       </div>
 
       {/* contract cards */}
-      <div>
-        contract cards
+      <div className="flex flex-col mt-4">
+        {contracts.map((contract,index)=>(
+          <ContractCard contract={contract} key={index}/>
+        ))}
       </div>
     </div>
   );
