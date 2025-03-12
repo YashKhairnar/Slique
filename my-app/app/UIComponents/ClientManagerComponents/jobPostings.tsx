@@ -169,9 +169,12 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             body: JSON.stringify({steps:tempContractSteps, applicantId:applicantId, jobId:jobId})
         });
     
-        if (!res.ok) {
-            console.error("Failed to create contract:", res.statusText);
-        } else {
+        if (res.status==400) {
+            alert("Contract already exists");
+        } 
+        else if(!res.ok){
+            alert("Could not create contract")
+        }else {
             console.log("Contract created successfully!");
         }
     };

@@ -15,18 +15,31 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "Missing or invalid data" }, { status: 400 });
         }
 
-        // Create contract entry in Prisma
-        const res = await prisma.contract.create({
-            data: {
+        const contractExists = await prisma.contract.findFirst({
+            where:{
                 jobId:jobId,
                 modelId : modelId,
                 clientId : clientId,
-                contractSteps: steps,  // Ensuring proper Prisma relation handling
-                
-            },
-        });
+            }
+        })
 
-        return NextResponse.json({ message: "Contract created successfully", contract: res });
+        // Create contract entry in Prisma
+        if(!contractExists){
+            const res = await prisma.contract.create({
+                data: {
+                    jobId:jobId,
+                    modelId : modelId,
+                    clientId : clientId,
+                    contractSteps: steps,  // Ensuring proper Prisma relation handling
+                    
+                },
+            }); 
+            return NextResponse.json({ message: "Contract created successfully", contract: res });
+        }else{
+            return NextResponse.json({message:"Contract already exists"},{status:400})
+        }
+
+        
     } catch (error) {
         console.error("Error creating contract:", error);
         return NextResponse.json({ error: "Server error" }, { status: 500 });

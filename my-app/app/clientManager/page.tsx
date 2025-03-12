@@ -2,6 +2,7 @@
 import { useState } from "react"
 import ContractStatus from "../UIComponents/ClientManagerComponents/contractStatus"
 import JobPostings from "../UIComponents/ClientManagerComponents/jobPostings"
+import InvitedModel from "../UIComponents/ClientManagerComponents/invitedModels"
 
 
 const views = [
@@ -21,7 +22,7 @@ export function RenderViewContent({view}){
         return <JobPostings/>
         
     case 'Invited Models':
-        return (<div>Invited Models</div>)
+        return <InvitedModel/>
 
     case 'Customer Support':
         return (<div>Customer Support</div>)

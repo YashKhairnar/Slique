@@ -36,7 +36,7 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
       const fetchJobs = async () => {
         setLoading(true);
         try {
-          const response = await fetch(`/api/getJobs?clientId=${clientId}`);
+          const response = await fetch(`/api/getClientJobs?clientId=${clientId}`);
           if (!response.ok) throw new Error("Failed to fetch jobs");
           const data = await response.json();
           setJobs(data);
@@ -60,7 +60,7 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
 
   const sendInvite = async () => {
     try {
-      await fetch("/api/sendInvite", {
+      await fetch("/api/Invites", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ selectedJobs, modelId }),

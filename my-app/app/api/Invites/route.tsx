@@ -44,3 +44,30 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 })
     }
 }
+
+
+
+// to fetch invites
+export async function GET(req:NextRequest){
+    const params = req.nextUrl.searchParams
+    const clientId = params.get('clientId')
+
+    try{
+        const invites = await prisma.invitation.findMany({
+            where:{
+                clientId :clientId
+            },
+            include:{
+                client:true,
+                model:true,
+                job:true
+            }
+        })
+
+        if(invites){
+            return NextResponse.json({invites:invites},{status:200})
+        }
+    }catch(error){
+        return NextResponse.json({message:"Could not fetch invites"}, {status:404})
+    }
+}

@@ -2,7 +2,7 @@
 import { Input } from "@heroui/input";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
-
+import {useRouter} from 'next/navigation'
 
 export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...props }) => {
 
@@ -36,6 +36,8 @@ export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...pro
 };
 
 const ContractCard = ({ contract }) => {
+  const router = useRouter()
+
   return (
     <div className="flex items-center justify-between bg-white shadow-md rounded-lg p-4 border border-gray-200 w-full h-[200px] m-1">
      
@@ -66,7 +68,10 @@ const ContractCard = ({ contract }) => {
 
       {/* Right - Action Buttons */}
       <div className="flex space-x-3">
-        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100">See contract</button>
+        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100"
+                onClick={()=>{
+                              router.push(`/viewContract?id=${contract.id}`)}
+                              }>See contract</button>
         <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100">Rehire</button>
       </div>
 
