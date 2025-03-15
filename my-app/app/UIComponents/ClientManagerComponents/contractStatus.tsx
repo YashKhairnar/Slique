@@ -71,8 +71,7 @@ const ContractCard = ({ contract }) => {
         <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100"
                 onClick={()=>{
                               router.push(`/viewContract?id=${contract.id}`)}
-                              }>See contract</button>
-        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100">Rehire</button>
+                              }>View contract</button>
       </div>
 
     </div>

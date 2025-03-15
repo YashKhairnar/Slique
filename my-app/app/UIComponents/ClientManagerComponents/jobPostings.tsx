@@ -115,12 +115,109 @@ const defaultContractSteps = [
     }
   ]
   
-
+  //the pop up when add step button is clicked
+  const AddStepModal = ({ isOpen, onClose, onAddStep }) => {
+    const [step, setStep] = useState('');
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [status, setStatus] = useState('pending');
+    const [contentType, setContentType] = useState('text');
+    const [included, setIncluded] = useState(true);
+  
+    const handleAddStep = () => {
+      const newStep = {
+        step: parseInt(step),
+        title,
+        description,
+        status,
+        contentType,
+        content: '',
+        included,
+      };
+      onAddStep(newStep);
+      onClose();
+    };
+  
+    if (!isOpen) return null;
+  
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+        <div className="bg-white p-6 rounded-lg shadow-lg w-96">
+          <h2 className="text-2xl font-semibold mb-4">Add New Step</h2>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700">Step</label>
+            <input
+              type="number"
+              value={step}
+              onChange={(e) => setStep(e.target.value)}
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700">Title</label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700">Description</label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+            ></textarea>
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700">Content Type</label>
+            <select
+              value={contentType}
+              onChange={(e) => setContentType(e.target.value)}
+              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+            >
+              <option value="text">Text</option>
+              <option value="file">File</option>
+              <option value="checkbox">Checkbox</option>
+              <option value="form">Form</option>
+              <option value="signature">Signature</option>
+            </select>
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700">Included</label>
+            <input
+              type="checkbox"
+              checked={included}
+              onChange={(e) => setIncluded(e.target.checked)}
+              className="mt-1"
+            />
+          </div>
+          <div className="flex justify-end">
+            <button
+              onClick={onClose}
+              className="mr-2 px-4 py-2 bg-gray-300 text-gray-700 rounded-md"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleAddStep}
+              className="px-4 py-2 bg-blue-500 text-white rounded-md"
+            >
+              Add Step
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+  
 // Show different processes based on the step
 export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps,setContractSteps}) {
     const [modalData, setModalData] = useState();
     const [adminMode, setAdminMode] = useState(false);
     const [tempContractSteps, applySteps] = useState(contractSteps)
+    const [isAddStepModalOpen, setAddStepModalOpen] = useState(false);
 
     //this useeffect is only for the job applicants milestone
     useEffect(() => {
@@ -143,7 +240,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         console.log("selected",selectedApplicants)
         console.log("applicants",applicants)
         console.log("confirmed",confirmedApplicants)
-    },[applicants,selectedApplicants,confirmedApplicants])
+        console.log("contractsteps",contractSteps)
+    },[applicants,selectedApplicants,confirmedApplicants,contractSteps])
 
     //toggle selection
     function toggleSelection(applicant) {
@@ -179,6 +277,27 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         }
     };
     
+
+    //delete step
+    function deleteStep(index){
+        const filteredSteps = tempContractSteps.filter(s=>s.step!==index)
+        applySteps(filteredSteps)  
+    }
+
+    // add new step
+    function addStep(step) {
+        applySteps([...tempContractSteps, step]);
+    }
+
+    //save contract
+    const saveContract= async()=>{
+        setContractSteps(tempContractSteps)
+        // const res = await fetch('/api/contract',{
+        //     method:"POST",
+        //     headers : {"application/json"},
+        //     body : JSON.stringify({obj})
+        // })
+    }
 
     switch (id) {
         case 1: // Show job listings
@@ -427,9 +546,9 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
 
                         {contractSteps.length > 0 ? (
                             <TableBody>
-                                {contractSteps.map((step, index) => 
+                                {contractSteps.map((step) => 
                                  step.included && (
-                                    <TableRow key={index}>
+                                    <TableRow key={step.steps}>
                                         <TableCell>{step.step}</TableCell>
                                         <TableCell>{step.title}</TableCell>
                                         <TableCell>{step.description}</TableCell>
@@ -470,7 +589,9 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                         </TableCell>
                                         <TableCell>{step.included ? "Yes":"No"}</TableCell>
                                         <TableCell>
-                                            <MdDeleteOutline />
+                                            <button  onClick={()=>deleteStep(step.step)}>
+                                                remove
+                                            </button>
                                         </TableCell>
                                     </TableRow>
                                 ))}
@@ -484,11 +605,24 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
 
                 {/* add step button  */}
                 {adminMode && (
+                    <>
                     <div className="m-4 flex justify-between mx-auto w-full">
-                        <button className="rounded-md p-2 text-md font-bold bg-blue-500 text-white" >+ Add step</button>
-                        <button className="rounded-md p-2 text-md font-bold bg-green-500 text-white">Save Contract</button>
+                        <button  
+                            onClick={()=>setAddStepModalOpen(true)}
+                            className="rounded-md p-2 text-md font-bold bg-blue-500 text-white" >
+                            + Add step
+                        </button>
+                        <button onClick={()=>saveContract()}
+                                    className="rounded-md p-2 text-md font-bold bg-green-500 text-white">
+                                    Save Contract
+                        </button>
                     </div>
-                    
+                    <AddStepModal
+                        isOpen={isAddStepModalOpen}
+                        onClose={() => setAddStepModalOpen(false)}
+                        onAddStep={addStep}
+                    />
+                </>
                 )}
 
 
