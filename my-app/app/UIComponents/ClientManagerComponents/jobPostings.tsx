@@ -213,12 +213,12 @@ const defaultContractSteps = [
   };
   
 // Show different processes based on the step
-export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps,setContractSteps}) {
-    const [modalData, setModalData] = useState();
+export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites, setAcceptedInvites}) {
+    const [modalData, setModalData] = useState({type:"",obj:""});
     const [adminMode, setAdminMode] = useState(false);
     const [tempContractSteps, applySteps] = useState(contractSteps)
     const [isAddStepModalOpen, setAddStepModalOpen] = useState(false);
-
+    
     //this useeffect is only for the job applicants milestone
     useEffect(() => {
         if (id === 2 && jobId) {
@@ -241,6 +241,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         console.log("applicants",applicants)
         console.log("confirmed",confirmedApplicants)
         console.log("contractsteps",contractSteps)
+        console.log("modalData",modalData)
     },[applicants,selectedApplicants,confirmedApplicants,contractSteps])
 
     //toggle selection
@@ -255,7 +256,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
     //toggle chat modal
     function OpenModel(applicant){
         setIsOpen(true); //open the modal first
-        setModalData(applicant);
+        setModalData({Type:"applicant",obj:applicant});
     }
 
     const createContract = async (applicantId,jobId) => {
@@ -336,6 +337,39 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                             className="font-bold text-blue-500"
                                         >
                                             {job.applicants.length}
+                                        </button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+
+                    <div className="flex justify-between p-4">
+                        <h1 className="text-lg font-semibold">List of Accepted Invitations</h1>
+                    </div>
+
+                    <Table aria-label="Accepted Invites Table" >
+                        <TableHeader>
+                            <TableColumn>MODEL</TableColumn>
+                            <TableColumn>TITLE</TableColumn>
+                            <TableColumn>JOb ID</TableColumn>
+                            <TableColumn>STATUS</TableColumn>
+                            <TableColumn>START A CONTRACT</TableColumn>
+                        </TableHeader>
+
+                        <TableBody>
+                            {acceptedInvites.map((inv,index) => (
+                                <TableRow key={index}>
+                                    <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
+                                    <TableCell>{inv.job.title}</TableCell>
+                                    <TableCell>{inv.job.id}</TableCell>
+                                    <TableCell>{inv.status}</TableCell>
+                                    <TableCell>
+                                        <button className="bg-green-100"
+                                                onClick={()=>{
+                                                    setModalData({type:"invite",obj:inv})  //setting modal data as invite
+                                                    setStep(4)}}>
+                                            Start
                                         </button>
                                     </TableCell>
                                 </TableRow>
@@ -499,10 +533,13 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                     )}
                 </div>
             );
-
+            
         case 4: //for contract process
             return (
+            
             <div>
+                {modalData.type==='applicant' && 
+                <>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
                     <h2 className="text-italic">Job ID : {jobId}</h2>
@@ -517,6 +554,28 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                     <p><span className="font-medium text-gray-800">Gender:</span> Female</p>
                   </div>
                 </div>
+                </>
+                }
+
+                {modalData.type==='invite' && 
+                <>
+                <div className="flex  flex-col justify-between p-4">
+                    <h1 className="text-lg font-semibold">Contract Process</h1>
+                    <h2 className="text-italic">Job ID : {modalData.obj.jobId}</h2>
+                </div>
+
+                {/* applicant card  */}
+                <div className="shadow-lg rounded-xl p-6 w-full bg-violet-100">
+                  <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
+                  <div className="text-gray-600 flex justify-evenly items-center ">
+                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.model.basicInfo.firstname}</p>
+                    <p><span className="font-medium text-gray-800">Age:</span> 100</p>
+                    <p><span className="font-medium text-gray-800">Gender:</span> Female</p>
+                  </div>
+                </div>
+                </>
+                }
+
 
                 <div className="flex flex-col p-6 justify-start items-center">
                     <div className="flex justify-between w-full">
@@ -532,7 +591,9 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         </div>
                     )}
                 </div>
+                
 
+               
                 {/* progress table  */}
                 {adminMode===false ? (
                 <Table aria-label="Contract steps table">
@@ -546,9 +607,9 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
 
                         {contractSteps.length > 0 ? (
                             <TableBody>
-                                {contractSteps.map((step) => 
+                                {contractSteps.map((step,index) => 
                                  step.included && (
-                                    <TableRow key={step.steps}>
+                                    <TableRow key={index}>
                                         <TableCell>{step.step}</TableCell>
                                         <TableCell>{step.title}</TableCell>
                                         <TableCell>{step.description}</TableCell>
@@ -630,7 +691,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
                             onClick={() => setStep((prev) => prev - 1)}>Previous</button>
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => createContract(modalData.userId,jobId)}>Create Contract</button>
+                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.userId,jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
                     </div>
             </div>
             );
@@ -655,6 +716,7 @@ export default function JobPostings() {
     const [confirmedApplicants, ConfirmApplicants] = useState([])
     const [isOpen, setIsOpen] = useState(false)
     const [contractSteps, setContractSteps] = useState(defaultContractSteps)
+    const [acceptedInvites, setAcceptedInvites] = useState([]) 
 
     useEffect(() => {
         if (!clientId) return;
@@ -671,6 +733,26 @@ export default function JobPostings() {
 
         getJobs();
     }, [clientId]);
+
+
+    useEffect(()=>{
+        if(!clientId) return;
+
+        const getAcceptedInvites = async()=>{
+            try{
+                const res = await fetch(`/api/InviteAction?id=${clientId}`)
+                const body = await res.json()
+                const invites = body.invites
+                console.log(invites)
+                setAcceptedInvites(invites)
+            } catch (error) {
+                console.error("Error fetching invites:", error);
+            }
+        }
+
+        getAcceptedInvites()
+    },[clientId])
+
 
     return (
         <div className="p-6">
@@ -704,6 +786,8 @@ export default function JobPostings() {
                 confirmApplicants={ConfirmApplicants}
                 contractSteps = {contractSteps}
                 setContractSteps = {setContractSteps}
+                acceptedInvites = {acceptedInvites}
+                setAcceptedInvites = { setAcceptedInvites}
             />
 
         </div>

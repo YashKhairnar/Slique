@@ -69,7 +69,7 @@ const ContractCard = ({ contract }) => {
       <div className="flex space-x-3">
         <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100"
                 onClick={()=>{
-                              router.push(`/viewContract?id=${contract.id}`)}
+                              router.push(`/viewModelContract?id=${contract.id}`)}
                               }>See contract</button>
       </div>
     </div>

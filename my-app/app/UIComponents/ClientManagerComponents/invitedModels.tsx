@@ -1,7 +1,6 @@
 'use client'
-import { useEffect,useState } from "react"
+import { useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
-
 import React from 'react';
 import Link from 'next/link';
 
@@ -72,40 +71,48 @@ const InvitationCard = ({ invitation }) => {
               Job Details
             </button>
           </Link>
+
+          {status === 'Accepted' && (
+          <div >
+            <button className="w-full py-2 px-4 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 transition-colors">
+              Start Contract
+            </button>
+          </div>
+        )}
         </div>
+
       </div>
     </div>
   );
 };
 
-
 export default function InvitedModel(){
-    const [invites,setInvites] = useState([])
-    const {data:session} = useSession()
-    const clientId = session?.user?.id
+    const [invites, setInvites] = useState([]);
+    const { data: session } = useSession();
+    const clientId = session?.user?.id;
 
-    useEffect(()=>{
-        const getInvites = async()=>{
-            const res = await fetch(`/api/Invites?clientId=${clientId}`)
-            const body= await res.json()
-            const invites = body['invites']
+    useEffect(() => {
+        const getInvites = async () => {
+            const res = await fetch(`/api/Invites?clientId=${clientId}`);
+            const body = await res.json();
+            const invites = body['invites'];
             setInvites(invites);
-        }
+        };
         getInvites();
-    },[clientId])
+    }, [clientId]);
 
-    return(
+    return (
         <div className="mt-2">
             <div className="flex justify-between p-4">
                 <h1 className="text-2xl font-semibold">Invited Models</h1>
             </div>
 
             {/* table of invites  */}
-            {invites.map((invite,index)=>(
+            {invites.map((invite, index) => (
                 <div key={index}>
-                    <InvitationCard invitation={invite}/>
+                    <InvitationCard invitation={invite} />
                 </div>
             ))}
         </div>
-    )
+    );
 }
