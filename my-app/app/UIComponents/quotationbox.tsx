@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format } from 'date-fns';
 import "../styles/sliderStyles.css";
+import fetchJobDescription from "./fetchJobDescription";  // Adjust path if needed
+
 import { FaCalendarAlt } from 'react-icons/fa'; // Import calendar icon
 import CustomDatePicker from '../UIComponents/CalendarSelect'; // Make sure the correct path is provided
 import QuotationSum from './QuotationSum';
@@ -10,7 +12,33 @@ import QuotationSum from './QuotationSum';
 const ShootingForm = () => {
   const [showShootingForm, setShowShootingForm] = useState(false);
   const [selectedDate, setSelectedDate] = useState('');
-  const [showCustomDatePicker, setShowCustomDatePicker] = useState(false);
+  const [showCustomDatePicker, setShowCustomDatePicker] = useState(false)
+  const [aiResponses, setAiResponses] = useState("");
+  const [jobTitle, setJobTitle] = useState(""); // User input
+  const [aiResponse, setAiResponse] = useState(""); // AI-generated response
+  const [loading, setLoading] = useState(false); // Loading state
+
+  const handleGenerateDescription = async () => {
+    if (!jobTitle.trim()) return; // Prevent empty input
+    setLoading(true);
+    const response = await fetchJobDescription(jobTitle);
+    setAiResponse(response);
+    setLoading(false);
+};
+
+
+
+  const handleAICompletion = async (key, userInput) => {
+    if (!userInput.trim()) return; // Prevent empty requests
+  
+    try {
+      const generatedText = await fetchJobDescription(userInput);
+      setAiResponses(prev => ({ ...prev, [key]: generatedText }));
+    } catch (error) {
+      console.error("Falcon API Error:", error);
+    }
+  };
+  
 
   const questions = [
     {
@@ -143,10 +171,12 @@ const ShootingForm = () => {
   // State management
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({});
+  const [answeredQuestions, setAnsweredQuestions] = useState([]);
+
   const [isValid, setIsValid] = useState(false);
   const [showError, setShowError] = useState(false);
   const [submissionError, setSubmissionError] = useState(null); // New state for submission errors
-
+  console.log((formData))
   // Validate current step
   useEffect(() => {
     const currentQuestion = questions[currentStep];
@@ -156,6 +186,17 @@ const ShootingForm = () => {
     setIsValid(!!value);
   }, [currentStep, formData]);
 
+
+  useEffect(() => {
+    const answered = questions
+      .filter(q => formData[q.key] !== undefined && formData[q.key] !== '')
+      .map(q => ({
+        key: q.key,
+        question: q.question,
+        answer: formData[q.key]
+      }));
+    setAnsweredQuestions(answered);
+  }, [formData]);
   // Handle form submission
   const handleSubmit = async () => {
     try {
@@ -287,18 +328,56 @@ const ShootingForm = () => {
           />
         );
 
-      case "textarea":
-        return (
-          <textarea
-            value={formData[question.key] || ''}
-            onChange={(e) => setFormData({
-              ...formData,
-              [question.key]: e.target.value
-            })}
-            className="w-full p-3 border-2 rounded-lg focus:border-blue-500 outline-none"
-            rows={4}
-          />
-        );
+        case "textarea":
+  return (
+   <div className="relative">
+      <textarea
+        value={formData[question.key] || ''}
+        onChange={(e) => setFormData({
+          ...formData,
+          [question.key]: e.target.value
+        })}
+        className="w-full p-3 border-2 rounded-lg focus:border-blue-500 outline-none"
+        rows={4}
+      />
+
+      {/* Generate AI Suggestion Button */}
+      
+
+<button
+  onClick={async () => {
+    setLoading((prev) => ({ ...prev, [question.key]: true }));
+    // Pass the answeredQuestions array from the frontend form to the API call.
+    const generatedText = await fetchJobDescription(
+      question, 
+      formData[question.key] || '', 
+      answeredQuestions
+    );
+    setAiResponses((prev) => ({ ...prev, [question.key]: generatedText }));
+    setLoading((prev) => ({ ...prev, [question.key]: false }));
+  }}
+  className="mt-2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-all"
+  disabled={loading[question.key]}
+>
+  {loading[question.key] ? "Generating..." : "Generate with AI"}
+</button>
+
+
+
+      {/* Display AI-generated suggestion below */}
+      {aiResponses[question.key] && (
+        <p className="mt-2 text-sm text-gray-600 bg-gray-100 p-2 rounded">
+          <strong>AI Suggestion:</strong> {aiResponses[question.key]}
+        </p>
+      )}
+    </div>
+
+
+  );
+
+        
+        
+       
 
       case "text":
         return (

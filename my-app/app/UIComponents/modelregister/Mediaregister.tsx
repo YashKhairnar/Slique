@@ -14,6 +14,18 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const [videoURLs, setVideoURLs] = useState([""]);
   const [isUploading, setIsUploading] = useState(false);
 
+
+
+  useEffect(() => {
+    return () => {
+      videos.forEach(video => {
+        if (typeof video === 'string') {
+          URL.revokeObjectURL(video);
+        }
+      });
+    };
+  }, [videos]);
+  
   // Cleanup URLs when component unmounts
   useEffect(() => {
     return () => {

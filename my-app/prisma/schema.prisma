@@ -79,6 +79,7 @@ model Model {
   jobsLiked LikeJob[]
   Job       Job?      @relation(fields: [jobId], references: [id])
   jobId     String?
+  User      User      @relation(fields: [userId], references: [id])
 }
 
 model Client {
@@ -98,6 +99,7 @@ model Client {
 
   likedModels Like[]
   Job         Job[]
+  User        User   @relation(fields: [userId], references: [id])
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model

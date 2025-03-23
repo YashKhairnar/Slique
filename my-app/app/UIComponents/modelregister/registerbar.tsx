@@ -17,93 +17,110 @@ export default function Sidebar() {
   const [basicInfo, setBasicInfo] = useState({});
   const [agencyInfo, setAgencyInfo] = useState({});
   const [modelInfo, setModelInfo] = useState({});
-  const [pricingPageInfo, setPricingPageInfo] = useState({});  // This will hold the pricing info
+  const [pricingPageInfo, setPricingPageInfo] = useState({});
   const [mediaInfo, setMediaInfo] = useState({});
   const [workInfo, setWorkInfo] = useState({});
   const [eduInfo, setEduInfo] = useState({});
   const [skillsInfo, setSkillsInfo] = useState({});
 
-  const router = useRouter()
+  const router = useRouter();
 
   // Handle form submission
   const handleSubmit = async () => {
     try {
-        // Create FormData for file upload
-        const formData = new FormData();
-        
-        // Add main image if it exists
-        if (mediaInfo.mainImage instanceof File) {
-            formData.append('mainImage', mediaInfo.mainImage);
-        }
+      const formData = new FormData();
+      
+      console.log("Submitting form...");
+      console.log("Media Info:", mediaInfo);
 
-        // Add detailed images if they exist
-        if (mediaInfo.detailedImages && mediaInfo.detailedImages.length > 0) {
-            mediaInfo.detailedImages.forEach((image: File) => {
-                if (image instanceof File) {
-                    formData.append('detailedImages', image);
-                }
-            });
-        }
+      // Add main image
+      if (mediaInfo.mainImage instanceof File) {
+        formData.append('mainImage', mediaInfo.mainImage);
+      } else {
+        console.warn("Main image is missing or not a file.");
+      }
 
-        // Add videos if they exist
-        if (mediaInfo.videos && mediaInfo.videos.length > 0) {
-            mediaInfo.videos.forEach((video: File) => {
-                if (video instanceof File) {
-                    formData.append('videos', video);
-                }
-            });
-        }
-
-        // First upload files to S3
-        
-        const uploadResponse = await fetch('/api/s3upload', {
-            method: 'POST',
-            body: formData,
+      // Add detailed images
+      if (Array.isArray(mediaInfo.detailedImages) && mediaInfo.detailedImages.length > 0) {
+        mediaInfo.detailedImages.forEach((image: File) => {
+          if (image instanceof File) {
+            formData.append('detailedImages', image);
+          } else {
+            console.error("Invalid detailed image:", image);
+          }
         });
+      }
 
-        if (!uploadResponse.ok) {
-            throw new Error('Failed to upload files');
-        }
-
-        const uploadResult = await uploadResponse.json();
-
-        // Prepare final data with S3 URLs
-        const finalData = {
-            basicInfo: basicInfo || {},
-            agencyInfo: agencyInfo || {},
-            modelInfo: modelInfo || {},
-            pricingInfo: pricingPageInfo || {},
-            mediaInfo: {
-                ...mediaInfo,
-                mainImage: uploadResult.urls.mainImage,
-                detailedImages: uploadResult.urls.detailedImages,
-                videos: uploadResult.urls.videos
-            },
-            workInfo: workInfo || {},
-            eduInfo: eduInfo || {},
-            skillInfo: skillsInfo || {},
-        };
-        // console.log(finalData)
-        // Submit the complete form data
-        const submitResponse = await fetch('/api/submitModel', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(finalData),
+      // Add videos
+      console.log("Videos:", mediaInfo.videos);
+      if (Array.isArray(mediaInfo.videos) && mediaInfo.videos.length > 0) {
+        mediaInfo.videos.forEach((video: File) => {
+          if (video instanceof File) {
+            formData.append('videos', video);
+          } else {
+            console.error("Invalid video file:", video);
+          }
         });
+      } else {
+        console.warn("No videos found.");
+      }
 
-        if (!submitResponse.ok) {
-            throw new Error('Failed to submit form');
-        }
+      // Debugging: Log FormData contents
+      console.log("FormData contents:");
+      for (const pair of formData.entries()) {
+        console.log(pair[0], pair[1]);
+      }
 
-        const result = await submitResponse.json();
-        console.log('New model created:', result);
-        router.push('/');
+      // Upload files to S3
+      const uploadResponse = await fetch('/api/s3upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!uploadResponse.ok) {
+        throw new Error('Failed to upload files');
+      }
+
+      const uploadResult = await uploadResponse.json();
+
+      // Prepare final data with S3 URLs
+      const finalData = {
+        basicInfo: basicInfo || {},
+        agencyInfo: agencyInfo || {},
+        modelInfo: modelInfo || {},
+        pricingInfo: pricingPageInfo || {},
+        mediaInfo: {
+          ...mediaInfo,
+          mainImage: uploadResult.urls.mainImage,
+          detailedImages: uploadResult.urls.detailedImages,
+          videos: uploadResult.urls.videos
+        },
+        workInfo: workInfo || {},
+        eduInfo: eduInfo || {},
+        skillInfo: skillsInfo || {},
+      };
+
+      console.log("Final data before submission:", finalData);
+
+      // Submit form data
+      const submitResponse = await fetch('/api/submitModel', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(finalData),
+      });
+
+      if (!submitResponse.ok) {
+        throw new Error('Failed to submit form');
+      }
+
+      const result = await submitResponse.json();
+      console.log('New model created:', result);
+      router.push('/');
 
     } catch (error) {
-        console.error('Error:', error);
-        // Handle error (show error message to user)
+      console.error('Error:', error);
     }
   };
 
@@ -125,7 +142,7 @@ export default function Sidebar() {
     { label: 'Basic Information & Contact Information', component: <BasicInfo onNext={handleNext} onPrevious={handlePrevious} setBasicInfo={setBasicInfo} /> },
     { label: 'Agency & Visa Information', component: <AgencyVisa onNext={handleNext} onPrevious={handlePrevious} setAgencyInfo={setAgencyInfo} /> },
     { label: 'Model Information', component: <ModelInfo onNext={handleNext} onPrevious={handlePrevious} setModelInfo={setModelInfo} /> },
-    { label: 'Pricing and Basic Questions', component: <PricingPage onNext={handleNext} onPrevious={handlePrevious} setPricingInfoPage={setPricingPageInfo} /> },  // Updated prop name here
+    { label: 'Pricing and Basic Questions', component: <PricingPage onNext={handleNext} onPrevious={handlePrevious} setPricingInfoPage={setPricingPageInfo} /> },
     { label: 'Media Registration', component: <Mediaregister onNext={handleNext} onPrevious={handlePrevious} setMediaData={setMediaInfo} /> },
     { label: 'Work History', component: <WorkHistory onNext={handleNext} onPrevious={handlePrevious} setExperienceData={setWorkInfo} /> },
     { label: 'Education', component: <EducationForm onNext={handleNext} onPrevious={handlePrevious} setEducationData={setEduInfo} /> },
