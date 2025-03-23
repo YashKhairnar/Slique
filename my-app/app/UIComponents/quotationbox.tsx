@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format } from 'date-fns';
 import "../styles/sliderStyles.css";
+<<<<<<< HEAD
 import fetchJobDescription from "./fetchJobDescription";  // Adjust path if needed
 
 import { FaCalendarAlt } from 'react-icons/fa'; // Import calendar icon
@@ -40,6 +41,10 @@ const ShootingForm = () => {
   };
   
 
+=======
+
+const ShootingForm = () => {
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   const questions = [
     {
       type: "text",
@@ -171,12 +176,19 @@ const ShootingForm = () => {
   // State management
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({});
+<<<<<<< HEAD
   const [answeredQuestions, setAnsweredQuestions] = useState([]);
 
   const [isValid, setIsValid] = useState(false);
   const [showError, setShowError] = useState(false);
   const [submissionError, setSubmissionError] = useState(null); // New state for submission errors
   console.log((formData))
+=======
+  const [isValid, setIsValid] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [submissionError, setSubmissionError] = useState(null); // New state for submission errors
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   // Validate current step
   useEffect(() => {
     const currentQuestion = questions[currentStep];
@@ -186,6 +198,7 @@ const ShootingForm = () => {
     setIsValid(!!value);
   }, [currentStep, formData]);
 
+<<<<<<< HEAD
 
   useEffect(() => {
     const answered = questions
@@ -197,6 +210,8 @@ const ShootingForm = () => {
       }));
     setAnsweredQuestions(answered);
   }, [formData]);
+=======
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   // Handle form submission
   const handleSubmit = async () => {
     try {
@@ -328,6 +343,7 @@ const ShootingForm = () => {
           />
         );
 
+<<<<<<< HEAD
         case "textarea":
   return (
    <div className="relative">
@@ -378,6 +394,20 @@ const ShootingForm = () => {
         
         
        
+=======
+      case "textarea":
+        return (
+          <textarea
+            value={formData[question.key] || ''}
+            onChange={(e) => setFormData({
+              ...formData,
+              [question.key]: e.target.value
+            })}
+            className="w-full p-3 border-2 rounded-lg focus:border-blue-500 outline-none"
+            rows={4}
+          />
+        );
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
       case "text":
         return (
@@ -475,8 +505,11 @@ const ShootingForm = () => {
       </AnimatePresence>
     </div>
   );
+<<<<<<< HEAD
   
 
+=======
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 };
 
 export default ShootingForm;

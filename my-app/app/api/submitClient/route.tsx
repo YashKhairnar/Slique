@@ -4,6 +4,21 @@ import { auth } from '@/app/auth';
 
 const prisma = new PrismaClient();
 
+<<<<<<< HEAD
+=======
+
+//get request 
+export async function GET() {
+  try {
+    const customerInfo = await prisma.client.findMany();
+    return NextResponse.json(customerInfo);
+  } catch (error) {
+    return NextResponse.json({ message: 'Failed to fetch customer info' }, { status: 500 });
+  }
+}
+
+//post request to create a client
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 export async function POST(request: NextRequest) {
   try {
     // Check authentication

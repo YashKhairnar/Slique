@@ -3,7 +3,11 @@ import { format } from 'date-fns';
 import { FaRegClock } from "react-icons/fa6";
 import { formatDistanceToNow } from 'date-fns';
 
+<<<<<<< HEAD
 export default function JobCard({ post }) {
+=======
+export default function JobCard({ post,userType }) {
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   return (
     <div className="w-4/5 mx-auto my-6">
       <div className="border rounded-lg shadow-lg bg-white overflow-hidden hover:shadow-2xl transition-shadow duration-300">
@@ -46,7 +50,11 @@ export default function JobCard({ post }) {
             query : {id : post.id}
           }}>
             <button className="px-6 py-2 rounded-lg bg-blue-500 text-white font-bold transition-all hover:bg-blue-600">
+<<<<<<< HEAD
               Register your interest
+=======
+              {userType=='model' ? "Register your interest" : "View details" }
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
             </button>
           </Link>
         </div>

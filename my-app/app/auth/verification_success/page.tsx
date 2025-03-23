@@ -8,7 +8,11 @@ import doneAnimation from '@/public/animations/successfully-done.json'
 export default function VerificationSuccess() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#f5f5f5] px-4">
+<<<<<<< HEAD
       <div className=" w-full max-w-md rounded-lg shadow-xl border border-gray-200 p-8 text-center">
+=======
+      <div className=" w-full h-full p-8 text-center">
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
         <Lottie
           animationData={doneAnimation} 
           loop={true} 

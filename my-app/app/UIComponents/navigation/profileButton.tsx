@@ -190,7 +190,11 @@ const UserProfilePopup = () => {
           {/* Menu Items */}
           <div className="py-1">
             <a
+<<<<<<< HEAD
               href="/profile"
+=======
+              href="/profile/client"
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
               className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
             >
               <svg

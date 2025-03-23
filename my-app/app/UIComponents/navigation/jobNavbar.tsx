@@ -2,6 +2,7 @@
 import { FaSearch } from "react-icons/fa";
 import { useState } from 'react';
 import { DatePicker } from "@heroui/date-picker";
+<<<<<<< HEAD
 import { useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { getUserType } from "@/app/actions/getUserType";
@@ -31,6 +32,15 @@ export default function JobNavBar() {
       fetchUserType();
     }, [session?.user?.id]);
   
+=======
+import { useRouter } from "next/navigation";
+
+export default function JobNavBar({userType}) {
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
+  const router = useRouter()
+  
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
   const categories = [
     "Film Makers",

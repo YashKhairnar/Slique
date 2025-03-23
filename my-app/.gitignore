@@ -40,4 +40,11 @@ yarn-error.log*
 next-env.d.ts
 
 
+<<<<<<< HEAD
 .vscode
+=======
+.vscode
+
+
+my-app/gluck-s3-user_accessKeys.csv
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8

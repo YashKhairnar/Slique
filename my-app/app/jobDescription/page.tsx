@@ -5,6 +5,11 @@ import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucid
 import { useState, useEffect } from 'react'; // React hooks import
 import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date formatting
 import { useSearchParams } from 'next/navigation'; // Hook for accessing search params
+<<<<<<< HEAD
+=======
+import { getUserType } from '../actions/getUserType';
+import { useSession } from 'next-auth/react';
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
 const JobDescription = () => {
   const searchParams = useSearchParams();
@@ -13,6 +18,12 @@ const JobDescription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
   const [message, setMessage] = useState(''); // State for the message
   const [isLiked, setLiked] = useState()
+<<<<<<< HEAD
+=======
+  const [userType, setType] = useState("")
+  const {data:session} = useSession()
+  const userId = session?.user?.id
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
   // Fetch job details using API
   useEffect(() => {
@@ -33,8 +44,28 @@ const JobDescription = () => {
     if (jobId) {
       fetchJobDetails();
     }
+<<<<<<< HEAD
   }, [jobId]);
 
+=======
+
+  }, [jobId]);
+
+  useEffect(() => {
+    async function fetchUserType() {
+      if (userId) {
+        try {
+          const result = await getUserType(userId);
+          setType(result?.type?.toLowerCase() || "");
+        } catch (error) {
+          console.error("Error fetching user type:", error);
+        }
+      }
+    }
+    fetchUserType();
+  }, [userId]);
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
   const likeJob = async () => {
     const method = isLiked ? 'DELETE' : 'POST';
@@ -131,12 +162,20 @@ const JobDescription = () => {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+<<<<<<< HEAD
                 {/* More Options Button */}
                 <button className="p-2 rounded-full hover:bg-gray-200">
                   <MoreHorizontal className="w-5 h-5" />
                 </button>
                 {/* Apply Button */}
                 <button 
+=======
+
+              {/* Apply Button */}
+              {userType==='model' && (
+                <div>
+                  <button 
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
                   className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
                   onClick={handleApplyClick}
                 >
@@ -149,10 +188,15 @@ const JobDescription = () => {
                 >
                   <Heart  fill={`${isLiked ? 'red' : 'none'}`} className={`w-5 h-5 ${isLiked ? 'text-red-500' : 'text-black'}`}/>
                 </button>
+<<<<<<< HEAD
                 {/* Share Button */}
                 <button className="p-2 rounded-full hover:bg-gray-200">
                   <Share2 className="w-5 h-5" />
                 </button>
+=======
+                </div>
+              )}
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
               </div>
             </div>
           </div>

@@ -1,6 +1,9 @@
 import { PrismaClient } from '@prisma/client';
 import { auth } from '@/app/auth';
+<<<<<<< HEAD
 import { select } from '@nextui-org/theme';
+=======
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
 const prisma = new PrismaClient();
 

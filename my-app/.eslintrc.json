@@ -1,3 +1,10 @@
 {
+<<<<<<< HEAD
   "extends": ["next/core-web-vitals", "next/typescript"]
+=======
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "rules":{
+    "@typescript-eslint/no-require-imports":"off"
+  }
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 }

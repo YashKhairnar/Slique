@@ -221,4 +221,8 @@ const CustomerRegistration = () => {
   );
 };
 
+<<<<<<< HEAD
 export default CustomerRegistration;
+=======
+export default CustomerRegistration;
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8

@@ -14,6 +14,7 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const [videoURLs, setVideoURLs] = useState([""]);
   const [isUploading, setIsUploading] = useState(false);
 
+<<<<<<< HEAD
 
 
   useEffect(() => {
@@ -26,6 +27,8 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     };
   }, [videos]);
   
+=======
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   // Cleanup URLs when component unmounts
   useEffect(() => {
     return () => {
@@ -34,6 +37,11 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     };
   }, [mainImagePreview, detailedImagePreviews]);
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   const handleMainImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -43,6 +51,11 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   const handleDetailedImageUpload = (event) => {
     const files = Array.from(event.target.files);
     if (files.length > 0) {
@@ -52,6 +65,11 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   const handleVideoUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -60,6 +78,10 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   const handleAddURLField = () => {
     if (videoURLs.length < 3) {
       setVideoURLs(prev => [...prev, ""]);
@@ -79,6 +101,10 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+<<<<<<< HEAD
+=======
+  
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   const handleSave = async () => {
     setIsUploading(true);
     try {
@@ -112,12 +138,12 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
         mainImageMode,
         detailedImageMode,
         videoMode,
-        mainImage: mainImageMode !== 'direct' ? videoURLs[0] : mainImage, // First URL is main image
+        mainImage: mainImageMode !== 'direct' ? urls[0] : mainImage, // First URL is main image
         detailedImages: detailedImageMode !== 'direct' 
-          ? videoURLs.slice(1, detailedImages.length + 1) 
+          ? urls.slice(1, detailedImages.length + 1) 
           : detailedImages,
         videos: videoMode !== 'direct'
-          ? videoURLs.slice(detailedImages.length + 1)
+          ? urls.slice(detailedImages.length + 1)
           : videos,
       };
 
@@ -187,6 +213,10 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
 
       {/* Main Image Registration */}
       <div className="mb-6">
+<<<<<<< HEAD
+=======
+        
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
         <h2 className="font-semibold mb-2">Main Image Registration (Required)</h2>
         <span className="text-sm text-gray-600">{mainImage ? "1/1" : "0/1"}</span>
         <ToggleSwitch mode={mainImageMode} setMode={setMainImageMode} />
@@ -347,4 +377,8 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   );
 };
 
+<<<<<<< HEAD
 export default MediaRegistration;
+=======
+export default MediaRegistration;
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8

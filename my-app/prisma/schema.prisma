@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+=======
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 generator client {
   provider = "prisma-client-js"
 }
@@ -7,6 +13,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+<<<<<<< HEAD
+=======
+// 1. User Model
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 model User {
   id    String  @id @default(cuid())
   type  String? // can be model or client
@@ -16,7 +26,10 @@ model User {
   image     String? // Profile picture URL
   password  String? // Hashed password (optional for OAuth)
   accounts  Account[] // Relation to OAuth accounts
+<<<<<<< HEAD
   sessions  Session[] // Relation to user sessions
+=======
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
@@ -28,6 +41,7 @@ model User {
 
   Model  Model[]
   Client Client[]
+<<<<<<< HEAD
 }
 
 model Account {
@@ -44,10 +58,37 @@ model Account {
   id_token          String?
   session_state     String?
   user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+=======
+
+  conversationsA Conversation[] @relation("userA")
+  conversationsB Conversation[] @relation("userB")
+
+  sentMessages     Message[] @relation("sender")
+  receivedMessages Message[] @relation("receiver")
+}
+
+// 2. Account Model (for OAuth)
+model Account {
+  id                String  @id @default(cuid())
+  userId            String // Foreign key to User
+  type              String // OAuth type ("oauth", "email", etc.)
+  provider          String // Provider name ("google", "github", etc.)
+  providerAccountId String // User ID from provider
+  refresh_token     String? @db.Text // OAuth refresh token
+  access_token      String? @db.Text // OAuth access token
+  expires_at        Int? // Token expiration timestamp
+  token_type        String? // Token type (e.g., "Bearer")
+  scope             String? // OAuth scopes
+  id_token          String? @db.Text // JWT ID token
+  session_state     String? // Session state
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
   @@unique([provider, providerAccountId])
 }
 
+<<<<<<< HEAD
 model Session {
   id           String   @id @default(cuid())
   sessionToken String   @unique
@@ -87,6 +128,34 @@ model Client {
   createdAt                       DateTime @default(now())
   updatedAt                       DateTime @updatedAt
   email                           String   @unique
+=======
+// 5. Model Model
+model Model {
+  userId        String       @id
+  user          User         @relation(fields: [userId], references: [id])
+  basicInfo     Json
+  agencyInfo    Json
+  modelInfo     Json
+  pricingInfo   Json
+  mediaInfo     Json
+  workInfo      Json
+  eduInfo       Json
+  skillInfo     Json
+  likedBy       Like[]
+  jobsLiked     LikeJob[]
+  JobApplied    Job[]
+  Contracts     Contract[]
+  JobInvitation Invitation[]
+}
+
+// 6. Client Model
+model Client {
+  userId                          String       @id @unique
+  user                            User         @relation(fields: [userId], references: [id])
+  createdAt                       DateTime     @default(now())
+  updatedAt                       DateTime     @updatedAt
+  email                           String       @unique
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   country                         String
   companyName                     String
   businessRegistrationNumber      String
@@ -96,10 +165,17 @@ model Client {
   companyWebsite                  String? // Optional
   instagram                       String? // Optional
   companyDescription              String? // Optional
+<<<<<<< HEAD
 
   likedModels Like[]
   Job         Job[]
   User        User   @relation(fields: [userId], references: [id])
+=======
+  likedModels                     Like[]
+  JobsCreated                     Job[]
+  Contracts                       Contract[]
+  JobInvitationSent               Invitation[]
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model
@@ -119,18 +195,29 @@ model LikeJob {
   jobId     String
   modelId   String
   createdAt DateTime @default(now())
+<<<<<<< HEAD
 
   Job   Job   @relation(fields: [jobId], references: [id])
   model Model @relation(fields: [modelId], references: [userId])
+=======
+  Job       Job      @relation(fields: [jobId], references: [id])
+  model     Model    @relation(fields: [modelId], references: [userId])
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
   @@unique([jobId, modelId])
 }
 
 // 8. Job Model
 model Job {
+<<<<<<< HEAD
   id                           String    @id @default(cuid())
   clientId                     String
   client                       Client    @relation(fields: [clientId], references: [userId])
+=======
+  id                           String       @id @default(cuid())
+  clientId                     String
+  client                       Client       @relation(fields: [clientId], references: [userId])
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   title                        String
   description                  String
   budget                       Int
@@ -144,10 +231,71 @@ model Job {
   contentType                  String
   shootingType                 String
   modelsRequired               Int
+<<<<<<< HEAD
   scope                        String
   gender                       String
   exposure                     String
   additionalInfo               String
   createdAt                    DateTime  @default(now())
   updatedAt                    DateTime  @updatedAt
+=======
+  scope                        String // domestic OR international
+  gender                       String
+  exposure                     String
+  additionalInfo               String
+  createdAt                    DateTime     @default(now())
+  updatedAt                    DateTime     @updatedAt
+  Contract                     Contract[]
+  InvitesSent                  Invitation[]
+}
+
+model Invitation {
+  id       String @id @default(cuid())
+  jobId    String
+  clientId String
+  modelId  String
+  status   String @default("Pending") //accepted, decline, pending
+  client   Client @relation(fields: [clientId], references: [userId])
+  model    Model  @relation(fields: [modelId], references: [userId])
+  job      Job    @relation(fields: [jobId], references: [id])
+}
+
+model Contract {
+  id            String @id @default(cuid())
+  jobId         String
+  clientId      String
+  modelId       String
+  contractSteps Json
+  client        Client @relation(fields: [clientId], references: [userId])
+  model         Model  @relation(fields: [modelId], references: [userId])
+  job           Job    @relation(fields: [jobId], references: [id])
+}
+
+model Message {
+  message_id     String       @id @default(cuid())
+  senderId       String
+  receiverId     String
+  content        String       @db.Text
+  conversationId String
+  createdAt      DateTime     @default(now())
+  read           Boolean      @default(false)
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  sender         User         @relation("sender", fields: [senderId], references: [id])
+  receiver       User         @relation("receiver", fields: [receiverId], references: [id])
+}
+
+model Conversation {
+  id       String    @id @default(cuid())
+  userAId  String
+  userBId  String
+  messages Message[]
+
+  userA User @relation("userA", fields: [userAId], references: [id])
+  userB User @relation("userB", fields: [userBId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userAId, userBId]) // Ensures no duplicate conversations between same users
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 }

@@ -7,18 +7,38 @@ import { useRouter } from "next/navigation";
 import NotificationPopup from "./notificationButton";
 import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
+=======
+import { socket } from "../../../socket";
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
 export default function Navbar() {
   const [userType, setUserType] = useState<string | null>(null);
   const { data: session } = useSession();
+<<<<<<< HEAD
   const router = useRouter();
+=======
+  const userId = session?.user?.id
+  const router = useRouter();
+
+  const [isConnected, setIsConnected] = useState(false);
+  const [transport, setTransport] = useState("N/A");
+
+  let [msgCount, setCount] = useState(0);
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   
   // Fetch user type when component mounts
   useEffect(() => {
     async function fetchUserType() {
+<<<<<<< HEAD
       if (session?.user?.id) {
         try {
           const result = await getUserType(session.user.id);
+=======
+      if (userId) {
+        try {
+          const result = await getUserType(userId);
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
           const type = result.type?.toLowerCase() || null;
           setUserType(type);
         } catch (error) {
@@ -28,8 +48,42 @@ export default function Navbar() {
     }
     
     fetchUserType();
+<<<<<<< HEAD
   }, [session?.user?.id]);
 
+=======
+
+    function onConnect() {
+      setIsConnected(true);
+      setTransport(socket.io.engine.transport.name);
+      socket.io.engine.on("upgrade", (transport) => {
+        setTransport(transport.name);
+      });
+    }
+  
+    function createNotificationDot() {
+      setCount((prevCount) => prevCount + 1); // Proper state update
+    }
+
+    if (socket.connected) {
+      onConnect();
+    }
+  
+    socket.on("receive-message", createNotificationDot); 
+  
+    // Cleanup function to remove event listener when component unmounts or dependency changes
+    return () => {
+      socket.off("receive-message", createNotificationDot);
+    };
+
+  }, [userId, socket]); // Added `socket` as a dependency
+
+
+  function clearNotifications(){
+    setCount(0)
+  }
+ 
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
   // Navigate to liked page based on user type
   const moveToLikedPage = () => {
     if (userType === 'model') {
@@ -49,7 +103,14 @@ export default function Navbar() {
           )}
           <Link href="/jobsPortal" className="text-sm">Casting Place</Link>
           <Link href="/" className="text-sm">Community</Link>
+<<<<<<< HEAD
           <Link href="/message" className="text-sm">Message</Link>
+=======
+          <div className="flex space-x-1 items-center">
+            <Link href="/message" className="text-sm" onClick={clearNotifications}>Message</Link>
+            {msgCount>0 && (<div className="p-1 rounded-full text-white bg-red-500"></div>)}
+          </div>
+>>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
         </div>
         
         {/* Login button if not authenticated and not on the login page */}
