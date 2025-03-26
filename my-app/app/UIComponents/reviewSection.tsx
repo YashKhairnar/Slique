@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { FaStar, FaUserCircle } from 'react-icons/fa';
 import { BsThreeDots } from 'react-icons/bs';
+import Image from 'next/image';
 
 // Sample review data (replace with your actual data)
 const REVIEWS = [
@@ -47,10 +48,11 @@ const ReviewCard = ({ review }: { review: typeof REVIEWS[0] }) => {
       <div className="flex justify-between items-start mb-4">
         <div className="flex gap-4">
           {review.userImage ? (
-            <img
+            <Image
               src={review.userImage}
               alt={review.user}
               className="w-12 h-12 rounded-full object-cover"
+              width={50}
             />
           ) : (
             <FaUserCircle className="w-12 h-12 text-gray-400" />
@@ -75,7 +77,7 @@ const ReviewCard = ({ review }: { review: typeof REVIEWS[0] }) => {
   );
 };
 
-const ReviewsSection = () => {
+const ReviewsSection = (reviews) => {
   const [sortBy, setSortBy] = useState('newest');
   const averageRating = REVIEWS.reduce((acc, review) => acc + review.rating, 0) / REVIEWS.length;
 
@@ -107,7 +109,7 @@ const ReviewsSection = () => {
 
       {/* Reviews Grid */}
       <div className="space-y-4">
-        {REVIEWS.map((review) => (
+        {reviews.map((review) => (
           <ReviewCard key={review.id} review={review} />
         ))}
       </div>

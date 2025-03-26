@@ -1,61 +1,74 @@
 'use client'
+
 import { FiDownload } from "react-icons/fi";
 import { useState } from 'react';
+import Image from "next/image";
 
 export default function ImageGallery({
-  name,
-  detailedImages, // Provide default empty array
-  mainImage
+  firstname,
+  lastname,
+  detailedImages = [], // Default to empty array
+  mainImage = []
 }) {
   const [imageError, setImageError] = useState<{ [key: string]: boolean }>({});
-  const SelectedMainImage = mainImage[0]
+  const SelectedMainImage = mainImage[0];
 
   // Fallback image URL
-  const fallbackImageUrl = "my-app/public/imgs/placeholder-image.jpg"
-  console.log(detailedImages)
+  const fallbackImageUrl = "my-app/public/imgs/placeholder-image.jpg";
 
   return (
     <div className="w-full p-4">
-      <div className='flex justify-between items-center mb-4'>
-        <h2 className='font-bold text-4xl p-2'>{name || 'Model'}</h2>
-        <div className="flex items-center space-x-1 px-2 py-1 text-sm border rounded-md text-black hover:bg-gray-100 cursor-pointer">
-          <FiDownload />
-          <button>Com-card</button>
-        </div>
+      {/* Header */}
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="font-bold text-3xl md:text-4xl">{firstname.toUpperCase()} {lastname.toUpperCase()}</h2>
+        <button className="flex items-center px-3 py-2 text-sm border rounded-md bg-gray-100 hover:bg-gray-200 transition">
+          <FiDownload className="mr-1" />
+          CompCard
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Large image on the left */}
-        <div className="col-span-1 row-span-2 relative  h-[500px] bg-gray-100 rounded-lg overflow-hidden">
-          <img
-            src={SelectedMainImage ? SelectedMainImage.url : fallbackImageUrl}
-            alt={`${SelectedMainImage.url}`}
-            className="object-cover"
+      {/* Image Gallery */}
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {/* Main Image */}
+        <div className="col-span-1 row-span-2 rounded-lg overflow-hidden">
+          <Image
+            src={imageError.main ? fallbackImageUrl : SelectedMainImage?.url || fallbackImageUrl}
+            alt="Main Image"
+            width={450}
+            height={800}
+            className="object-cover w-full h-auto rounded-lg"
+            onError={() => setImageError((prev) => ({ ...prev, main: true }))}
           />
         </div>
 
-        {/* Upper right grid */}
+        {/* Upper Right Grid (First 4 images) */}
         <div className="col-span-2 grid grid-cols-2 md:grid-cols-4 gap-4">
           {detailedImages.slice(0, 4).map((image, index) => (
-            <div key={`upper-${index}`} className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden">
-              <img
-                src={image? image.url : fallbackImageUrl}
-                alt={`Gallery image ${index + 1}`}
-                className="object-cover"
+            <div key={index} className="relative rounded-lg overflow-hidden">
+              <Image
+                src={imageError[index] ? fallbackImageUrl : image.url || fallbackImageUrl}
+                alt={`Gallery Image ${index + 1}`}
+                width={225}
+                height={400}
+                className="object-cover w-full h-auto rounded-lg"
+                onError={() => setImageError((prev) => ({ ...prev, [index]: true }))}
               />
             </div>
           ))}
         </div>
 
-        {/* Lower right grid */}
+        {/* Lower Right Grid (Next 3 images) */}
         <div className="col-span-2 grid grid-cols-3 gap-4">
           {detailedImages.slice(4, 7).map((image, index) => (
-            <div key={`lower-${index}`} className="relative aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden">
-              <img
-                src={image? image.url : fallbackImageUrl}
-                alt={`Gallery image ${index + 5}`}
-                className="object-cover"
+            <div key={index + 4} className="relative aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden">
+              <Image
+                src={imageError[index + 4] ? fallbackImageUrl : image.url || fallbackImageUrl}
+                alt={`Gallery Image ${index + 5}`}
+                className="object-cover w-full h-auto"
                 sizes="(max-width: 768px) 33vw, (max-width: 1200px) 20vw, 15vw"
+                width={500}
+                height={500}
+                onError={() => setImageError((prev) => ({ ...prev, [index + 4]: true }))}
               />
             </div>
           ))}
@@ -64,4 +77,3 @@ export default function ImageGallery({
     </div>
   );
 }
-

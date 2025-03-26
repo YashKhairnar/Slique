@@ -1,7 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { format } from 'date-fns';
-import Image from 'next/image';
+
 
 const NotificationPopup = () => {
   const [isOpen, setIsOpen] = useState(false);

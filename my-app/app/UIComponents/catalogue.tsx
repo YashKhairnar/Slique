@@ -1,4 +1,5 @@
 'use client'
+import Image from "next/image";
 import { useState } from "react";
 import { FaBriefcase, FaBuilding, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
 
@@ -38,7 +39,7 @@ const TabButton = ({
 const PortfolioGallery = ({ images }: { images: string[] }) => (
   <div className="h-[800px] overflow-y-auto space-y-4 w-full">
     {images.map((image, index) => (
-      <img
+      <Image
         key={index}
         src={image}
         alt={`Portfolio ${index + 1}`}

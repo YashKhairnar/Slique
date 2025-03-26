@@ -6,7 +6,8 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { getUserType } from "../actions/getUserType";
 
-export default function ReqBox({ enhancedModelDetails, modelId }) {
+export default function ReqBox({ modelDetails, modelId }) {
+  
   const { data: session } = useSession();
   const clientId = session?.user?.id;
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -110,19 +111,19 @@ export default function ReqBox({ enhancedModelDetails, modelId }) {
 
       <div className="flex justify-between mt-4">
         <div className="text-center">
-          <div className="text-lg font-bold">46</div>
+          <div className="text-lg font-bold">{modelDetails.Hires}</div>
           <div className="text-sm text-gray-600">Hires</div>
         </div>
         <div className="text-center">
           <div className="text-lg font-bold flex items-center justify-center">
-            <span className="text-yellow-400 mr-1">★</span> 5.0
-            <span className="text-sm text-gray-500 ml-1">(46)</span>
+            <span className="text-yellow-400 mr-1">★</span>{modelDetails.reviewsReceived.rating}
+            <span className="text-sm text-gray-500 ml-1">({modelDetails.reviewsReceived.length})</span>
           </div>
-          <div className="text-sm text-gray-600">Reviews</div>
+          <div className="text-sm text-gray-600">Rating</div>
         </div>
         <div className="text-center">
-          <div className="text-lg font-bold">5 years</div>
-          <div className="text-sm text-gray-600">Model Experience</div>
+          <div className="text-lg font-bold">{modelDetails.YOE} years</div>
+          <div className="text-sm text-gray-600">Modelling Experience</div>
         </div>
       </div>
 

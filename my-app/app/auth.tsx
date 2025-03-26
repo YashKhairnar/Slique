@@ -7,6 +7,8 @@ import KakaoProvider from "next-auth/providers/kakao"  // Kakao OAuth provider
 import CredentialsProvider from "next-auth/providers/credentials"  // Email/password provider
 import { compare } from 'bcrypt'  // For password comparison
 import Resend from "next-auth/providers/resend"
+import authConfig from "./auth.config"
+
 
 // 2. Main NextAuth configuration
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -16,11 +18,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   // Enable debug mode in development
   debug: process.env.NODE_ENV === 'development',
   
-  // Session configuration
-  session: { 
-    strategy: "jwt",  // Use JWT for session handling
-    maxAge: 30 * 24 * 60 * 60, // Session expires in 30 days
-  },
+  ...authConfig, //session is destructured in authCOnfig.tsx
 
   // Custom pages configuration
   pages: {
@@ -214,7 +212,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.image = token.picture as string | null
       }
       return session
-    }
+    },
+
   },
 
   // 7. Event Handlers

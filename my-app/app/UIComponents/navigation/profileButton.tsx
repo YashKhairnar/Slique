@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { getUserType } from '@/app/actions/getUserType';
 import { FaCheck } from 'react-icons/fa'; // Import checkmark icon
-import { Route } from 'lucide-react';
 
 const UserProfilePopup = () => {
   const [isOpen, setIsOpen] = useState(false);

@@ -1,8 +1,7 @@
 'use server'
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { NextRequest } from "next/server";
 import { auth } from "@/app/auth";
-const prisma = new PrismaClient();
 
 export async function GET(request:NextRequest, { params }:{params:Promise<{jobId:string}>}) {
   const id = (await params).jobId

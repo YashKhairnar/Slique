@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
 export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) {

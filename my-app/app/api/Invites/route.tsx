@@ -1,10 +1,7 @@
 'use server'
 import { auth } from "@/app/auth"
-import { PrismaClient } from "@prisma/client"
+import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server"
-
-// Use a global variable to prevent re-creating PrismaClient on every request
-const prisma = new PrismaClient()
 
 export async function POST(req: NextRequest) {
     try {

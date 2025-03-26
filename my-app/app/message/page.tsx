@@ -1,9 +1,9 @@
 'use client';
 import { MessageList } from "../UIComponents/messageList";
-import Navbar from "../UIComponents/navigation/Navbar";
 import { MessageDetail } from "../UIComponents/message-details";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import Image from "next/image";
 
 export default function MessagePage() {
   const { data: session } = useSession();
@@ -36,7 +36,6 @@ export default function MessagePage() {
 
   return (
     <div className="h-screen flex flex-col">
-      <Navbar />
       <div className="flex flex-1 overflow-hidden">
         <div className="w-1/4 h-full border-r overflow-y-auto">
           <MessageList conversations={conversations} userType={userType} setActiveConvo={setActiveConvo} />
@@ -46,7 +45,7 @@ export default function MessagePage() {
             <MessageDetail convo={activeConvo} userType={userType} />
           ) : (
             <div className="text-center text-gray-500 flex items-center space-x-2">
-              <img width="50" height="50" src="https://img.icons8.com/ios/50/speech-bubble-with-dots--v1.png" alt="speech-bubble-with-dots--v1" />
+              <Image width="50" height="50" src="https://img.icons8.com/ios/50/speech-bubble-with-dots--v1.png" alt="speech-bubble-with-dots--v1" />
               <span>Select a conversation to view details</span>
             </div>
           )}

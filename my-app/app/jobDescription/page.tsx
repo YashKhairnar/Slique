@@ -1,7 +1,7 @@
 'use client';
-import Navbar from '@/app/UIComponents/navigation/Navbar'; // Navbar component import
+
 import { Avatar } from '@nextui-org/avatar'; // Avatar component import
-import { MoreHorizontal, MapPin, Crown, Star, Heart, Share2, Clock } from 'lucide-react'; // Icon imports
+import { MapPin, Crown, Star, Heart, Clock } from 'lucide-react'; // Icon imports
 import { useState, useEffect } from 'react'; // React hooks import
 import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date formatting
 import { useSearchParams } from 'next/navigation'; // Hook for accessing search params
@@ -113,8 +113,6 @@ const JobDescription = () => {
 
   return (
     <>
-      {/* Navbar Component */}
-      <Navbar />
       <div className={`min-h-screen bg-gray-50 ${isModalOpen ? 'blur-sm' : ''}`}>
         <div className="container mx-auto px-4 py-8 max-w-6xl">
           {/* Job Details Card */}

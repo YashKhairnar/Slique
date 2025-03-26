@@ -1,10 +1,9 @@
-import Navbar from "@/app/UIComponents/navigation/Navbar";
+
 import SavedModelCard from "@/app/UIComponents/savedModelCard";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { auth } from "@/app/auth";
 
 const getLikedModels = async () => {
-  const prisma = new PrismaClient();
   try {
     const session = await auth();
     const clientId = session?.user?.id;
@@ -32,8 +31,6 @@ export default async function LikedModels() {
 
   return (
     <div className="h-screen bg-white">
-      <Navbar />
-
       <div className="container mx-auto w-full">
         <div className="flex items-center px-4 m-4 space-x-2">
           <svg

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import {Checkbox} from "@heroui/checkbox";
+import { Checkbox } from "@heroui/checkbox";
 
 export default function ModelContractInteraction() {
   const searchParams = useSearchParams();
@@ -11,10 +11,11 @@ export default function ModelContractInteraction() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('steps');
   const [stepContent, setStepContent] = useState({});
+  const [editingStep, setEditingStep] = useState(null);
   
   // Get contract details
   useEffect(() => {
-    const getContract = async() => {
+    const getContract = async () => {
       try {
         setLoading(true);
         const res = await fetch(`/api/getContract?id=${conId}`);
@@ -75,6 +76,7 @@ export default function ModelContractInteraction() {
       }
 
       alert('Content saved successfully');
+      setEditingStep(null); // Exit editing mode after saving
     } catch (error) {
       console.error('Error saving content:', error);
       alert('Failed to save content');
@@ -196,62 +198,102 @@ export default function ModelContractInteraction() {
               {Array.isArray(steps) && steps.length > 0 ? (
                 <div className="space-y-6">
                   {steps.map((step, index) => (
+                    // stepcard 
                     <div key={index} className="bg-gray-50 rounded-lg p-4">
                       <div className="flex items-center mb-2">
                         <div className="h-6 w-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-medium mr-2">
-                          {index + 1}
+                          {step.step}
                         </div>
-                        <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${index + 1}`}</h3>
-                        {step.completed && (
+                        <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${step.step}`}</h3>
+                      </div>
+                      <p className="text-sm text-gray-600 ml-8">{step.description || 'No description available'}</p>
+                      
+                      {/* Content interaction */}
+                      {step.status === 'complete' ? (
+                        <>
                           <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
                             Completed
                           </span>
-                        )}
-                      </div>
-                      <p className="text-sm text-gray-600 ml-8">{step.description || 'No description available'}</p>
-                      {step.dueDate && (
-                        <p className="text-sm text-gray-500 ml-8 mt-1">Due: {new Date(step.dueDate).toLocaleDateString()}</p>
+                          <button
+                            onClick={() => setEditingStep(step.step)}
+                            className="ml-4 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                          >
+                            Edit
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          onClick={() => setEditingStep(step.step)}
+                          className="ml-4 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                        >
+                          Edit
+                        </button>
                       )}
-                      
-                      {/* Content interaction */}
-                      <div className="mt-4 ml-8">
-                        {step.contentType === 'text' && (
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700">Add Text</label>
-                            <textarea
-                              value={stepContent[index] || ''}
-                              onChange={(e) => handleContentChange(e, index)}
-                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
-                              rows="3"
-                            ></textarea>
-                            <button
-                              onClick={() => saveStepContent(index)}
-                              className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+
+                      {editingStep === step.step && (
+                        <div className="mt-4 ml-8">
+                          {step.contentType === 'text' && (
+                            <div>
+                              <textarea
+                                value={stepContent[step.step] || step.content || ''}
+                                onChange={(e) => handleContentChange(e, step.step)}
+                                className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                                rows="2"
+                              ></textarea>
+                              <button
+                                onClick={() => saveStepContent(step.step)}
+                                className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                              >
+                                Save
+                              </button>
+                            </div>
+                          )}
+
+                          {step.contentType === 'file' && (
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700">Upload File</label>
+                              <input
+                                type="file"
+                                onChange={(e) => handleFileUpload(e, step.step)}
+                                className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                              />
+                              <button
+                                onClick={() => saveStepContent(step.step)}
+                                className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                              >
+                                Upload
+                              </button>
+                            </div>
+                          )}
+
+                          {step.contentType === 'checkbox' && (
+                            <Checkbox
+                              checked={stepContent[step.step] || step.content || false}
+                              onChange={(e) => handleContentChange(e, step.step)}
                             >
-                              Save
-                            </button>
-                          </div>
-                        )}
-                        {step.contentType === 'file' && (
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700">Upload File</label>
-                            <input
-                              type="file"
-                              onChange={(e) => handleFileUpload(e, index)}
-                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
-                            />
-                            <button
-                              onClick={() => saveStepContent(index)}
-                              className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
-                            >
-                              Upload
-                            </button>
-                          </div>
-                        )}
-                        {step.contentType === 'checkbox' && (
-                           <Checkbox>Mark as Completed</Checkbox>
-                        )}
-                      </div>
+                              Mark as Completed
+                            </Checkbox>
+                          )}
+
+                          {step.contentType === 'signature' && (
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700">Signature</label>
+                              <input
+                                type="text"
+                                value={stepContent[step.step] || step.content || ''}
+                                onChange={(e) => handleContentChange(e, step.step)}
+                                className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                              />
+                              <button
+                                onClick={() => saveStepContent(step.step)}
+                                className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                              >
+                                Save
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

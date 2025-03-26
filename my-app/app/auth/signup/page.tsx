@@ -1,8 +1,7 @@
 'use client'
 import { useState } from "react";
-import Navbar from "@/app/UIComponents/navigation/Navbar";
 import Link from "next/link";
-import { SessionProvider, signIn } from "next-auth/react";
+import { signIn } from "next-auth/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerUser } from "@/app/actions/authActions";
@@ -15,7 +14,7 @@ export default function SignUp() {
     resolver: zodResolver(signUpSchema)
   })
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data) => {
     try {
       // Register with email/password using the authAction
       const result = await registerUser(data)
@@ -26,7 +25,7 @@ export default function SignUp() {
       }
 
       //give a call to the emial verificaiton api
-      const emailsentresult = await fetch('/api/send_verification_email',{
+      await fetch('/api/send_verification_email',{
         method : "POST",
         headers : {
           'Content-Type':'application/json'
@@ -54,10 +53,6 @@ export default function SignUp() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <SessionProvider>
-        <Navbar/>
-      </SessionProvider>
-      
       <div className="flex-1 bg-[#f5f5f5] flex justify-center items-center px-4 py-8">
         <div className="bg-[#E1E1E1] w-full max-w-md rounded-lg shadow-xl border border-gray-200 p-8">
           {/* Header */}

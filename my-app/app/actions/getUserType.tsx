@@ -1,8 +1,8 @@
 'use server'
-import { PrismaClient } from "@prisma/client"
 
-// Initialize PrismaClient (should be in a separate utility file in production)
-const prisma = new PrismaClient()
+import { prisma } from "@/lib/prisma";
+
+
 
 type UserTypeResult = {
   type: string | null;

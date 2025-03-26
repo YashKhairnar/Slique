@@ -1,12 +1,10 @@
 'use server'
-import { PrismaClient } from "@prisma/client";
-import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/app/auth";
-const prisma = new PrismaClient();
 
-export async function GET(request:NextRequest) {
-  const session = await auth()
-  
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+
+export async function GET() {
+
   try {
     const jobs = await prisma.job.findMany();
 

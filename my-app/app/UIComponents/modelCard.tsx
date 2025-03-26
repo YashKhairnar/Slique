@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function ModelCard({ photo, location, userId }) {
   
@@ -10,30 +11,13 @@ export default function ModelCard({ photo, location, userId }) {
         data-v0-t="card"
       >
         <div className="relative">
-          <img
+          <Image
             src={photo}
             alt="Model"
-            className="aspect-[3/4] h-auto w-full object-cover"
+            // className="aspect-[3/4] h-auto w-full object-cover"
             height="400"
             width="300"
           />
-          <div className="absolute top-2 right-2 flex gap-2">
-            {/* Prevent the heart button click from triggering navigation */}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="red"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`lucide lucide-heart w-4 h-4`}
-              >
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-              </svg>
-          </div>
         </div>
 
         <div className="flex items-center space-x-2 p-4">

@@ -1,6 +1,5 @@
 'use client'
 import JobCard from "@/app/UIComponents/jobcard";
-import Navbar from "../UIComponents/navigation/Navbar";
 import JobNavBar from "../UIComponents/navigation/jobNavbar";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
@@ -45,12 +44,10 @@ export default function JobPortal() {
           fetchUserType();
           getJobs();
 
-    }, [session?.user?.id]);
+    }, [userId]);
 
     return (
         <div className="flex flex-col h-screen">
-            
-                <Navbar />
                 <JobNavBar userType={userType}/>
                 <div className="w-full">
                     <div className="container mx-auto flex flex-col justify-start w-full">

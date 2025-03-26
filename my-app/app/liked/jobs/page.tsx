@@ -1,6 +1,5 @@
 'use client'
 import JobCard from "@/app/UIComponents/jobcard";
-import Navbar from "@/app/UIComponents/navigation/Navbar";
 import { useEffect, useState } from "react";
 import { CiBookmark } from "react-icons/ci";
 
@@ -28,7 +27,6 @@ export default function LikedModels() {
 
     return (
         <div className="h-screen">
-            <Navbar />
             <div className="container mx-auto">
                 <div className="flex items-center px-4 m-4 space-x-2">
                     <CiBookmark size={36} />

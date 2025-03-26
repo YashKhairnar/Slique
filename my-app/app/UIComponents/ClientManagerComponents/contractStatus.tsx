@@ -3,6 +3,7 @@ import { Input } from "@heroui/input";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import {useRouter} from 'next/navigation'
+import Image from "next/image";
 
 export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...props }) => {
 
@@ -46,7 +47,7 @@ const ContractCard = ({ contract }) => {
          {/* Model Image */}
         <div className="w-[120px] h-[100px] bg-gray-200 rounded-lg flex items-center justify-center">
           {contract.model.mediaInfo.mainImage ? (
-            <img
+            <Image
               src={contract.model.mediaInfo.mainImage}
               alt="Model"
               className="object-cover rounded-lg"

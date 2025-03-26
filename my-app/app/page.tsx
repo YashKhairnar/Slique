@@ -1,34 +1,48 @@
-// app/page.tsx
+'use client'
 import ModelCard from "./UIComponents/modelCard";
-import Navbar from "./UIComponents/navigation/Navbar";
 import VerticalNavbar from "./UIComponents/navigation/verticalNavbar";
 import FilterBar from "./UIComponents/filterbar";
-import { PrismaClient } from "@prisma/client";
+import { useEffect, useState } from "react";
 
-const prisma = new PrismaClient();
+export default function ModelList() {
+  const [models, setModels] = useState([]); // Store the filtered models
+  const [filteredModels, setFilteredModels] = useState([]); // Store the original list
 
-async function getModels() {
-  try {
-    return await prisma.model.findMany();
-  } catch (error) {
-    console.error("Error fetching models:", error);
-    return [];
-  }
-}
+  useEffect(() => {
+    const getModels = async () => {
+      try {
+        const res = await fetch('/api/getAllModels');
+        if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
 
-export default async function ModelList() {
-  const models = await getModels();
- 
+        const data = await res.json(); // Parse JSON response
+        setModels(data.models); // Set both filtered and original model lists
+        setFilteredModels(data.models);
+      } catch (error) {
+        console.error("Error fetching models:", error);
+      }
+    };
+
+    getModels();
+  }, []); // ✅ Runs only once on mount
+
+  const handleFilter = (category) => {
+    if(category==='All'){
+      setFilteredModels(models)
+    }
+    else{
+      setFilteredModels(models.filter((model) => model.categories.includes(category)));
+    }
+  };
+
   return (
     <div className="bg-white min-h-screen">
-      <Navbar/>
-      <FilterBar />
+      <FilterBar filter={handleFilter} /> {/* Pass filter function */}
       <VerticalNavbar />
       <div className="container mx-auto p-4">
         {/* Recommended Models Section */}
         <h2 className="my-6 text-3xl font-semibold">Recommended Models</h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {models.map((model,index) => (
+          {filteredModels.map((model, index) => (
             <ModelCard
               key={index}
               photo={model.mediaInfo.mainImage}
@@ -42,12 +56,12 @@ export default async function ModelList() {
         <section className="mb-12">
           <h2 className="my-6 text-3xl font-semibold">Featured Models</h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {models.map((model, index) => (
+            {filteredModels.map((model, index) => (
               <ModelCard
                 key={index}
                 photo={model.mediaInfo.mainImage}
                 location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-                userId={model.userId} 
+                userId={model.userId}
               />
             ))}
           </div>

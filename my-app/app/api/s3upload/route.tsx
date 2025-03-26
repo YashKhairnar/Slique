@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
         );
 
         // Upload detailed images
-        const detailedImagePromises = detailedImages.map(async (file, index) => {
+        const detailedImagePromises = detailedImages.map(async (file) => {
             const buffer = await file.arrayBuffer();
             return uploadFileToS3(
                 buffer,
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
         });
 
         // Upload videos (if any)
-        const videoPromises = videos.map(async (file, index) => {
+        const videoPromises = videos.map(async (file) => {
             const buffer = await file.arrayBuffer();
             return uploadFileToS3(
                 buffer,

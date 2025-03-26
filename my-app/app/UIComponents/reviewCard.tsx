@@ -1,13 +1,15 @@
+import Image from "next/image";
 import { FaStar, FaRegStar } from "react-icons/fa";
 
 export default function MessageCard() {
   return (
     <div className="flex items-center w-100 p-4 m-4 border rounded-lg shadow-md bg-white">
       {/* Profile Image */}
-      <img
+      <Image
         src="/imgs/8b2e753fb0a278c314ee4748d34172c2 1.png" // Replace with the actual image path
         alt="Profile"
         className="w-16 h-16 rounded-full object-cover mr-6"
+        width={50}
       />
 
       {/* Content */}

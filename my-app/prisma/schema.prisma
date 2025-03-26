@@ -66,6 +66,9 @@ model Model {
   basicInfo     Json
   agencyInfo    Json
   modelInfo     Json
+  categories    String[]
+  YOE           Int        @default(0)
+  Hires         Int        @default(0)
   pricingInfo   Json
   mediaInfo     Json
   workInfo      Json
@@ -76,6 +79,33 @@ model Model {
   JobApplied    Job[]
   Contracts     Contract[]
   JobInvitation Invitation[]
+  reviewsGiven    Review[] @relation("ModelReviewsGiven")
+  reviewsReceived Review[] @relation("ModelReviewsReceived")
+}
+
+model Review {
+  id       String  @id @default(uuid()) // Unique identifier
+  fromId   String  // The ID of the reviewer (either a Client or a Model)
+  forId    String  // The ID of the recipient (either a Client or a Model)
+  content  String  @db.Text // Review content
+  rating   Int    
+  
+  reviewerType ReviewerType // Enum to determine if the reviewer is a Client or a Model
+
+   // Relations
+  fromClient Client? @relation("ClientReviewsGiven", fields: [fromId], references: [userId], map: "FK_Review_From_Client")
+  forClient  Client? @relation("ClientReviewsReceived", fields: [forId], references: [userId], map: "FK_Review_For_Client")
+
+  fromModel  Model?  @relation("ModelReviewsGiven", fields: [fromId], references: [userId], map:  "FK_Review_From_Model")
+  forModel   Model?  @relation("ModelReviewsReceived", fields: [forId], references: [userId], map:"FK_Review_For_Model")
+
+  createdAt DateTime @default(now()) // Timestamp for when the review was created
+  updatedAt DateTime @updatedAt      // Auto-update timestamp
+}
+
+enum ReviewerType {
+  CLIENT // Client reviewing a Model
+  MODEL  // Model reviewing a Client
 }
 
 // 6. Client Model
@@ -98,6 +128,8 @@ model Client {
   JobsCreated                     Job[]
   Contracts                       Contract[]
   JobInvitationSent               Invitation[]
+  reviewsGiven    Review[] @relation("ClientReviewsGiven")
+  reviewsReceived Review[] @relation("ClientReviewsReceived")
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model

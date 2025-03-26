@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { FaRegCircleUser } from "react-icons/fa6";
 import Link from "next/link";
-import { MdDeleteOutline } from "react-icons/md";
-import {Select, SelectSection, SelectItem} from "@heroui/select";
+import {Select, SelectItem} from "@heroui/select";
 
 const milestones = {
     1: 'List of Job Postings',
@@ -19,7 +18,6 @@ const progress = [
     {key:"text", label:"Text"},
     {key:"file", label:"File"},
     {key:"checkbox", label:"Checkbox"},
-    {key:"form", label:"Form"},
     {key:"signature", label:"Signature"}
 ]
 const defaultContractSteps = [
@@ -37,7 +35,7 @@ const defaultContractSteps = [
       "title": "Personal & Contact Information",
       "description": "Collect model and client details including name, contact, and identification if necessary.",
       "status": "completed",
-      "contentType": "form",
+      "contentType": "text",
       "content" : "",
       "included": true
     },
@@ -55,7 +53,7 @@ const defaultContractSteps = [
       "title": "Payment & Compensation",
       "description": "Specify payment structure, deposit, final settlement, and payment method.",
       "status": "pending",
-      "contentType": "form",
+      "contentType": "text",
       "content" : "",
       "included": true
     },
@@ -213,7 +211,7 @@ const defaultContractSteps = [
   };
   
 // Show different processes based on the step
-export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites, setAcceptedInvites}) {
+export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites}) {
     const [modalData, setModalData] = useState({type:"",obj:""});
     const [adminMode, setAdminMode] = useState(false);
     const [tempContractSteps, applySteps] = useState(contractSteps)
@@ -787,7 +785,6 @@ export default function JobPostings() {
                 contractSteps = {contractSteps}
                 setContractSteps = {setContractSteps}
                 acceptedInvites = {acceptedInvites}
-                setAcceptedInvites = { setAcceptedInvites}
             />
 
         </div>

@@ -1,8 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/app/auth';
-
-const prisma = new PrismaClient();
 
 
 //get request 

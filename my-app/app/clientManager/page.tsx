@@ -42,8 +42,7 @@ export default function ClientManager(){
     <div className="flex w-full h-screen">
       {/* Left Sidebar (Sticky) */}
       <div className="w-1/5 border-r-2 border-gray-200 h-screen sticky top-0 p-3 bg-white">
-        <div className="text-3xl text-black font-bold">GLUCK</div>
-        <div className="mt-10 flex flex-col space-y-2">
+        <div className="flex flex-col space-y-2">
           {views.map((view, index) => (
             <button
               key={index}

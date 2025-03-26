@@ -2,9 +2,8 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { SessionProvider, signIn} from 'next-auth/react'
+import { signIn} from 'next-auth/react'
 import { signUpSchema } from '@/app/zod'
-import Navbar from '@/app/UIComponents/navigation/Navbar'
 import Link from 'next/link'
 
 export default function Login() {
@@ -13,7 +12,7 @@ export default function Login() {
     resolver: zodResolver(signUpSchema)
   })
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data) => {
     try {
       //login with credentials provider just like we did in signup
       const result = await signIn('credentials', {
@@ -33,9 +32,6 @@ export default function Login() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <SessionProvider>
-        <Navbar/>
-      </SessionProvider>
       
       <div className="flex-1 bg-[#f5f5f5] flex justify-center items-center px-4 py-8">
         <div className="bg-[#E1E1E1] w-full max-w-md rounded-lg shadow-xl border border-gray-200 p-8">
@@ -138,7 +134,7 @@ export default function Login() {
           {/* Sign Up Link */}
           <div className="mt-8 text-center">
             <p className="text-gray-600">
-              Don't have an account?{' '}
+              `Don't have an account?{' '}`
               <Link 
                 href="/auth/signup" 
                 className="font-semibold text-black hover:text-blue-600 transition-colors"

@@ -2,17 +2,12 @@
 import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
 import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
-import RequestForm from "@/app/UIComponents/requestForm";
 import Catalogue from "@/app/UIComponents/catalogue";
-import ReviewsSection from "@/app/UIComponents/reviewSection";
-import Navbar from "@/app/UIComponents/navigation/Navbar";
-import { PrismaClient } from "@prisma/client";
+// import ReviewsSection from "@/app/UIComponents/reviewSection";
+import { prisma } from "@/lib/prisma";
 import { notFound } from 'next/navigation';
 import { Model, User, MediaInfo } from "@prisma/client";
-import { getUserType } from "@/app/actions/getUserType";
 
-// Create Prisma client outside of component
-const prisma = new PrismaClient();
 
 interface ModelDetails extends Model {
   user: User;
@@ -31,7 +26,10 @@ async function getModelDetails(userId: string): Promise<ModelDetails | null> {
   try {
     const modelDetails = await prisma.model.findFirst({
       where: { userId: userId },
-      include: { user: true },
+      include: { 
+        user: true ,
+        reviewsReceived: true
+      },
     });
     // console.log(modelDetails)
     return modelDetails;
@@ -103,12 +101,10 @@ export default async function ModelPage({
     }
   };
 
-  // console.log(enhancedModelDetails.mediaInfo.mainImage)
+  // console.log(enhancedModelDetails)
 
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
-      {/* Navbar */}
-      <Navbar />
 
       {/* Form Details */}
       <div className="container mx-auto min-h-screen">
@@ -120,7 +116,8 @@ export default async function ModelPage({
         {/* Image Gallery */}
         <div>
         <ImageGallery
-          name={enhancedModelDetails.basicInfo?.firstname || 'Model'}
+          firstname={enhancedModelDetails.basicInfo?.firstname || 'Model'}
+          lastname = {enhancedModelDetails.basicInfo?.lastname || 'Model'}
           detailedImages={enhancedModelDetails.mediaInfo?.detailedImages|| []}
           mainImage={enhancedModelDetails.mediaInfo?.mainImage || null}
         />
@@ -131,7 +128,7 @@ export default async function ModelPage({
           {/* Catelogue */}
            <Catalogue modelDetails={enhancedModelDetails} />
             {/* Reviews Section */}
-           <ReviewsSection />
+           {/* <ReviewsSection  reviews={enhancedModelDetails.recievedReviews}/> */}
         </div>
           {/* Right Side (Sticky Request Form) */}
           {/*<div className="w-2/6 sticky top-4">                                                          

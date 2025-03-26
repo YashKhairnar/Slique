@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Navbar from "@/app/UIComponents/navigation/Navbar"
-import { useSession } from "next-auth/react"
+// import { useSession } from "next-auth/react"
 
 interface CustomerInfo {
   country: string
@@ -32,8 +31,8 @@ export default function CustomerInfoCard() {
   })
   const [editingField, setEditingField] = useState<keyof CustomerInfo | null>(null)
   const [isSaving, setIsSaving] = useState(false)
-  const {data:session} =  useSession()
-  const clientId = session?.user?.id
+  // const {data:session} =  useSession()
+  // const clientId = session?.user?.id
 
   useEffect(() => {
     const fetchCustomerInfo = async () => {
@@ -148,7 +147,6 @@ export default function CustomerInfoCard() {
 
   return (
     <>
-      <Navbar />
       <div className="w-full max-w-4xl mx-auto shadow-lg mt-4 mb-8 p-6 bg-white rounded-md">
         <h2 className="text-3xl font-semibold text-purple-900 mb-6">Client Information</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

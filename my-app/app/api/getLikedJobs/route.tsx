@@ -1,9 +1,8 @@
-import { PrismaClient } from '@prisma/client';
+
 import { auth } from '@/app/auth';
+import { prisma } from "@/lib/prisma";
 
-const prisma = new PrismaClient();
-
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const session = await auth();
     const modelId = session?.user?.id;

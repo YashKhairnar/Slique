@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Model" ADD COLUMN     "Hires" INTEGER NOT NULL DEFAULT 0;
