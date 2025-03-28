@@ -15,6 +15,7 @@
     "@devexpress/dx-react-core": "^4.0.10",
     "@devexpress/dx-react-scheduler": "^4.0.10",
     "@devexpress/dx-react-scheduler-material-ui": "^4.0.10",
+    "@google/genai": "^0.6.1",
     "@heroui/badge": "^2.2.6",
     "@heroui/button": "^2.2.10",
     "@heroui/calendar": "^2.2.10",
