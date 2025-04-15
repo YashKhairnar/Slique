@@ -45,7 +45,7 @@ export default function MessagePage() {
             <MessageDetail convo={activeConvo} userType={userType} />
           ) : (
             <div className="text-center text-gray-500 flex items-center space-x-2">
-              <Image width="50" height="50" src="https://img.icons8.com/ios/50/speech-bubble-with-dots--v1.png" alt="speech-bubble-with-dots--v1" />
+              <Image width="50" height="50" src="https://img.icons8.com/material-outlined/24/chat.png" alt="speech-bubble-with-dots--v1" />
               <span>Select a conversation to view details</span>
             </div>
           )}

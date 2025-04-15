@@ -89,6 +89,7 @@ export default function Navbar() {
             <Link href="/message" className="text-sm" onClick={clearNotifications}>Message</Link>
             {msgCount>0 && (<div className="p-1 rounded-full text-white bg-red-500"></div>)}
           </div>
+          <Link href="/mySchedule" className="text-sm"> My Schedule</Link>
         </div>
         
         {/* Login button if not authenticated and not on the login page */}

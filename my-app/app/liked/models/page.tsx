@@ -1,4 +1,4 @@
-
+'use client'
 import SavedModelCard from "@/app/UIComponents/savedModelCard";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/app/auth";

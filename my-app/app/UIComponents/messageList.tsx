@@ -33,7 +33,7 @@ export function MessageList({ conversations, userType, setActiveConvo }) {
             <div className="flex gap-3 items-center">
               {/* Profile Picture */}
               <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gray-200 relative overflow-hidden">
-                <Image src={ userType=='model' ? (convo.userA.image||'/imgs/default_pfp.png') : (convo.userB.image || '/imgs/default_pfp.png')} alt="pfp" fill className="object-cover" />
+                <Image src={ userType=='model' ? (convo.userA.image||'ttps://img.icons8.com/material-outlined/24/user--v1.png') : (convo.userB.image || 'ttps://img.icons8.com/material-outlined/24/user--v1.png')} alt="pfp" fill className="object-contain" />
               </div>
               <div>
                 <p className="font-semibold">{userType=='model' ? convo.userA.name : convo.userB.name}</p>

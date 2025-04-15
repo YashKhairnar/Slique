@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useState } from 'react';
 import { IoClose } from 'react-icons/io5';
 
@@ -26,10 +27,11 @@ export default function InviteModal() {
 
         {/* User Info */}
         <div className="flex items-center space-x-4 mb-6">
-          <img
+          <Image
             src="https://via.placeholder.com/60" // Replace with actual image URL
             alt="Ulysis232"
             className="w-14 h-14 rounded-full object-cover border-2 border-black"
+            width={40}
           />
           <div>
             <p className="text-yellow-600 font-bold">Eva</p>

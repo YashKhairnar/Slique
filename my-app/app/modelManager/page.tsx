@@ -1,7 +1,6 @@
 'use client'
 import { useState } from "react"
-import ContractStatus from "../UIComponents/modelManagerComponents/modelContractStatus"
-import JobInvitations from "../UIComponents/modelManagerComponents/jobInvitations" 
+import RenderViewContent from "../UIComponents/modelManagerComponents/renderviewcontent"
 
 
 const views = [
@@ -11,19 +10,6 @@ const views = [
 ]
 
 
-export function RenderViewContent({view}){
-  switch(view){
-    case 'Contract Status':
-      return <ContractStatus/>
-
-        
-    case 'Job Invitations':
-        return <JobInvitations/>
-
-    case 'Customer Support':
-        return (<div>Customer Support</div>)
-  }
-}
 
 
 export default function ClientManager(){

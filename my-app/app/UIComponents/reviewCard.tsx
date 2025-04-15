@@ -28,7 +28,7 @@ export default function MessageCard() {
 
         {/* Message */}
         <p className="text-gray-600 text-sm">
-          Hi, I hope this message finds you well! I'm organizing a photoshoot
+          Hi, I hope this message finds you well! I am organizing a photoshoot
           for [specific project or brand name], and I believe your look and
           style would be a perfect fit. Are you available next week to join us...
         </p>

@@ -1,5 +1,5 @@
 // app/api/s3fetch/[userId]/route.ts
-import { NextRequest, NextResponse } from 'next/server';
+import {  NextRequest, NextResponse } from 'next/server';
 import { S3Client, ListObjectsV2Command } from '@aws-sdk/client-s3';
 
 const s3Client = new S3Client({
@@ -10,11 +10,11 @@ const s3Client = new S3Client({
     }
 });
 
-export async function GET(
-    request: NextRequest,
-    { params }: { params: { userId: string } }
+export  async function GET(
+    request:NextRequest,
+    { params }: { params: Promise<{userId : string}>  }
 ) {
-    const userId = (await params).userId
+    const {userId} =  await params
     
     try {
         

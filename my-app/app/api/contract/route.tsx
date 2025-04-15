@@ -60,13 +60,11 @@ export async function GET(req: NextRequest) {
 
     try {
         const contracts = await prisma.contract.findMany({
-            where: {
-                clientId: clientId
-            },
+            where: { OR : [{modelId: clientId}, { clientId : clientId}] },
             include: {
                 model: true,
                 client: true,
-                job: true
+                job: true,
             }
         });
 

@@ -99,7 +99,7 @@ export default function ModelContractInteraction() {
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="bg-white rounded-lg shadow-md p-6 text-center">
           <h2 className="text-xl font-medium text-gray-900 mb-2">Contract Not Found</h2>
-          <p className="text-gray-600 mb-4">The contract you're looking for doesn't exist or you don't have permission to view it.</p>
+          <p className="text-gray-600 mb-4">The contract you are looking for doesn not exist or you don not have permission to view it.</p>
           <Link href="/contracts">
             <button className="py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
               Return to Contracts

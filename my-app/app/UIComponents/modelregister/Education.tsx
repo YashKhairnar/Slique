@@ -81,9 +81,9 @@ const EducationForm = ({ onNext, onPrevious, setEducationData }) => {
                 className="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">Select</option>
-                <option value="Bachelor's">Bachelor's</option>
-                <option value="Master's">Master's</option>
-                <option value="PhD">PhD</option>
+                <option value="Bachelor's">{"Bachelor's"}</option>
+                <option value="Master's">{"Master's"}</option>
+                <option value="PhD">{"PhD"}</option>
               </select>
             </div>
             <div>

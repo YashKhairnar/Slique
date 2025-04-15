@@ -33,7 +33,7 @@ export default function LikedModels() {
                     <h1 className="text-3xl font-bold">Saved Jobs</h1>
                 </div>
                 
-                <h4 className="px-4 m-4">Look up jobs that you've saved</h4>
+                <h4 className="px-4 m-4">Look up jobs that you have saved</h4>
                 
                 <div className="flex flex-col justify-start w-100">
                     {jobs.map((job, id) => (

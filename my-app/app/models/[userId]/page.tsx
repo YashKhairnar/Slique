@@ -74,9 +74,9 @@ async function getS3Images(userId: string) {
 export default async function ModelPage({
   params,
 }: {
-  params: { userId: string };
+  params: Promise <{ userId: string }>;
 }) {
-  const userId = (await params).userId
+  const {userId} = await params
   // console.log(userId)
   // Fetch both model details and S3 images concurrently
   const [modelDetails, s3ImagesData] = await Promise.all([

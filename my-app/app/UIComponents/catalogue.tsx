@@ -1,7 +1,8 @@
 'use client'
 import Image from "next/image";
 import { useState } from "react";
-import { FaBriefcase, FaBuilding, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
+import {Card, CardHeader, CardBody} from "@heroui/card";
+import { Building2, MapPin, Calendar } from "lucide-react"
 
 const TABS = ["Portfolio", "Instagram", "Video", "Experience"] as const;
 type TabType = typeof TABS[number];
@@ -45,6 +46,8 @@ const PortfolioGallery = ({ images }: { images: string[] }) => (
         alt={`Portfolio ${index + 1}`}
         className="w-full rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200"
         loading="lazy"
+        width={250}
+        height={250}
       />
     ))}
   </div>
@@ -61,9 +64,76 @@ const InstagramFeed = ({ username }: { username: string }) => (
   </div>
 );
 
+//experience card 
+
+const ExperienceCard = ({exp})=>{
+  console.log(exp)
+  return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <Card
+            className="overflow-hidden border-0 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+          >
+            {/* Updated header gradient from black to white */}
+            <div className="h-3 w-full bg-gradient-to-r from-black to-white"></div>
+            <CardHeader className="pt-6 pb-0 px-6">
+              <div className="flex items-start gap-4">
+                <div className="relative">
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-gray-200 to-gray-300 blur-sm transform -translate-x-1 -translate-y-1"></div>
+                </div>
+                <div className="flex flex-col pt-1">
+                  <h3 className="font-bold text-2xl text-gray-800 tracking-tight">{exp.title}</h3>
+                  <p className="text-sm text-gray-500 mt-1 italic">{exp.role}</p>
+                </div>
+              </div>
+            </CardHeader>
+            <CardBody className="px-6 py-5">
+              <div className="mt-4 space-y-5">
+                <div className="flex items-center gap-3 group">
+                  {/* Changed icon container background to black */}
+                  <div className="p-2.5 rounded-lg bg-black text-white shadow-sm group-hover:shadow-md transition-all duration-300">
+                    <Building2 className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-gray-500">Company</div>
+                    <div className="font-medium text-gray-800 mt-0.5">{exp.company}</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 group">
+                  {/* Changed icon container background to black */}
+                  <div className="p-2.5 rounded-lg bg-black text-white shadow-sm group-hover:shadow-md transition-all duration-300">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-gray-500">Location</div>
+                    <div className="font-medium text-gray-800 mt-0.5">{exp.location}</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 group">
+                  {/* Changed icon container background to black */}
+                  <div className="p-2.5 rounded-lg bg-black text-white shadow-sm group-hover:shadow-md transition-all duration-300">
+                    <Calendar className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-gray-500">Duration</div>
+                    <div className="font-medium text-gray-800 mt-0.5">{exp.year}</div>
+                  </div>
+                </div>
+              </div>
+            </CardBody>
+            {/* CardFooter section remains commented out */}
+          </Card>
+        </div>
+  )
+}
+
+
 export default function Catalogue({ modelDetails }) {
+ 
   const [activeTab, setActiveTab] = useState<TabType>("Portfolio");
   const experiences = modelDetails.workInfo || [];
+
 
   const renderContent = () => {
     switch (activeTab) {
@@ -80,33 +150,8 @@ export default function Catalogue({ modelDetails }) {
               <p className="text-gray-500">No work experience added yet.</p>
             ) : (
               <div className="space-y-4">
-                {experiences.map((exp) => (
-                  <div 
-                    key={exp.id} 
-                    className="p-4 border border-gray-300 rounded-lg bg-gray-100 shadow-md"
-                  >
-                    <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                      <FaBriefcase className="text-blue-500" />
-                      {exp.role || "No Role Provided"}
-                    </h3>
-        
-                    <p className="text-gray-600 flex items-center gap-2">
-                      <FaBuilding className="text-gray-500" />
-                      {exp.company || "No Company Provided"}
-                    </p>
-        
-                    <p className="text-gray-600 flex items-center gap-2">
-                      <FaMapMarkerAlt className="text-red-500" />
-                      {exp.location || "No Location Provided"}
-                    </p>
-        
-                    <p className="text-gray-600 flex items-center gap-2">
-                      <FaCalendarAlt className="text-green-500" />
-                      {exp.year || "No Year Provided"}
-                    </p>
-        
-                    <p className="text-gray-600"><strong>Title:</strong> {exp.title || "No Title Provided"}</p>
-                  </div>
+                {experiences.map((exp,index) => (
+                  <ExperienceCard key={index} exp={exp}/>
                 ))}
               </div>
             )}

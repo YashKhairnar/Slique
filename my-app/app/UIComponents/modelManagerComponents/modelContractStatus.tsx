@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import {useRouter} from 'next/navigation'
 import { useSession } from "next-auth/react"
+import Image from "next/image";
 
 export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...props }) => {
   return (
@@ -47,10 +48,12 @@ const ContractCard = ({ contract }) => {
          {/* Model Image */}
         <div className="w-[100px] h-[100px] bg-gray-200 rounded-full flex items-center justify-center">
           {contract.model.mediaInfo.mainImage ? (
-            <img
-              src={contract.client.logo}
+            <Image
+              src={contract.client.logo || "https://img.icons8.com/parakeet-line/48/agreement.png"}
               alt="client Logo"
               className="object-cover rounded-full"
+              width={50}
+              height={50}
             />
           ) : (
             <span className="text-gray-400">No Image</span>

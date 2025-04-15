@@ -51,7 +51,7 @@ export default function JobPortal() {
                 <JobNavBar userType={userType}/>
                 <div className="w-full">
                     <div className="container mx-auto flex flex-col justify-start w-full">
-                        <h1 className="font-bold text-3xl m-4">Jobs you might like</h1>
+                        <h1 className="font-bold text-3xl m-4">{userType=='Model' ? <span>Jobs you might like</span>: <span>Latest Job Posts</span>}</h1>
                         {jobs.map((job) => (
                             <JobCard key={job.id} post={job} userType={userType} />
                         ))}

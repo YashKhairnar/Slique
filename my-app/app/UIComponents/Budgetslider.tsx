@@ -8,7 +8,7 @@ import {Slider} from "@nextui-org/slider";
 export default function BudgetSlider() {
   const [range, setRange] = useState([100, 500]); // Initial range values
 
-  const handleSliderChange = (values) => {
+  const handleSliderChange = (values:any) => {
     setRange(values); // Update the range dynamically
   };
 
