@@ -1,8 +1,11 @@
-import Link from "next/link";
+'use client'
+
 import { FaRegClock } from "react-icons/fa6";
 import { formatDistanceToNow } from 'date-fns';
+import { useRouter } from "next/navigation";
 
 export default function JobCard({ post,userType }) {
+  const router = useRouter()
   return (
     <div className="w-4/5 mx-auto my-6">
       <div className="border rounded-lg shadow-lg bg-white overflow-hidden hover:shadow-2xl transition-shadow duration-300">
@@ -40,14 +43,11 @@ export default function JobCard({ post,userType }) {
 
         {/* Footer */}
         <div className="px-6 py-4 bg-gray-100 flex justify-end items-center">
-          <Link href={{
-            pathname :'/jobDescription',
-            query : {id : post.id}
-          }}>
-            <button className="px-6 py-2 rounded-lg bg-blue-500 text-white font-bold transition-all hover:bg-blue-600">
+          <button onClick={()=>{
+            router.push(`/jobDescription/${post.id}`)
+          }}  className="px-6 py-2 rounded-lg bg-blue-500 text-white font-bold transition-all hover:bg-blue-600">
               {userType=='model' ? "Register your interest" : "View details" }
-            </button>
-          </Link>
+          </button>
         </div>
       </div>
     </div>

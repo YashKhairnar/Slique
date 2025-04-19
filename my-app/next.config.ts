@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+
+  webpack: (config) => {
+     config.externals = [...config.externals, 'bcrypt'];
+     return config;
+      },
 };
 
 module.exports = nextConfig

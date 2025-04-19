@@ -45,12 +45,14 @@ const ContractCard = ({ contract }) => {
      {/* left  */}
       <div className="flex items-center space-x-4 h-full">
          {/* Model Image */}
-        <div className="w-[120px] h-[100px] bg-gray-200 rounded-lg flex items-center justify-center">
+        <div className="w-[120px] h-[100px]  rounded-lg flex items-center justify-center">
           {contract.model.mediaInfo.mainImage ? (
             <Image
               src={contract.model.mediaInfo.mainImage}
               alt="Model"
               className="object-cover rounded-lg"
+              height={30}
+              width={100}
             />
           ) : (
             <span className="text-gray-400">No Image</span>
@@ -71,7 +73,7 @@ const ContractCard = ({ contract }) => {
       <div className="flex space-x-3">
         <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100"
                 onClick={()=>{
-                              router.push(`/viewContract?id=${contract.id}`)}
+                              router.push(`/viewContract/${contract.id}`)}
                               }>View contract</button>
       </div>
 

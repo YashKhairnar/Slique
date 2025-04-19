@@ -1,33 +1,30 @@
 'use client'
 import SavedModelCard from "@/app/UIComponents/savedModelCard";
-import { prisma } from "@/lib/prisma";
-import { auth } from "@/app/auth";
+import { useEffect, useState } from "react";
 
-const getLikedModels = async () => {
-  try {
-    const session = await auth();
-    const clientId = session?.user?.id;
+export default function LikedModels() {
 
-    if (!clientId) {
-      throw new Error('Client ID not found in session.');
-    }
+  const [ likedModels , setLikedModels] = useState([])
 
-    const likedModels = await prisma.like.findMany({
-      where: { clientId: clientId },
-      include: { model: true },
-    });
+  // Fetch the liked jobs by the model
+  useEffect(() => {
+    const fetchLikedModels = async () => {
+        try {
+            const response = await fetch("/api/getLikedModels");
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const likedModels = await response.json();
+            
+            setLikedModels(likedModels);
+            // console.log(likedModels)
+        } catch (error) {
+            console.error("Error fetching liked jobs:", error);
+        }
+    };
 
-    return likedModels;
-  } catch (error) {
-    console.error('Error fetching liked models:', error);
-    return [];
-  } finally {
-    await prisma.$disconnect();
-  }
-};
-
-export default async function LikedModels() {
-  const likedModels = await getLikedModels();
+    fetchLikedModels();
+}, []);
 
   return (
     <div className="h-screen bg-white">

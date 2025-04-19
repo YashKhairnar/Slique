@@ -2,7 +2,7 @@ import ContractStatus from "./contractStatus";
 import InvitedModel from "./invitedModels";
 import JobPostings from "./jobPostings";
 
-const RenderViewContent = (view) => {
+const RenderViewContent = ({view}) => {
   switch(view) {
     case 'Contract Status':
       return <ContractStatus />;

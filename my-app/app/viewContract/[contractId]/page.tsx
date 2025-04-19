@@ -1,11 +1,11 @@
 'use client'
-import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect, Suspense } from 'react';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 
 export default function ContractDetailsPage() {
-  const searchParams = useSearchParams();
-  const conId = searchParams.get('id');
+  const params = useParams<{contractId:string}>()
+  const conId = params.contractId
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('steps');
@@ -183,6 +183,7 @@ export default function ContractDetailsPage() {
   }
 
   return (
+   
     <div className="max-w-6xl mx-auto px-4 py-8">
 
       {/* Contract Header */}
@@ -458,7 +459,7 @@ export default function ContractDetailsPage() {
                       </div>
                     </div>
                   </div>
-                  <Link href={`/jobDescription?id=${contract.jobId}`}>
+                  <Link href={`/jobDescription?jobId=${contract.jobId}`}>
                     <button className="py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
                       View Full Job Details
                     </button>

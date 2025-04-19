@@ -4,13 +4,14 @@ import { Avatar } from '@nextui-org/avatar'; // Avatar component import
 import { MapPin, Crown, Star, Heart, Clock } from 'lucide-react'; // Icon imports
 import { useState, useEffect } from 'react'; // React hooks import
 import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date formatting
-import { useSearchParams } from 'next/navigation'; // Hook for accessing search params
-import { getUserType } from '../actions/getUserType';
+import { getUserType } from '../../actions/getUserType';
 import { useSession } from 'next-auth/react';
+import { useParams } from 'next/navigation';
 
-const JobDescription = () => {
-  const searchParams = useSearchParams();
-  const jobId = searchParams.get('id'); // Extract job id from URL query params
+export default function JobDescription(){
+  const {jobId} =  useParams(); // Extract job id from URL query params
+
+  
   const [job, setJob] = useState(null); // State to hold job details
   const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
   const [message, setMessage] = useState(''); // State for the message
@@ -120,7 +121,7 @@ const JobDescription = () => {
             <div className="flex justify-between items-start">
               <div className="flex gap-4">
                 {/* Avatar Component */}
-                <Avatar className="h-24 w-24" src="/placeholder.svg?height=96&width=96" />
+                <Avatar className="h-24 w-24 contain" src="https://img.icons8.com/windows/32/link-company-parent.png" />
                 <div>
                   <div className="flex items-center gap-2">
                     <h1 className="text-2xl font-bold">{job.client.companyName}</h1>
@@ -257,5 +258,3 @@ const JobDescription = () => {
     </>
   );
 };
-
-export default JobDescription;

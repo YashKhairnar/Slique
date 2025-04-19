@@ -11,7 +11,7 @@ const views = [
 ];
 
 
-const ClientManager =()=>{
+export default function ClientManager(){
   const [selectedView, setView] = useState<string>(views[0]);
 
   // toggle view 
@@ -53,5 +53,3 @@ const ClientManager =()=>{
     </div>
   );
 }
-
-export default ClientManager;
