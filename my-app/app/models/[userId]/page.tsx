@@ -1,5 +1,4 @@
 'use client'
-// app/models/[userId]/page.tsx
 import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
 import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
@@ -19,7 +18,7 @@ interface ModelDetails extends Model {
 }
 
 
-async function getModelDetails(userId: string): Promise<ModelDetails | null> {
+async function getModelDetails(userId: string) {
   if (!userId) {
     return null;
   }
@@ -32,7 +31,7 @@ async function getModelDetails(userId: string): Promise<ModelDetails | null> {
         reviewsReceived: true
       },
     });
-    // console.log(modelDetails)
+    //console.log(modelDetails)
     return modelDetails;
 
   } catch (error) {
