@@ -6,7 +6,6 @@ import GoogleProvider from "next-auth/providers/google"  // Google OAuth provide
 import KakaoProvider from "next-auth/providers/kakao"  // Kakao OAuth provider
 import CredentialsProvider from "next-auth/providers/credentials"  // Email/password provider
 import { compare } from 'bcrypt'  // For password comparison
-import Resend from "next-auth/providers/resend"
 import authConfig from "./auth.config"
 
 
@@ -104,8 +103,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       } 
     }),
 
-    //Resend provider
-    Resend
   ],
 
   // 6. Callback Functions
