@@ -8,7 +8,7 @@ import { notFound, useParams } from 'next/navigation';
 import { useEffect, useState } from "react";
 
 
-export default async function ModelPage() {
+export default function ModelPage() {
   const {userId} = useParams()
   const [modelDetails, setModelDetails] = useState(null)
   const [ s3ImagesData, setS3ImagesData] = useState({})
