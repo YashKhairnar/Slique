@@ -1,3 +1,4 @@
+'use client'
 // app/models/[userId]/page.tsx
 import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
 import ReqBox from "@/app/UIComponents/requestbox";
