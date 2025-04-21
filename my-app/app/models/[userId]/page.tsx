@@ -65,6 +65,7 @@ export default function ModelPage() {
     }
   };
 
+  console.log("enhancedModelDetails", enhancedModelDetails)
 
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
