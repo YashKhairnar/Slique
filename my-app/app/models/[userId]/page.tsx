@@ -44,7 +44,7 @@ async function getModelDetails(userId: string): Promise<ModelDetails | null> {
 async function getS3Images(userId: string) {
   try {
       
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/s3fetch/${userId}`,
+      const response = await fetch(`/api/s3fetch/${userId}`,
         {
           method: 'GET',
           headers: {
