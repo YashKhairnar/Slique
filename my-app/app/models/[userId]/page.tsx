@@ -1,4 +1,3 @@
-'use client'
 import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
 import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
