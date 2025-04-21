@@ -4,12 +4,13 @@ import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
-import { notFound, useParams } from 'next/navigation';
+import {useParams } from 'next/navigation';
 import { useEffect, useState } from "react";
 
 
 export default function ModelPage() {
   const {userId} = useParams()
+  console.log(userId)
   const [modelDetails, setModelDetails] = useState(null)
   const [ s3ImagesData, setS3ImagesData] = useState({})
 
