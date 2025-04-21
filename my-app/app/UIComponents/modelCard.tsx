@@ -1,11 +1,10 @@
 'use client';
-import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export default function ModelCard({ photo, location, userId }) {
-  
+  const router = useRouter();
   return (
-    <Link href={`/models/${userId}`}>
       <div
         className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
         data-v0-t="card"
@@ -40,7 +39,9 @@ export default function ModelCard({ photo, location, userId }) {
             {location}
           </span>
         </div>
+        <button onClick={() => {
+          router.push(`/models/${userId}`);
+        }}>View More</button>
       </div>
-    </Link>
   );
 }
