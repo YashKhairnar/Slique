@@ -4,7 +4,7 @@ import ImageGallery from "@/app/UIComponents/ImageGallery";
 import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
 import { prisma } from "@/lib/prisma";
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Model, User, MediaInfo } from "@prisma/client";
 
 
@@ -70,12 +70,8 @@ async function getS3Images(userId: string) {
 
 
 
-export default async function ModelPage({
-  params,
-}: {
-  params: Promise <{ userId: string }>;
-}) {
-  const {userId} = await params
+export default async function ModelPage() {
+  const {userId} = useParams()
   // console.log(userId)
   // Fetch both model details and S3 images concurrently
   const [modelDetails, s3ImagesData] = await Promise.all([
