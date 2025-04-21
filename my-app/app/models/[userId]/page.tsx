@@ -3,84 +3,56 @@ import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
-import { prisma } from "@/lib/prisma";
-import { notFound, useParams } from 'next/navigation';
-import { Model, User, MediaInfo } from "@prisma/client";
+import { notFound } from 'next/navigation';
+import { useEffect, useState } from "react";
 
 
-interface ModelDetails extends Model {
-  user: User;
-  mediaInfo?: MediaInfo;
-  basicInfo?: {
-    firstname?: string;
-  };
-}
+export default async function ModelPage({
+  params,
+}: {
+  params: Promise <{ userId: string }>;
+}) {
+  const {userId} = await params
 
+  const [modelDetails, setModelDetails] = useState(null)
+  const [ s3ImagesData, setS3ImagesData] = useState({})
 
-async function getModelDetails(userId: string) {
-  if (!userId) {
-    return null;
-  }
-
-  try {
-    const modelDetails = await prisma.model.findFirst({
-      where: { userId: userId },
-      include: { 
-        user: true ,
-        reviewsReceived: true
-      },
-    });
-    //console.log(modelDetails)
-    return modelDetails;
-
-  } catch (error) {
-    console.error("Error fetching model details:", error);
-    return null;
-  }
-}
-
-async function getS3Images(userId: string) {
-  try {
-      
-      const response = await fetch(`/api/s3fetch/${userId}`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-        }
-      });
-
-      if (!response.ok) {
-          throw new Error(`Failed to fetch images: ${response.status}`);
+  useEffect(()=>{
+    const getModelDetails = async()=>{
+      try{
+        const res = await fetch(`/api/getModelDetails/${userId}`)
+        if( !res.ok) throw new Error(`HTTP error! Status: ${res.status}`)
+        const data = await res.json()
+        setModelDetails(data)
       }
+      catch(error){
+        console.error("Error fetching model details:", error);
+      }
+    }
 
-      const data = await response.json();
-      //console.log('S3 Images Data:', data); // Debug log
-      return data;
+    const getS3ImagesData = async()=>{
+      try{
+        const response = await fetch(`/api/s3fetch/${userId}`,
+          {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+          }
+        });
 
-  } catch (error) {
-      console.error('Error fetching S3 images:', error);
-      return {
-          mainImage: null,
-          detailedImages: []
-      };
-  }
-}
+        if (!response.ok) throw new Error(`Failed to fetch images: ${response.status}`);
 
+        const data = await response.json();
+        setS3ImagesData(data)
+      }
+      catch(error){  
+        console.error("Error fetching S3 images:", error);
+      }
+    }
+    getModelDetails();
+    getS3ImagesData();
+  },[userId])
 
-
-
-export default async function ModelPage() {
-  const {userId} = useParams()
-  // console.log(userId)
-  // Fetch both model details and S3 images concurrently
-  const [modelDetails, s3ImagesData] = await Promise.all([
-    getModelDetails(userId),
-    getS3Images(userId)
-  ]);
-
-  // console.log("Model Details:", modelDetails);
-  // console.log("S3 Images Data:", s3ImagesData);
 
   if (!modelDetails) {
     notFound();
@@ -96,7 +68,6 @@ export default async function ModelPage() {
     }
   };
 
-  // console.log(enhancedModelDetails)
 
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
