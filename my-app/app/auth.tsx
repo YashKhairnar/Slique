@@ -16,7 +16,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: PrismaAdapter(prisma),
   
   // Enable debug mode in development
-  debug: process.env.NODE_ENV === 'development',
+  debug: process.env.NODE_ENV === 'production',
   
   ...authConfig, //session is destructured in authCOnfig.tsx
 
