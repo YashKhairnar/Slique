@@ -4,7 +4,7 @@ import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
-import {useParams } from 'next/navigation';
+import {notFound, useParams } from 'next/navigation';
 import { useEffect, useState } from "react";
 
 
