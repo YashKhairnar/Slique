@@ -122,11 +122,12 @@ export default function ModelPage() {
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
       {/* Form Details */}
       <div className="container mx-auto py-8 px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-          <div className="lg:col-span-2">
+
+        <div className="grid grid-cols-3 lg:grid-cols-3 gap-6 mb-10 w-full">
+          <div className="col-span-2">
             <ModelInfoCard modelDetails={enhancedModelDetails} />
           </div>
-          <div className="lg:col-span-1">
+          <div className="col-span-1">
             <ReqBox modelDetails={enhancedModelDetails} modelId={modelId} />
           </div>
         </div>
