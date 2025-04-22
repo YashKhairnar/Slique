@@ -22,7 +22,7 @@ export async function middleware(request:NextRequest){
 }
 
 export const config = {
-    matcher : ["/message", "/jobsPortal", "/quotation"]
+    matcher : ["/message", "/jobsPortal", "/quotation", "/mySchedule"]
 }
 
 
