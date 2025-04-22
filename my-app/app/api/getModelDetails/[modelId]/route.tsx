@@ -11,7 +11,7 @@ export async function GET(
 
   try {
     const modelDetails = await prisma.model.findFirst({
-      where: { id: modelId }, // Changed userId to id assuming your model has an 'id' field
+      where: { userId: modelId }, // Changed userId to id assuming your model has an 'id' field
       include: {
         user: true,
         reviewsReceived: true
