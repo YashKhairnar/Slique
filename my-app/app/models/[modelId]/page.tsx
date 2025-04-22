@@ -4,7 +4,7 @@ import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
-import { notFound, useParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useEffect, useState } from "react";
 
 // Define types for your data
@@ -116,7 +116,7 @@ export default function ModelPage() {
     }
   };
   
-  console.log("Enhanced Model Details:", enhancedModelDetails);
+  // console.log("Enhanced Model Details:", enhancedModelDetails);
 
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
