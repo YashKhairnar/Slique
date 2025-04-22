@@ -10,15 +10,15 @@ import { useEffect, useState } from "react";
 
 export default function ModelPage() {
   const {userId} = useParams()
-  console.log(userId)
-  const [modelDetails, setModelDetails] = useState(null)
+  const [modelDetails, setModelDetails] = useState({})
   const [ s3ImagesData, setS3ImagesData] = useState({})
 
   useEffect(()=>{
     const getModelDetails = async()=>{
       try{
         const res = await fetch(`/api/getModelDetails/${userId}`)
-        if( !res.ok) throw new Error(`HTTP error! Status: ${res.status}`)
+        if( !res.ok) 
+          throw new Error(`HTTP error! Status: ${res.status}`)
         const data = await res.json()
         setModelDetails(data.ModelDetails)
       }
@@ -66,42 +66,41 @@ export default function ModelPage() {
     }
   };
 
-  // console.log("enhancedModelDetails", enhancedModelDetails)
+  console.log("enhancedModelDetails", enhancedModelDetails)
 
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
       hello world
-      {modelDetails}
       {/* Form Details */}
-      <div className="container mx-auto min-h-screen">
+      {/* <div className="container mx-auto min-h-screen">
         <div className="flex flex-row justify-center items-start space-y-6 h-full">
           <ModelInfoCard modelDetails={enhancedModelDetails} />
           <ReqBox modelDetails={enhancedModelDetails} modelId={userId}></ReqBox>
         </div>
-        
+         */}
         {/* Image Gallery */}
-        <div>
+        {/* <div>
         <ImageGallery
           firstname={enhancedModelDetails.basicInfo?.firstname || 'Model'}
           lastname = {enhancedModelDetails.basicInfo?.lastname || 'Model'}
           detailedImages={enhancedModelDetails.mediaInfo?.detailedImages|| []}
           mainImage={enhancedModelDetails.mediaInfo?.mainImage || null}
         />
-        </div>
+        </div> */}
 
         {/* Catalogue, reviews and Request Form */}
-        <div className="flex flex-col w-full justify-center items-start space-x-4 p-4">
+        {/* <div className="flex flex-col w-full justify-center items-start space-x-4 p-4"> */}
           {/* Catelogue */}
-           <Catalogue modelDetails={enhancedModelDetails} />
+           {/* <Catalogue modelDetails={enhancedModelDetails} /> */}
             {/* Reviews Section */}
            {/* <ReviewsSection  reviews={enhancedModelDetails.recievedReviews}/> */}
-        </div>
+        {/* </div> */}
           {/* Right Side (Sticky Request Form) */}
           {/* <div className="w-2/6 sticky top-4">                                                          
             <RequestForm modelId={enhancedModelDetails.userId} />
           </div> */}
         
-      </div> 
+      {/* </div>  */}
     </div>
   );
 }
