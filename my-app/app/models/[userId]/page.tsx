@@ -5,29 +5,29 @@
 // import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
 import {useParams } from 'next/navigation';
-// import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 
 export default function ModelPage() {
   const {userId} = useParams()
   console.log(userId)
-  // const [modelDetails, setModelDetails] = useState(null)
+  const [modelDetails, setModelDetails] = useState(null)
   // const [ s3ImagesData, setS3ImagesData] = useState({})
 
-  // useEffect(()=>{
-  //   const getModelDetails = async()=>{
-  //     try{
-  //       const res = await fetch(`/api/getModelDetails/${userId}`)
-  //       if( !res.ok) throw new Error(`HTTP error! Status: ${res.status}`)
-  //       const data = await res.json()
-  //       setModelDetails(data)
-  //     }
-  //     catch(error){
-  //       console.error("Error fetching model details:", error);
-  //     }
-  //   }
-  //   getModelDetails();
-  // },[userId])
+  useEffect(()=>{
+    const getModelDetails = async()=>{
+      try{
+        const res = await fetch(`/api/getModelDetails/${userId}`)
+        if( !res.ok) throw new Error(`HTTP error! Status: ${res.status}`)
+        const data = await res.json()
+        setModelDetails(data)
+      }
+      catch(error){
+        console.error("Error fetching model details:", error);
+      }
+    }
+    getModelDetails();
+  },[userId])
 
   // useEffect(()=>{
   //   const getS3ImagesData = async()=>{
@@ -71,6 +71,7 @@ export default function ModelPage() {
   return (
     <div className="min-h-screen w-full flex flex-col space-y-5 bg-white">
       hello world
+      {modelDetails}
       {/* Form Details */}
       {/* <div className="container mx-auto min-h-screen">
         <div className="flex flex-row justify-center items-start space-y-6 h-full">
