@@ -27,6 +27,7 @@ export default function ModelPage() {
         console.error("Error fetching model details:", error);
       }
     }
+    
     getModelDetails();
   },[modelId])
 
