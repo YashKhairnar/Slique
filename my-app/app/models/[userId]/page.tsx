@@ -20,6 +20,7 @@ export default function ModelPage() {
         if( !res.ok) 
           throw new Error(`HTTP error! Status: ${res.status}`)
         const data = await res.json()
+        console.log(data.ModelDetails)
         setModelDetails(data.ModelDetails)
       }
       catch(error){

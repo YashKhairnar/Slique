@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 export async function GET(
   { params }: { params: Promise<{userId : string}> }
@@ -14,7 +14,7 @@ export async function GET(
           reviewsReceived: true
         },
       });
-      //console.log(modelDetails)
+      console.log(modelDetails)
       return NextResponse.json({"ModelDetails": modelDetails});
   
     } catch (error) {
