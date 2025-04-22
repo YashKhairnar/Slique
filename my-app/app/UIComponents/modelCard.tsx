@@ -29,7 +29,9 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
           className="w-full object-cover"
         />
       </div>
-      <div className="flex items-center space-x-2 p-4">
+
+      <div className="flex items-center justify-between space-x-2 p-4">
+        <div className='flex'>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -48,13 +50,12 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
         <span className="text-sm text-gray-600 flex items-center">
           {location}
         </span>
-      </div>
-      <div className="px-4 pb-4">
+        </div>
+
         <button 
           onClick={handleViewMore}
-          className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition-colors"
         >
-          View More
+          <img width="16" height="16" src="https://img.icons8.com/small/16/external-link-squared.png" alt="external-link-squared"/>
         </button>
       </div>
     </div>
