@@ -26,7 +26,10 @@ export default function ModelPage() {
         console.error("Error fetching model details:", error);
       }
     }
+    getModelDetails();
+  },[userId])
 
+  useEffect(()=>{
     const getS3ImagesData = async()=>{
       try{
         const response = await fetch(`/api/s3fetch/${userId}`,
@@ -46,10 +49,8 @@ export default function ModelPage() {
         console.error("Error fetching S3 images:", error);
       }
     }
-    getModelDetails();
     getS3ImagesData();
   },[userId])
-
 
   if (!modelDetails) {
     notFound();
