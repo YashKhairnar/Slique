@@ -1,11 +1,11 @@
 import { prisma } from "@/lib/prisma";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(req:NextRequest,
+export async function GET(
   { params }: { params: Promise<{userId : string}> }
 ) {
    const {userId} = await params
-  
+   
     try {
       const modelDetails = await prisma.model.findFirst({
         where: { userId: userId },
@@ -15,10 +15,13 @@ export async function GET(req:NextRequest,
         },
       });
       //console.log(modelDetails)
-      return modelDetails;
+      return NextResponse.json({"ModelDetails": modelDetails});
   
     } catch (error) {
       console.error("Error fetching model details:", error);
-      return null;
+      return NextResponse.json(
+        { error: 'Failed to fetch model details' },
+        { status: 500 }
+    );
     }
   }
