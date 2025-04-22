@@ -8,12 +8,14 @@ import NotificationPopup from "./notificationButton";
 import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
 import { socket } from "../../../socket";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [userType, setUserType] = useState<string | null>(null);
   const { data: session } = useSession();
   const userId = session?.user?.id
   const router = useRouter();
+  const pathName = usePathname();
 
   const [isConnected, setIsConnected] = useState(false);
   const [transport, setTransport] = useState("N/A");
@@ -79,12 +81,16 @@ export default function Navbar() {
     <nav className="border-b sticky top-0 bg-white z-50">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex justify-center items-center space-x-6">
+
           <Link href="/" className="font-bold text-2xl">GLUCK</Link>
           {userType !== 'model' && (
             <Link href="/quotation" className="text-sm">Request a Quote</Link>
           )}
+
           <Link href="/jobsPortal" className="text-sm">Casting Place</Link>
+
           <Link href="/" className="text-sm">Community</Link>
+
           <div className="flex space-x-1 items-center">
             <Link href="/message" className="text-sm" onClick={clearNotifications}>Message</Link>
             {msgCount>0 && (<div className="p-1 rounded-full text-white bg-red-500"></div>)}
@@ -93,7 +99,7 @@ export default function Navbar() {
         </div>
         
         {/* Login button if not authenticated and not on the login page */}
-        {!session?.user &&(
+        {!session?.user && pathName!=='/auth/login' &&(
           <Link href="/auth/login">
             <button className="border rounded-md bg-black text-white px-4 py-2">
               Login
