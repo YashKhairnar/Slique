@@ -91,7 +91,7 @@ export default function ModelPage() {
         {/* Catalogue, reviews and Request Form */}
         <div className="flex flex-col w-full justify-center items-start space-x-4 p-4">
           {/* Catelogue */}
-           <Catalogue modelDetails={enhancedModelDetails} />
+           {/* <Catalogue modelDetails={enhancedModelDetails} /> */}
             {/* Reviews Section */}
            {/* <ReviewsSection  reviews={enhancedModelDetails.recievedReviews}/> */}
         </div>
