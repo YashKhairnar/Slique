@@ -3,27 +3,35 @@ import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 export async function GET(
-  { params }:{params:Promise<{userId:string}>}
+  request: Request,
+  { params }: { params: { modelId: string } }
 ) {
-   const userId = (await params).userId;
-   console.log(userId)
+  const modelId = params.modelId;
+  console.log("Fetching model with ID:", modelId);
 
-    try {
-      const modelDetails = await prisma.model.findFirst({
-        where: { userId: userId },
-        include: { 
-          user: true ,
-          reviewsReceived: true
-        },
-      });
-      console.log(modelDetails)
-      return NextResponse.json({"ModelDetails": modelDetails});
-  
-    } catch (error) {
-      console.error("Error fetching model details:", error);
+  try {
+    const modelDetails = await prisma.model.findFirst({
+      where: { id: modelId }, // Changed userId to id assuming your model has an 'id' field
+      include: {
+        user: true,
+        reviewsReceived: true
+      },
+    });
+    
+    if (!modelDetails) {
       return NextResponse.json(
-        { error: 'Failed to fetch model details' },
-        { status: 500 }
-    );
+        { error: 'Model not found' },
+        { status: 404 }
+      );
     }
+
+    console.log("Found model details:", modelDetails);
+    return NextResponse.json({ "ModelDetails": modelDetails });
+  } catch (error) {
+    console.error("Error fetching model details:", error);
+    return NextResponse.json(
+      { error: 'Failed to fetch model details' },
+      { status: 500 }
+    );
   }
+}

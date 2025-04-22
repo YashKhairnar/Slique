@@ -2,16 +2,22 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-export default function ModelCard({ photo, location, modelId }) {
-  const router = useRouter();
+interface ModelCardProps {
+  photo: string;
+  location: string;
+  modelId: string;
+}
 
+export default function ModelCard({ photo, location, modelId }: ModelCardProps) {
+  const router = useRouter();
+  
   const handleViewMore = () => {
     router.push(`/models/${modelId}`);
   };
-
+  
   return (
     <div
-      className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+      className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer rounded-lg overflow-hidden"
       data-v0-t="card"
     >
       <div className="relative">
@@ -20,9 +26,9 @@ export default function ModelCard({ photo, location, modelId }) {
           alt="Model"
           height={400}
           width={300}
+          className="w-full object-cover"
         />
       </div>
-
       <div className="flex items-center space-x-2 p-4">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -43,7 +49,14 @@ export default function ModelCard({ photo, location, modelId }) {
           {location}
         </span>
       </div>
-      <button onClick={handleViewMore}>View More</button>
+      <div className="px-4 pb-4">
+        <button 
+          onClick={handleViewMore}
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition-colors"
+        >
+          View More
+        </button>
+      </div>
     </div>
   );
 }
