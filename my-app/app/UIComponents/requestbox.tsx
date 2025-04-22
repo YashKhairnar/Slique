@@ -85,7 +85,7 @@ export default function ReqBox({ modelDetails, modelId }) {
   };
 
   return (
-    <div className="flex flex-col w-2/6 h-[300px] p-4 m-4 justify-center rounded-lg border border-gray-300 shadow-lg bg-white">
+    <div className="flex flex-col w-full h-[300px] p-6 m-6 justify-center rounded-lg border border-gray-300 shadow-lg bg-white">
       {userType === "client" && (
         <div className="flex flex-col justify-start border rounded-md p-4 bg-gray-50 h-fit">
           <span className="text-2xl text-black font-bold mb-4">

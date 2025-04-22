@@ -1,6 +1,6 @@
 export default function ModelInfoCard({ modelDetails }) {
   return (
-    <div className=" bg-gray-700 text-white rounded-lg p-6 m-6 w-4/6 h-[300px] border border-gray-500 shadow-lg">
+    <div className=" bg-gray-700 text-white p-6 m-6 w-full h-[300px] rounded-lg border border-gray-300 shadow-lg">
 
       <div className="grid grid-cols-3 gap-10">
         {Object.entries(modelDetails.modelInfo).map(([key, value]) => (
