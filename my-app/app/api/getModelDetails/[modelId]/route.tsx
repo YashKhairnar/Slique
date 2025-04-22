@@ -4,9 +4,9 @@ import { NextResponse } from "next/server";
 
 export async function GET(
   request: Request,
-  { params }: { params: { modelId: string } }
+  { params }: { params: Promise<{ modelId: string }> }
 ) {
-  const modelId = params.modelId;
+  const modelId = (await params).modelId;
   console.log("Fetching model with ID:", modelId);
 
   try {
