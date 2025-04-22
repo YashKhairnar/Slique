@@ -12,11 +12,11 @@ const nextConfig: NextConfig = {
       },
       {
         hostname : 'img.icons8.com'
-      },
-      // {   
-      //   hostname:"img.icons8.com"
+      }, 
+      // {
+      //   hostname : 'https://gluckawsbucket.s3.ap-southeast-2.amazonaws.com'
       // }
-    ], // Add Google's image domain
+    ], 
   },
 
   eslint:{

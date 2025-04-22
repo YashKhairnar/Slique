@@ -47,7 +47,7 @@ export default function ModelList() {
               key={index}
               photo={model.mediaInfo.mainImage}
               location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-              userId={model.userId}
+              modelId={model.userId}
             />
           ))}
         </div>
@@ -61,7 +61,7 @@ export default function ModelList() {
                 key={index}
                 photo={model.mediaInfo.mainImage}
                 location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-                userId={model.userId}
+                modelId={model.userId}
               />
             ))}
           </div>
