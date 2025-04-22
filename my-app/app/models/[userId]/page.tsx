@@ -1,10 +1,10 @@
 'use client'
-// import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
-// import ReqBox from "@/app/UIComponents/requestbox";
-// import ImageGallery from "@/app/UIComponents/ImageGallery";
-// import Catalogue from "@/app/UIComponents/catalogue";
+import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
+import ReqBox from "@/app/UIComponents/requestbox";
+import ImageGallery from "@/app/UIComponents/ImageGallery";
+import Catalogue from "@/app/UIComponents/catalogue";
 // import ReviewsSection from "@/app/UIComponents/reviewSection";
-import {useParams } from 'next/navigation';
+import {notFound,useParams } from 'next/navigation';
 import { useEffect, useState } from "react";
 
 
@@ -12,7 +12,7 @@ export default function ModelPage() {
   const {userId} = useParams()
   console.log(userId)
   const [modelDetails, setModelDetails] = useState(null)
-  // const [ s3ImagesData, setS3ImagesData] = useState({})
+  const [ s3ImagesData, setS3ImagesData] = useState({})
 
   useEffect(()=>{
     const getModelDetails = async()=>{
@@ -20,7 +20,7 @@ export default function ModelPage() {
         const res = await fetch(`/api/getModelDetails/${userId}`)
         if( !res.ok) throw new Error(`HTTP error! Status: ${res.status}`)
         const data = await res.json()
-        setModelDetails(data)
+        setModelDetails(data.ModelDetails)
       }
       catch(error){
         console.error("Error fetching model details:", error);
@@ -29,42 +29,42 @@ export default function ModelPage() {
     getModelDetails();
   },[userId])
 
-  // useEffect(()=>{
-  //   const getS3ImagesData = async()=>{
-  //     try{
-  //       const response = await fetch(`/api/s3fetch/${userId}`,
-  //         {
-  //           method: 'GET',
-  //           headers: {
-  //             'Content-Type': 'application/json',
-  //         }
-  //       });
+  useEffect(()=>{
+    const getS3ImagesData = async()=>{
+      try{
+        const response = await fetch(`/api/s3fetch/${userId}`,
+          {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+          }
+        });
 
-  //       if (!response.ok) throw new Error(`Failed to fetch images: ${response.status}`);
+        if (!response.ok) throw new Error(`Failed to fetch images: ${response.status}`);
 
-  //       const data = await response.json();
-  //       setS3ImagesData(data)
-  //     }
-  //     catch(error){  
-  //       console.error("Error fetching S3 images:", error);
-  //     }
-  //   }
-  //   getS3ImagesData();
-  // },[userId])
+        const data = await response.json();
+        setS3ImagesData(data)
+      }
+      catch(error){  
+        console.error("Error fetching S3 images:", error);
+      }
+    }
+    getS3ImagesData();
+  },[userId])
 
-  // if (!modelDetails) {
-  //   notFound();
-  // }
+  if (!modelDetails) {
+    notFound();
+  }
 
-  // // Merge model details with S3 images
-  // const enhancedModelDetails = {
-  //   ...modelDetails,
-  //   mediaInfo: {
-  //     ...modelDetails.mediaInfo,
-  //     mainImage: s3ImagesData.mainImage, //|| modelDetails.mediaInfo?.mainImage,
-  //     detailedImages: s3ImagesData.detailedImages //|| modelDetails.mediaInfo?.detailedImages || []
-  //   }
-  // };
+  // Merge model details with S3 images
+  const enhancedModelDetails = {
+    ...modelDetails,
+    mediaInfo: {
+      ...modelDetails.mediaInfo,
+      mainImage: s3ImagesData.mainImage, //|| modelDetails.mediaInfo?.mainImage,
+      detailedImages: s3ImagesData.detailedImages //|| modelDetails.mediaInfo?.detailedImages || []
+    }
+  };
 
   // console.log("enhancedModelDetails", enhancedModelDetails)
 
@@ -73,35 +73,35 @@ export default function ModelPage() {
       hello world
       {modelDetails}
       {/* Form Details */}
-      {/* <div className="container mx-auto min-h-screen">
+      <div className="container mx-auto min-h-screen">
         <div className="flex flex-row justify-center items-start space-y-6 h-full">
           <ModelInfoCard modelDetails={enhancedModelDetails} />
           <ReqBox modelDetails={enhancedModelDetails} modelId={userId}></ReqBox>
-        </div> */}
+        </div>
         
         {/* Image Gallery */}
-        {/* <div>
+        <div>
         <ImageGallery
           firstname={enhancedModelDetails.basicInfo?.firstname || 'Model'}
           lastname = {enhancedModelDetails.basicInfo?.lastname || 'Model'}
           detailedImages={enhancedModelDetails.mediaInfo?.detailedImages|| []}
           mainImage={enhancedModelDetails.mediaInfo?.mainImage || null}
         />
-        </div> */}
+        </div>
 
         {/* Catalogue, reviews and Request Form */}
-        {/* <div className="flex flex-col w-full justify-center items-start space-x-4 p-4"> */}
+        <div className="flex flex-col w-full justify-center items-start space-x-4 p-4">
           {/* Catelogue */}
-           {/* <Catalogue modelDetails={enhancedModelDetails} /> */}
+           <Catalogue modelDetails={enhancedModelDetails} />
             {/* Reviews Section */}
            {/* <ReviewsSection  reviews={enhancedModelDetails.recievedReviews}/> */}
-        {/* </div> */}
+        </div>
           {/* Right Side (Sticky Request Form) */}
-          {/*<div className="w-2/6 sticky top-4">                                                          
+          {/* <div className="w-2/6 sticky top-4">                                                          
             <RequestForm modelId={enhancedModelDetails.userId} />
-          </div>*/}
+          </div> */}
         
-      {/* </div>  */}
+      </div> 
     </div>
   );
 }
