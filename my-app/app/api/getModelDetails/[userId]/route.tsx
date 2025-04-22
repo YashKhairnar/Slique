@@ -2,9 +2,10 @@ import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 export async function GET(
-  { params }: { params: {userId : string} }
+  { params }:{params:Promise<{userId:string}>}
 ) {
-   const userId = params.userId
+   const userId = (await params).userId;
+   console.log(userId)
 
     try {
       const modelDetails = await prisma.model.findFirst({

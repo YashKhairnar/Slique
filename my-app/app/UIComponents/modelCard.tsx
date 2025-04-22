@@ -2,11 +2,11 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-export default function ModelCard({ photo, location, userId }) {
+export default function ModelCard({ photo, location, modelId }) {
   const router = useRouter();
 
   const handleViewMore = () => {
-    router.push(`/models/${userId}`);
+    router.push(`/models/${modelId}`);
   };
 
   return (
