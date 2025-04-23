@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { getUserType } from "../actions/getUserType";
 
 export default function ReqBox({ modelDetails, modelId }) {
-  
   const { data: session } = useSession();
   const clientId = session?.user?.id;
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -92,7 +91,7 @@ export default function ReqBox({ modelDetails, modelId }) {
             Like or DM the model for proposing your contract
           </span>
           <div className="flex w-full justify-around space-x-2 mb-4">
-            <LikeButton modelId={modelId} />
+            <LikeButton  modelId={modelId} />
             <button
               className="border rounded-md px-4 py-2"
               onClick={startConversation}

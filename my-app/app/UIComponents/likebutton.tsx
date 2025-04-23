@@ -1,28 +1,45 @@
 'use client';
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 
 export default function LikeButton({ modelId }) {
-  const [liked, setLiked] = useState(false);
+  const [likedStatus, setLiked] = useState(false);
   const { data: session } = useSession();
   const clientId = session?.user?.id;
   
+  //get the liked status of the model
+  const getLikedStatus = async()=>{
+    const res = await fetch(`/api/getModelLikedStatus?clientId=${clientId}&modelId=${modelId}`);
+    if (!res.ok) {
+      throw new Error("Failed to fetch liked status");
+    }
+    const data = await res.json();
+    const currentLikedStatus = data.likedStatus;
+    setLiked(currentLikedStatus);
+  }
+  //to get the liked status of the model
+  useEffect(()=>{
+    getLikedStatus();
+  },[modelId, clientId]);
+  
+  //to handle when the like button is clicked
   const handleLikeButtonClick = async (e) => {
     e.stopPropagation();
-    setLiked((prevLiked) => !prevLiked);
+    setLiked((prevLikedStatus) => !prevLikedStatus);
 
     const response = await fetch('/api/likeModel', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ clientId, modelId }),
+      body: JSON.stringify({ clientId, modelId, likedStatus }),
     });
 
     const data = await response.json();
+    const resLikedStatus = data.likedStatus;
     if (response.ok) {
       console.log('Model liked successfully:', data);
+      setLiked(resLikedStatus)
     } else {
       console.error('Error liking model:', data);
     }
@@ -35,7 +52,7 @@ export default function LikeButton({ modelId }) {
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        className={`w-5 h-5 ${liked ? "fill-current text-red-500 stroke-none" : "text-white"}`}
+        className={`w-5 h-5 ${likedStatus ? "fill-current text-red-500 stroke-none" : "text-white"}`}
         viewBox="0 0 24 24"
         fill="none"
         stroke="black"

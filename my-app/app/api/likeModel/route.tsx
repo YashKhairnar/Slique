@@ -3,24 +3,36 @@ import { prisma } from "@/lib/prisma";
 
 
 export async function POST(req: NextRequest) {
-  const { clientId, modelId } = await req.json();
-//   console.log("client Id", clientId, "model Id",modelId)
-//   return 
+  const { clientId, modelId, likedStatus } = await req.json();
+
   if (!clientId || !modelId) {
     return NextResponse.json({ error: 'Client ID and Model ID are required' }, { status: 400 });
   }
 
   try {
     // Create a new like entry
-    const like = await prisma.like.create({
-      data: {
-        clientId,
-        modelId,
-      },
-    });
+    if(!likedStatus){
+      const like = await prisma.like.create({
+        data: {
+          clientId,
+          modelId,
+        },
+      });
+      return NextResponse.json({ likedStatus: true }, {status:200});
+    }
+    else{
+      const dislike = await prisma.like.delete({
+        where : {
+          clientId_modelId :{
+           clientId : clientId,
+           modelId : modelId,
+          }
+        },
+      });
+      return NextResponse.json({ likedStatus: false }, {status:200});
+    }
 
-    return NextResponse.json({ message: 'Model liked successfully', like });
   } catch (error) {
-    return NextResponse.json({ error: 'An error occurred while liking the model' }, { status: 500 });
+    return NextResponse.json({ error: 'An error occurred while liking/disliking the model' }, { status: 500 });
   }
 }
