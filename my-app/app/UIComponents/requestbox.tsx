@@ -181,7 +181,7 @@ export default function ReqBox({ modelDetails, modelId }) {
               </button>
 
               <button
-                className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all"
+                className="border rounded-md px-4 py-2 bg-[#82E0D4] hover:bg-[#6BC4B8] text-white transition-colors duration-200"
                 onClick={sendInvite}
               >
                 Send Invitation

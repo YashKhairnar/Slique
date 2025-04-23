@@ -149,8 +149,7 @@ export default function ModelPage() {
         
         {/* Reviews Section - Uncomment when ready */}
         <div className="mt-10">
-          reviews section
-          {/* <ReviewsSection reviews={enhancedModelDetails.recievedReviews} /> */}
+          <ReviewsSection reviews={enhancedModelDetails.recievedReviews || []} />
         </div>
       </div>
     </div>

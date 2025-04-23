@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react';
 import { FaStar, FaUserCircle } from 'react-icons/fa';
-import { BsThreeDots } from 'react-icons/bs';
 import Image from 'next/image';
 
 // Sample review data (replace with your actual data)
@@ -44,7 +43,7 @@ const StarRating = ({ rating }: { rating: number }) => {
 
 const ReviewCard = ({ review }: { review: typeof REVIEWS[0] }) => {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+    <div className="bg-gray-200 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
       <div className="flex justify-between items-start mb-4">
         <div className="flex gap-4">
           {review.userImage ? (
@@ -68,21 +67,21 @@ const ReviewCard = ({ review }: { review: typeof REVIEWS[0] }) => {
             </div>
           </div>
         </div>
-        <button className="text-gray-400 hover:text-gray-600">
-          <BsThreeDots className="w-5 h-5" />
-        </button>
       </div>
       <p className="text-gray-600 leading-relaxed">{review.comment}</p>
     </div>
   );
 };
 
-const ReviewsSection = (reviews) => {
+const ReviewsSection = ({reviews}) => {
+  if(reviews.length === 0) {
+    reviews = REVIEWS;
+  }
   const [sortBy, setSortBy] = useState('newest');
   const averageRating = REVIEWS.reduce((acc, review) => acc + review.rating, 0) / REVIEWS.length;
 
   return (
-    <div className=" relative w-full mx-auto p-6">
+    <div className=" relative w-full mx-auto">
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
         <div>
