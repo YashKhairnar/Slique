@@ -3,10 +3,11 @@
 import { FiDownload } from "react-icons/fi";
 import { useState } from 'react';
 import Image from "next/image";
+import BasicInfo from "./modelregister/BasicInfo";
+import { DivideCircle } from "lucide-react";
 
 export default function ImageGallery({
-  firstname,
-  lastname,
+  modelDetails,
   detailedImages = [],
   mainImage = []
 }) {
@@ -19,9 +20,27 @@ export default function ImageGallery({
     <div className="w-full p-4">
       {/* Header */}
       <div className="flex justify-between items-center mb-4">
-        <h2 className="font-bold text-3xl md:text-4xl uppercase">
-          {firstname} {lastname}
-        </h2>
+        <div className="flex flex-col">
+          <h1 className="font-bold text-3xl md:text-4xl uppercase">{modelDetails.basicInfo.firstname} {modelDetails.basicInfo.lastname}</h1>
+          <div className="flex items-center space-x-2 mt-2 text-xl">
+            <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-map-pin h-4 w-4"
+            >
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <p>{modelDetails.basicInfo.location.country} {modelDetails.basicInfo.location.city}</p>
+          </div> 
+        </div>
         <button className="flex items-center px-3 py-2 text-sm border rounded-md bg-gray-100 hover:bg-gray-200 transition">
           <FiDownload className="mr-1" />
           CompCard
