@@ -3,7 +3,7 @@ import ModelInfoCard from "@/app/UIComponents/modelInfoCard";
 import ReqBox from "@/app/UIComponents/requestbox";
 import ImageGallery from "@/app/UIComponents/ImageGallery";
 import Catalogue from "@/app/UIComponents/catalogue";
-// import ReviewsSection from "@/app/UIComponents/reviewSection";
+import ReviewsSection from "@/app/UIComponents/reviewSection";
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from "react";
 
@@ -148,9 +148,10 @@ export default function ModelPage() {
         </div>
         
         {/* Reviews Section - Uncomment when ready */}
-        {/* <div className="mt-10">
-          <ReviewsSection reviews={enhancedModelDetails.recievedReviews} />
-        </div> */}
+        <div className="mt-10">
+          reviews section
+          {/* <ReviewsSection reviews={enhancedModelDetails.recievedReviews} /> */}
+        </div>
       </div>
     </div>
   );

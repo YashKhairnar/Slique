@@ -38,7 +38,7 @@ const TabButton = ({
 
 // Portfolio Gallery Component
 const PortfolioGallery = ({ images }: { images: string[] }) => (
-  <div className="h-[800px] overflow-y-auto space-y-4 w-full">
+  <div className="h-full w-full grid grid-cols-2 gap-2 overflow-y-auto p-2">
     {images.map((image, index) => (
       <Image
         key={index}
@@ -130,10 +130,8 @@ const ExperienceCard = ({exp})=>{
 
 
 export default function Catalogue({ modelDetails }) {
- 
   const [activeTab, setActiveTab] = useState<TabType>("Portfolio");
   const experiences = modelDetails.workInfo || [];
-
 
   const renderContent = () => {
     switch (activeTab) {
@@ -163,8 +161,8 @@ export default function Catalogue({ modelDetails }) {
   };
 
   return (
-    <div className="relative h-[800px] w-full mx-auto p-6 flex flex-col shadow-lg rounded-xl bg-white">
-      <div className="sticky top-0 justify-between p-2 border-b z-10">
+    <div className="relative h-[600px] w-full mx-auto p-6 flex flex-col shadow-lg rounded-xl bg-gray-100">
+      <div className="sticky top-0 justify-between p-2 border-b z-10 rounded-xl bg-white">
         {TABS.map((tab) => (
           <TabButton
             key={tab}
@@ -175,7 +173,7 @@ export default function Catalogue({ modelDetails }) {
         ))}
       </div>
 
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-hidden rounded-xl bg-white mt-2">
         {renderContent()}
       </div>
     </div>
