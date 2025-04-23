@@ -196,6 +196,7 @@ model Invitation {
 
 model Contract {
   id            String @id @default(cuid())
+  status        Boolean @default(false)
   jobId         String
   clientId      String
   modelId       String

@@ -135,8 +135,7 @@ export default function ModelPage() {
         {/* Image Gallery */}
         <div className="my-10">
           <ImageGallery
-            firstname={enhancedModelDetails.basicInfo?.firstname || 'Model'}
-            lastname={enhancedModelDetails.basicInfo?.lastname || ''}
+            modelDetails = {modelDetails}
             detailedImages={enhancedModelDetails.mediaInfo?.detailedImages || []}
             mainImage={enhancedModelDetails.mediaInfo?.mainImage || null}
           />
