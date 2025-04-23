@@ -10,8 +10,6 @@ import { useParams } from 'next/navigation';
 
 export default function JobDescription(){
   const {jobId} =  useParams(); // Extract job id from URL query params
-
-  
   const [job, setJob] = useState(null); // State to hold job details
   const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
   const [message, setMessage] = useState(''); // State for the message
@@ -35,11 +33,9 @@ export default function JobDescription(){
         console.error('Error fetching job details:', error);
       }
     };
-
     if (jobId) {
       fetchJobDetails();
     }
-
   }, [jobId]);
 
   useEffect(() => {
@@ -152,10 +148,10 @@ export default function JobDescription(){
               <div className="flex items-center gap-2">
 
               {/* Apply Button */}
-              {userType==='model' && (
-                <div>
+              {userType==='model' && !job.applicants.includes(userId) && (
+                <div className='flex'>
                   <button 
-                  className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+                  className="border rounded-md px-4 py-2 bg-[#82E0D4] hover:bg-[#6BC4B8] text-white transition-colors duration-200"
                   onClick={handleApplyClick}
                 >
                   Apply
@@ -179,12 +175,13 @@ export default function JobDescription(){
               {/* Job Information Card */}
               <div className="bg-white shadow rounded-lg p-4">
                 <div className="space-y-2 text-sm">
-                  <p><strong>Project Title:</strong> {job.title}</p>
-                  <p><strong>Director:</strong> {job.director}</p>
-                  <p><strong>Character Role:</strong> {job.characterRole}</p>
+                  <p><strong>Budget:</strong> {job.budget}</p>
+                  <p><strong>Vacancies:</strong> {job.modelsRequired}</p>
+                  <p><strong>Working hours per day:</strong> {job.hours}</p>
                   <p><strong>Gender Recruitment:</strong> {job.gender}</p>
+                  <p><strong>Content Type:</strong> {job.contentType}</p>
                   <p><strong>Contact Person:</strong> {job.client.contactPerson}</p>
-                  <p><strong>Application Deadline:</strong> {format(new Date(job.deadline), 'MMMM d, yyyy')}</p>
+                  <p><strong>Applicants: </strong>{job.applicants.length}</p>
                 </div>
               </div>
 
@@ -211,17 +208,28 @@ export default function JobDescription(){
 
             {/* Appearance Fee and Description Section */}
             <div className="col-span-1 md:col-span-2 space-y-8">
-              <div className="bg-white shadow rounded-lg p-6">
-                <div className="flex justify-between items-start mb-6">
-                  <h2 className="text-2xl font-bold">Appearance Fee</h2>
-                  <div className="text-2xl font-bold">{job.budget.toLocaleString()} Won per session (negotiable)</div>
+              <div className="bg-white shadow-md rounded-2xl p-6 h-full">
+                <div className="flex justify-between items-start mb-4">
+                  <h2 className="text-2xl font-bold text-gray-800">{job.title}</h2>
                 </div>
-                <p className="text-gray-600 mb-4">
-                  {job.description}
-                </p>
-                <button className="text-green-600 p-0">Read More</button>
+                        
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold text-gray-700 mb-1">Description</h3>
+                  <p className="text-gray-600 leading-relaxed">{job.description}</p>
+                </div>
+                        
+                {job.additionalInfo && (
+                  <div className="mt-4">
+                    <h4 className="text-md font-medium text-gray-700 mb-1">Additional Info</h4>
+                    <p className="text-gray-600">{job.additionalInfo}</p>
+                  </div>
+                )}
+            
+                {/* Uncomment below if you want a read more functionality */}
+                {/* <button className="mt-4 text-green-600 hover:underline font-medium">Read More</button> */}
               </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -246,7 +254,7 @@ export default function JobDescription(){
                 Cancel
               </button>
               <button 
-                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+                className="border rounded-md px-4 py-2 bg-[#82E0D4] hover:bg-[#6BC4B8] text-white transition-colors duration-200"
                 onClick={handleSubmitApplication}
               >
                 Submit Application

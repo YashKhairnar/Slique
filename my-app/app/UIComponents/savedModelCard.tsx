@@ -24,10 +24,10 @@ const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
         <div className="bg-gray-800 text-white rounded-lg p-6 h-full">
           <div className="grid grid-cols-3 gap-4">
             {Object.entries(modelInfo).map(([key, value]) => (
-              <div key={key}>
+              key!=="tattooDescription" ? <div key={key}>
                 <p className="text-lg text-gray-400 capitalize">{key}</p>
                 <p className='text-md text-white'>{value}</p>
-              </div>
+              </div>: null
             ))}
           </div>
         </div>
