@@ -40,9 +40,7 @@ export default function LikedModels() {
           {likedModels.map((like, index) => (
             <SavedModelCard
               key={index}
-              photo={like.model.mediaInfo.mainImage}
-              modelInfo={like.model.modelInfo}
-              basicInfo={like.model.basicInfo}
+              model = {like.model}
               modelId = {like.model.userId}
             />
           ))}
