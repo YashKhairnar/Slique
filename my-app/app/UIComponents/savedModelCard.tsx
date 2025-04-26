@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
+const ProfileCard = ({ model, modelId }) => {
   const router = useRouter()
 
   return (
@@ -10,8 +10,8 @@ const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
       <div className="w-1/5">
         <div className="relative rounded-lg overflow-hidden">
           <Image
-            alt={basicInfo.firstname}
-            src={photo}
+            alt={model.basicInfo.firstname}
+            src={model.mediaInfo.mainImage}
             layout="responsive"
             width={100}
             height={150}
@@ -23,7 +23,7 @@ const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
       <div className="w-3/5">
         <div className="bg-gray-800 text-white rounded-lg p-6 h-full">
           <div className="grid grid-cols-3 gap-4">
-            {Object.entries(modelInfo).map(([key, value]) => (
+            {Object.entries(model.modelInfo).map(([key, value]) => (
               key!=="tattooDescription" ? <div key={key}>
                 <p className="text-lg text-gray-400 capitalize">{key}</p>
                 <p className='text-md text-white'>{value}</p>
@@ -35,7 +35,7 @@ const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
 
       <div className="w-1/5 space-y-6">
         <div className="flex justify-between items-center">
-          <h3 className="text-2xl font-semibold">{basicInfo.firstname}</h3>
+          <h3 className="text-2xl font-semibold">{model.basicInfo.firstname}</h3>
         </div>
         <button
          onClick={()=>router.push(`/models/${modelId}`)}
@@ -58,7 +58,7 @@ const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
-          <span className="text-sm text-gray-500">Korea</span>
+          <span className="text-sm text-gray-500">{model.basicInfo.location.city}, {model.basicInfo.location.country}</span>
         </div>
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-500">Employment</span>
@@ -86,7 +86,7 @@ const ProfileCard = ({ photo, modelInfo, basicInfo, modelId }) => {
         </div>
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-500">Modeling experience</span>
-          <span className="font-medium">5 years</span>
+          <span className="font-medium">{model.YOE} years</span>
         </div>
       </div>
     </div>
