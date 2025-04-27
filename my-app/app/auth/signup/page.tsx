@@ -1,5 +1,5 @@
 'use client'
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +10,7 @@ import {signUpSchema} from "@/app/zod"
 
 export default function SignUp() {
   const [error, setError] = useState<string>('')
+  const [ showMessage, setShowMessage] = useState(false)
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(signUpSchema)
   })
@@ -25,15 +26,31 @@ export default function SignUp() {
       }
 
       //give a call to the emial verificaiton api
-      await fetch('/api/send_verification_email',{
+      try{
+        const res = await fetch('/api/send_verification_email',{
         method : "POST",
         headers : {
           'Content-Type':'application/json'
         },
         body:JSON.stringify({email:data.email}),
-      })
+          })
+          if(res.ok){
+            setShowMessage(true)
+          }
+        }catch(error){
+          console.log("Error in sending verification email", error)
+      }
 
-      alert('Please check your email to verify your account!')
+      //use effect to show verifcation card
+      useEffect(()=>{
+        if(showMessage){
+          const timer = setTimeout(()=>{
+            setShowMessage(false);
+          },5000)
+        return () => clearTimeout(timer);
+        }
+      },[showMessage])
+
       // After successful registration and email verification, sign in using credentials provider
       const signInResult = await signIn('credentials', {
         email: data.email,
@@ -106,6 +123,13 @@ export default function SignUp() {
             </button>
           </form>
   
+          {/* if clicked on signup , verify email */}
+          {showMessage && (
+            <div className="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded z-10">
+              Verification mail sent to your email !
+            </div>
+          )}
+
           {/* Login Link */}
           <div className="mt-8 text-center">
             <p className="text-gray-600">

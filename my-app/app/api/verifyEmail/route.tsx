@@ -40,7 +40,7 @@ export async function GET(req) {
 
     // Redirect to success page or show success message
     return NextResponse.redirect(
-      `${process.env.NEXT_PUBLIC_APP_URL}/verification_success`
+      `https://gluck-connect.vercel.app/verification_success`
     );
 
   } catch (error) {
