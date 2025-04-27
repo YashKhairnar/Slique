@@ -7,10 +7,11 @@ export async function POST(req: NextRequest) {
     const clientId = session?.user?.id;
     try {
         const obj = await req.json();  
-        const { steps, jobId, applicantId: modelId } = obj; // Destructuring for cleaner code
+        const { steps,applicantId,jobId} = obj; // Destructuring for cleaner code
+        console.log("Received data:", applicantId, jobId);
 
         // Ensure required fields are present
-        if (!jobId || !modelId || !steps || !Array.isArray(steps)) {
+        if (!jobId || !applicantId || !steps || !Array.isArray(steps)) {
             return NextResponse.json({ error: "Missing or invalid data" }, { status: 400 });
         }
 
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
         const existingContract = await prisma.contract.findFirst({
             where: {
                 jobId: jobId,
-                modelId: modelId,
+                modelId: applicantId,
                 clientId: clientId,
             }
         });
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
             res = await prisma.contract.create({
                 data: {
                     jobId: jobId,
-                    modelId: modelId,
+                    modelId: applicantId,
                     clientId: clientId,
                     contractSteps: steps,
                 }
@@ -54,6 +55,8 @@ export async function POST(req: NextRequest) {
     }
 }
 
+
+//get all contracts for a client
 export async function GET(req: NextRequest) {
     const session = await auth();
     const clientId = session?.user?.id;
