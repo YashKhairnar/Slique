@@ -71,14 +71,6 @@ const InvitationCard = ({ invitation }) => {
               Job Details
             </button>
           </Link>
-
-          {status === 'Accepted' && (
-          <div >
-            <button className="w-full py-2 px-4 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 transition-colors">
-              Start Contract
-            </button>
-          </div>
-        )}
         </div>
 
       </div>
