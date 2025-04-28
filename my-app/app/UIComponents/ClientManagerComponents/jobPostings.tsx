@@ -566,14 +566,14 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                 <div>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
-                    <h2 className="text-italic">Job ID : {modalData.obj.jobId}</h2>
+                    <h2 className="text-italic">Job ID : {jobId}</h2>
                 </div>
 
                 {/* applicant card  */}
                 <div className="shadow-lg rounded-xl p-6 w-full bg-violet-100">
                   <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
                   <div className="text-gray-600 flex justify-evenly items-center ">
-                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.model.basicInfo.firstname}</p>
+                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.basicInfo.firstname}</p>
                     <p><span className="font-medium text-gray-800">Age:</span> 100</p>
                     <p><span className="font-medium text-gray-800">Gender:</span> dummy</p>
                   </div>
