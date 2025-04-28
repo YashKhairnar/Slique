@@ -1,7 +1,9 @@
 'use client';
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const CustomerRegistration = () => {
+  const router = useRouter()
   const [formData, setFormData] = useState({
     country: '',
     companyName: '',
@@ -68,6 +70,8 @@ const CustomerRegistration = () => {
           instagram: '',
           companyDescription: ''
         });
+
+      router.push('/')
       } else {
         alert('Registration failed: ' + result.message);
       }
