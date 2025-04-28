@@ -19,14 +19,8 @@ export default function VerificationSuccess() {
         />
         <h1 className="text-2xl font-bold mb-4">Email Verified Successfully!</h1>
         <p className="text-gray-600 mb-6">
-          Your email has been verified. You can now access all features of your account.
+          Your email has been verified. You can now login and access all features of your account.
         </p>
-        <Link
-          href="/"
-          className="inline-block bg-black text-white px-6 py-2.5 rounded-md hover:bg-gray-800 transition-colors"
-        >
-          Go to Homepage
-        </Link>
       </div>
     </div>
   );
