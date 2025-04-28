@@ -368,9 +368,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
                                     <TableCell>{inv.job.id}</TableCell>
-                                    <TableCell>{inv.status}</TableCell>
+                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-500" : "text-red-500"}`}>
+                                        {inv.status}
+                                    </TableCell>
                                     <TableCell>
-                                        <button className="bg-green-100"
+                                        <button className="bg-green-100 p-1 rounded-md text-green-500 font-bold"
                                                 onClick={()=>{
                                                     setModalData({type:"invite",obj:inv})  //setting modal data as invite
                                                     setStep(4)}}>
@@ -566,14 +568,14 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                 <div>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
-                    <h2 className="text-italic">Job ID : {jobId}</h2>
+                    <h2 className="text-italic">Job ID : {modalData.obj.jobId}</h2>
                 </div>
 
                 {/* applicant card  */}
                 <div className="shadow-lg rounded-xl p-6 w-full bg-violet-100">
                   <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
                   <div className="text-gray-600 flex justify-evenly items-center ">
-                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.basicInfo.firstname}</p>
+                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.model.basicInfo.firstname}</p>
                     <p><span className="font-medium text-gray-800">Age:</span> 100</p>
                     <p><span className="font-medium text-gray-800">Gender:</span> dummy</p>
                   </div>
@@ -696,7 +698,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
                             onClick={() => setStep((prev) => prev - 1)}>Previous</button>
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.obj.userId, jobId) : createContract(modalData.obj.userId,jobId)}}>Create Contract</button>
+                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.obj.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
                     </div>
             </div>
             );
