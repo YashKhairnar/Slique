@@ -15,8 +15,7 @@ export const sendVerificationEmail = async(email, token)=>{
         from : process.env.SMTP_FROM_EMAIL,
         to   : email,
         subject : 'Verify your email',
-        html  : `<p>Email Verification</p>
-                <p>Please click on the link below to verify your email</p>
+        html  : `<p>Please click on the link below to verify your email</p>
                 <a href=${verificationURL}>Verify Email</a>`
     }
 
