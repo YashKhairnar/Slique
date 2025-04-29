@@ -1,5 +1,4 @@
 'use client';
-
 import { Search } from 'lucide-react';
 import Image from 'next/image';
 
@@ -26,17 +25,16 @@ export function MessageList({ conversations, userType, setActiveConvo }) {
             key={index}
             className="p-4 cursor-pointer transition-colors hover:bg-blue-50 border-b"
             onClick={()=>{
-              setActiveConvo(convo)
-              
+              setActiveConvo(convo) 
             }}
           >
             <div className="flex gap-3 items-center">
               {/* Profile Picture */}
               <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gray-200 relative overflow-hidden">
-                <Image src={ userType=='model' ? (convo.userA.image||'ttps://img.icons8.com/material-outlined/24/user--v1.png') : (convo.userB.image || 'ttps://img.icons8.com/material-outlined/24/user--v1.png')} alt="pfp" fill className="object-contain" />
+                <Image src={ userType=='model' ? (convo.userA.image||'https://img.icons8.com/material-outlined/24/user--v1.png') : (convo.userB.image || 'https://img.icons8.com/material-outlined/24/user--v1.png')} alt="pfp" fill className="object-contain" />
               </div>
               <div>
-                <p className="font-semibold">{userType=='model' ? convo.userA.name : convo.userB.name}</p>
+                <p className="font-semibold">{userType=='model' ? convo.userA.name || convo.userA.email : convo.userB.name || convo.userB.email}</p>
               </div>
             </div>
           </div>

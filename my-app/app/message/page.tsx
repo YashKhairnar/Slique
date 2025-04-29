@@ -8,11 +8,11 @@ import Image from "next/image";
 export default function MessagePage() {
   const { data: session } = useSession();
   const userId = session?.user?.id;
-
   const [conversations, setConversations] = useState([]);
   const [activeConvo, setActiveConvo] = useState();
   const [userType, setType] = useState();
 
+  // get all the conversations for the user
   useEffect(() => {
     const getConvos = async () => {
       try {
@@ -22,9 +22,10 @@ export default function MessagePage() {
         }
 
         const {conversations,userType} = await res.json();
+
         setConversations(conversations);
         setType(userType.type)
-        // console.log(userType.type)
+
       } catch (error) {
         console.error("Could not fetch conversations:", error);
       }
