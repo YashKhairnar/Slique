@@ -19,7 +19,7 @@ export async function POST(req:NextRequest){
 
         //trigger the message event
         pusherServer.trigger(conversationId,"message",msg)
-        return NextResponse.json({message: msg },{status:200}); // Send the message to the specific room
+        return NextResponse.json({message: "Successfull" },{status:200}); // Send the message to the specific room
 
       } catch (error) {
         console.error("Error sending message:", error);

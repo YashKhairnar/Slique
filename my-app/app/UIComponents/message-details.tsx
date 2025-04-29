@@ -42,7 +42,6 @@ export function MessageDetail({ convo, userType }) {
     // Listen for new messages
     channel.bind("message", (msg)=>{
       setMessages( prev => [...prev,msg]);
-      setMessage("");
     });
   
     return () => {
@@ -74,8 +73,9 @@ export function MessageDetail({ convo, userType }) {
       if (!res.ok) throw new Error("Failed to send message");
 
       const body = await res.json();
-      console.log("Message sent and confirmed:", body);
-
+      if(body.message==="Successfull"){
+        setMessage("")
+      }
     } catch (error) {
       console.error("Error sending message:", error);
     }
