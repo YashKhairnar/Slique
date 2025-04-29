@@ -5,7 +5,9 @@ import { useSession } from "next-auth/react";
 import { FaRegCircleUser } from "react-icons/fa6";
 import Link from "next/link";
 import {Select, SelectItem} from "@heroui/select";
+import { IoChatbubbleOutline } from "react-icons/io5";
 
+//steps for creating a contract
 const milestones = {
     1: 'List of Job Postings',
     2: 'Select Job Applicants',
@@ -20,6 +22,7 @@ const progress = [
     {key:"checkbox", label:"Checkbox"},
     {key:"signature", label:"Signature"}
 ]
+//default contract steps
 const defaultContractSteps = [
     {
       "step": 1,
@@ -257,6 +260,10 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         setModalData({Type:"applicant",obj:applicant});
     }
 
+    //create contract
+    //this function will create a contract for the selected applicants
+    //it will send the contract steps and the selected applicants to the server
+    //and create a contract for each selected applicant
     const createContract = async (applicantId,jobId) => {
         const res = await fetch('/api/contract', {
             method: "POST",
@@ -361,9 +368,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
                                     <TableCell>{inv.job.id}</TableCell>
-                                    <TableCell>{inv.status}</TableCell>
+                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-500" : "text-red-500"}`}>
+                                        {inv.status}
+                                    </TableCell>
                                     <TableCell>
-                                        <button className="bg-green-100"
+                                        <button className="bg-green-100 p-1 rounded-md text-green-500 font-bold"
                                                 onClick={()=>{
                                                     setModalData({type:"invite",obj:inv})  //setting modal data as invite
                                                     setStep(4)}}>
@@ -390,7 +399,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                             <TableColumn>NAME</TableColumn>
                             <TableColumn>GENDER</TableColumn>
                             <TableColumn>EXPERIENCE</TableColumn>
-                            <TableColumn>COMCARD</TableColumn>
                             <TableColumn>SELECTION</TableColumn>
                         </TableHeader>
 
@@ -399,9 +407,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 {applicants.map((applicant, index) => (
                                     <TableRow key={index}>
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
-                                        <TableCell>Male</TableCell>
+                                        <TableCell>dummy</TableCell>
                                         <TableCell>5 years</TableCell>
-                                        <TableCell>{applicant.userId}</TableCell>
                                         <TableCell>
                                         <button
                                             onClick={() => toggleSelection(applicant)}
@@ -446,9 +453,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                             <TableColumn>GENDER</TableColumn>
                             <TableColumn>EXPERIENCE</TableColumn>
                             <TableColumn>PROFILE</TableColumn>
-                            <TableColumn>COMCARD</TableColumn>
                             <TableColumn>FINAL SELECTION</TableColumn>
-                            <TableColumn>TALK</TableColumn>
+                            <TableColumn>CHAT</TableColumn>
                         </TableHeader>
 
                         {selectedApplicants.length > 0 ? (
@@ -456,8 +462,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 {selectedApplicants.map((applicant, index) => (
                                     <TableRow key={index}>
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
-                                        <TableCell>Male</TableCell>
-                                        <TableCell>5 years</TableCell>
+                                        <TableCell>dummy</TableCell>
+                                        <TableCell>{applicant.YOE} years</TableCell>
                                         <TableCell>
                                             <div>
                                                 <Link href={`/models/${applicant.userId}`}>
@@ -465,7 +471,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                                 </Link>
                                             </div>
                                         </TableCell>
-                                        <TableCell>comcard</TableCell>
                                         <TableCell>
                                             <button
                                                 onClick={()=>OpenModel(applicant)}
@@ -478,7 +483,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                                 {confirmedApplicants.some(a=>a.userId===applicant.userId) ? "Confirmed":"Confirm"}
                                             </button>
                                         </TableCell>
-                                        <TableCell>Chat</TableCell>
+                                        <TableCell>
+                                            <Link href='/message'>
+                                              <IoChatbubbleOutline />
+                                            </Link>
+                                        </TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -536,8 +545,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             return (
             
             <div>
-                {modalData.type==='applicant' && 
-                <>
+                {modalData.Type==='applicant' && 
+                <div>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
                     <h2 className="text-italic">Job ID : {jobId}</h2>
@@ -547,16 +556,16 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                 <div className="shadow-lg rounded-xl p-6 w-full bg-violet-100">
                   <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
                   <div className="text-gray-600 flex justify-evenly items-center ">
-                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.basicInfo.firstname}</p>
+                    <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.basicInfo.firstname} {modalData.obj.basicInfo.lastname}</p>
                     <p><span className="font-medium text-gray-800">Age:</span> 100</p>
-                    <p><span className="font-medium text-gray-800">Gender:</span> Female</p>
+                    <p><span className="font-medium text-gray-800">Gender:</span> dummy </p>
                   </div>
                 </div>
-                </>
+                </div>
                 }
 
-                {modalData.type==='invite' && 
-                <>
+                {modalData.Type==='invite' && 
+                <div>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
                     <h2 className="text-italic">Job ID : {modalData.obj.jobId}</h2>
@@ -568,10 +577,10 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                   <div className="text-gray-600 flex justify-evenly items-center ">
                     <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.model.basicInfo.firstname}</p>
                     <p><span className="font-medium text-gray-800">Age:</span> 100</p>
-                    <p><span className="font-medium text-gray-800">Gender:</span> Female</p>
+                    <p><span className="font-medium text-gray-800">Gender:</span> dummy</p>
                   </div>
                 </div>
-                </>
+                </div>
                 }
 
 
@@ -689,7 +698,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
                             onClick={() => setStep((prev) => prev - 1)}>Previous</button>
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.userId,jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
+                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.obj.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
                     </div>
             </div>
             );
@@ -741,7 +750,7 @@ export default function JobPostings() {
                 const res = await fetch(`/api/InviteAction?id=${clientId}`)
                 const body = await res.json()
                 const invites = body.invites
-                console.log(invites)
+                // console.log(invites)
                 setAcceptedInvites(invites)
             } catch (error) {
                 console.error("Error fetching invites:", error);

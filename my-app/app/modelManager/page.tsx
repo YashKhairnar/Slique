@@ -2,19 +2,14 @@
 import { useState } from "react"
 import RenderViewContent from "../UIComponents/modelManagerComponents/renderviewcontent"
 
-
 const views = [
   'Contract Status',
   'Job Invitations',
   'Customer Support'
 ]
 
-
-
-
 export default function ClientManager(){
   const [selectedView, setView] = useState<string>(views[0])
-
   //toggle view 
   function selectView(view){
     setView(view)
@@ -24,7 +19,6 @@ export default function ClientManager(){
     <div className="flex w-full h-screen">
       {/* Left Sidebar (Sticky) */}
       <div className="w-1/5 border-r-2 border-gray-200 h-screen sticky top-0 p-3 bg-white">
-        <div className="text-3xl text-black font-bold">GLUCK</div>
         <div className="mt-10 flex flex-col space-y-2">
           {views.map((view, index) => (
             <button

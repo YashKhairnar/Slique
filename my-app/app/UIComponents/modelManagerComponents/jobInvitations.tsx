@@ -52,7 +52,7 @@ const InvitationCard = ({ invite }) => {
           <p className="mt-2 text-gray-500">Job Title: {invite.job.title}</p>
           <p className="mt-2 text-gray-500">Client: {invite.client.companyName}</p>
           <p className="mt-2 text-gray-500">Status: {invite.status}</p>
-          {invite.status === "pending" && (
+          {invite.status === "Pending" && (
             <div className="mt-4 flex space-x-3">
               <button
                 onClick={handleAccept}
