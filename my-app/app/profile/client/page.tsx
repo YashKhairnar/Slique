@@ -87,7 +87,7 @@ export default function CustomerInfoCard() {
         formData.append("file", customerInfo.businessRegistrationCertificate)
         
         // Upload file first to your file upload API
-        const uploadResponse = await fetch("/api/upload", {
+        const uploadResponse = await fetch("/api/updateInfo", {
           method: "POST",
           body: formData,
         })
