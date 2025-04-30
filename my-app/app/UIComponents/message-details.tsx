@@ -36,8 +36,8 @@ export function MessageDetail({ convo, userType }) {
   
   const recipientName = userType === "model" ? convo.userA.name : convo.userB.name;
   const recipientImage = userType === "model" 
-    ? convo.userA.image || "/default-avatar.png"
-    : convo.userB.image || "/default-avatar.png";
+    ? convo.userA.image || "https://img.icons8.com/ios-glyphs/30/user--v1.png"
+    : convo.userB.image || "https://img.icons8.com/ios-glyphs/30/user--v1.png";
   
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -72,23 +72,26 @@ export function MessageDetail({ convo, userType }) {
     if (unreadMessages.length === 0) return;
     
     try {
-      await fetch("/api/markMessagesAsRead", {
+       const res = await fetch("/api/markMessagesAsRead", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          messageIds: unreadMessages.map(msg => msg.id),
+          messageIds: unreadMessages.map(msg => msg.message_id),
           conversationId
         }),
       });
-      
+
+      if(!res.ok) throw new Error(`Failed to mark messages as read: ${res.statusText}`);
+
       // Update local state
       setMessages(prev => prev.map(msg => 
         msg.senderId !== senderId && !msg.read 
           ? { ...msg, read: true } 
           : msg
       ));
+      
     } catch (error) {
       console.error("Error marking messages as read:", error);
     }
@@ -291,7 +294,7 @@ export function MessageDetail({ convo, userType }) {
           <div className="flex flex-col items-center justify-center h-full text-gray-500">
             <ImageIcon className="h-16 w-16 mb-4 text-gray-300" />
             <p className="text-center">No messages yet.</p>
-            <p className="text-center">Start the conversation with {recipientName}!</p>
+            <p className="text-center">Start the conversation</p>
           </div>
         ) : (
           getMessageGroups().map((group, groupIndex) => (
