@@ -21,15 +21,25 @@ export async function GET(req:NextRequest){
     return NextResponse.json({conversations: conversations, userType: userType})
 }
 
+
+//create a new conversation
+// if it doesn't exist, otherwise return the existing one
 export async function POST(req: NextRequest) {
     const { userAId, userBId } = await req.json();
     if (!userAId || !userBId) return NextResponse.json({ error: "Missing IDs" }, { status: 400 });
-  
+
+    const conversationExists = await prisma.conversation.findUnique({
+      where: { userAId_userBId: { userAId, userBId } },
+    });
+    if (conversationExists) {
+      return NextResponse.json(conversationExists, { status: 200 });
+    }
+    // Create a new conversation if it doesn't exist
     const conversation = await prisma.conversation.upsert({
       where: { userAId_userBId: { userAId, userBId } },
       create: { userAId, userBId },
       update: {},
       include: { userA: true, userB: true },
     });
-    return NextResponse.json(conversation, { status: 201 });
+    return NextResponse.json(conversation, { status: 200 });
   }

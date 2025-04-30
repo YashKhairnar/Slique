@@ -1,5 +1,4 @@
 'use client';
-
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import UserProfilePopup from "./profileButton";
@@ -7,7 +6,6 @@ import { useRouter } from "next/navigation";
 import NotificationPopup from "./notificationButton";
 import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
-import { socket } from "../../../socket";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
@@ -16,10 +14,6 @@ export default function Navbar() {
   const userId = session?.user?.id
   const router = useRouter();
   const pathName = usePathname();
-
-  const [isConnected, setIsConnected] = useState(false);
-  const [transport, setTransport] = useState("N/A");
-
   let [msgCount, setCount] = useState(0);
   
   // Fetch user type when component mounts
@@ -37,31 +31,7 @@ export default function Navbar() {
     }
     
     fetchUserType();
-
-    function onConnect() {
-      setIsConnected(true);
-      setTransport(socket.io.engine.transport.name);
-      socket.io.engine.on("upgrade", (transport) => {
-        setTransport(transport.name);
-      });
-    }
-  
-    function createNotificationDot() {
-      setCount((prevCount) => prevCount + 1); // Proper state update
-    }
-
-    if (socket.connected) {
-      onConnect();
-    }
-  
-    socket.on("receive-message", createNotificationDot); 
-  
-    // Cleanup function to remove event listener when component unmounts or dependency changes
-    return () => {
-      socket.off("receive-message", createNotificationDot);
-    };
-
-  }, [userId, socket]); // Added `socket` as a dependency
+  }, [userId]); 
 
 
   function clearNotifications(){
