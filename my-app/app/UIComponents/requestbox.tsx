@@ -73,11 +73,19 @@ export default function ReqBox({ modelDetails, modelId }) {
 
   const startConversation = async () => {
     try {
-      await fetch("/api/conversation", {
+      const res = await fetch("/api/conversation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userAId: clientId, userBId: modelId }),
       });
+
+      if (!res.ok) {
+        throw new Error("Failed to start conversation");
+      }
+      const con = await res.json();
+      if (con) {
+        router.push(`/message`);
+      }
     } catch (error) {
       console.error("Error starting conversation:", error);
     }
