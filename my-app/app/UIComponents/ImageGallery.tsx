@@ -3,17 +3,31 @@
 import { FiDownload } from "react-icons/fi";
 import { useState } from 'react';
 import Image from "next/image";
-import BasicInfo from "./modelregister/BasicInfo";
-import { DivideCircle } from "lucide-react";
+
+interface ImageGalleryProps {
+  modelDetails: {
+    basicInfo: {
+      firstname: string;
+      lastname: string;
+      location: {
+        country: string;
+        city: string;
+      };
+    };
+  };
+  mainImage?: Array<{ url: string }>;
+  detailedImages?: Array<{ url: string }>;
+}
 
 export default function ImageGallery({
   modelDetails,
   detailedImages = [],
   mainImage = []
-}) {
+}: ImageGalleryProps) {
   const [imageError, setImageError] = useState<{ [key: string]: boolean }>({});
   const SelectedMainImage = mainImage[0];
-
+  
+  // Use a valid local fallback image or an absolute URL
   const fallbackImg = "https://img.icons8.com/ios/50/image--v1.png";
 
   return (
@@ -48,29 +62,29 @@ export default function ImageGallery({
       </div>
 
       {/* Image Gallery Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 bg-black p-2 rounded-lg">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-black p-4 rounded-lg">
         {/* Main Image (Left Column) */}
-        <div className="md:col-span-1">
+        <div className="md:col-span-2 h-full">
           <Image
-            src={imageError.main ? fallbackImg : SelectedMainImage?.url || fallbackImg}
+            src={imageError.main ? fallbackImg : (SelectedMainImage?.url || fallbackImg)}
             alt="Main"
             width={450}
             height={800}
-            className="rounded-lg object-cover w-full max-h-[800px]"
+            className="rounded-lg object-cover w-full h-full max-h-[800px]"
             onError={() => setImageError((prev) => ({ ...prev, main: true }))}
           />
         </div>
 
         {/* Detailed Images (Right Two Columns) */}
-        <div className="md:col-span-2 grid grid-cols-3 gap-2">
-          {detailedImages.slice(0, 6).map((image, index) => (
+        <div className="md:col-span-2 grid grid-cols-2 gap-4 h-full">
+          {detailedImages.slice(0, 4).map((image, index) => (
             <div key={index} className="rounded-lg overflow-hidden">
               <Image
-                src={imageError[`detailed-${index}`] ? fallbackImg : image.url}
+                src={imageError[`detailed-${index}`] ? fallbackImg : (image.url || fallbackImg)}
                 alt={`Detail ${index + 1}`}
                 width={225}
                 height={300}
-                className="rounded-lg object-cover w-full max-h-[300px]"
+                className="rounded-lg object-cover w-full h-full"
                 onError={() =>
                   setImageError((prev) => ({
                     ...prev,
@@ -79,6 +93,13 @@ export default function ImageGallery({
                 }
               />
             </div>
+          ))}
+          
+          {/* If there are fewer than 4 detailed images, fill with empty divs to maintain grid */}
+          {Array.from({
+            length: Math.max(0, 4 - detailedImages.length),
+          }).map((_, index) => (
+            <div key={`empty-${index}`} className="rounded-lg bg-gray-800 h-full min-h-[200px]"></div>
           ))}
         </div>
       </div>
