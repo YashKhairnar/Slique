@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 import LocationInput from '../locationInput';
 
@@ -8,10 +9,10 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   const [basicInfo, setBasicInfoState] = useState({
     firstname: "",
     lastname: "",
-    languages: [{ id: Date.now(), language: '', level: '' }],
-    nationalities: [{ id: Date.now(), nationality: '' }],
-    socialAccounts: [{ id: Date.now(), account: '' }],
-    messengers: [{ id: Date.now(), messenger: '' }],
+    languages: [{ id: uuidv4(), language: '', level: '' }],
+    nationalities: [{ id: uuidv4(), nationality: '' }],
+    socialAccounts: [{ id: uuidv4(), account: '' }],
+    messengers: [{ id: uuidv4(), messenger: '' }],
     location: { city: '', country: '' }
   });
 
@@ -19,7 +20,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
     if (basicInfo[key].length < limit) {
       setBasicInfoState({
         ...basicInfo,
-        [key]: [...basicInfo[key], { id: Date.now(), value: '' }]
+        [key]: [...basicInfo[key], { id: uuidv4(), value: '' }]
       });
     }
   };
@@ -71,7 +72,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
             <input
               type="text"
               id="firstName"
-              value={basicInfo.firstname}
+              value={basicInfo.firstname || ""}
               onChange={e => handleChange('firstname', e.target.value)}
               placeholder="First Name"
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -85,7 +86,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
             <input
               type="text"
               id="lastName"
-              value={basicInfo.lastname}
+              value={basicInfo.lastname || ""}
               onChange={e => handleChange('lastname', e.target.value)}
               placeholder="Last Name"
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -101,13 +102,13 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
               <div key={language.id} className="flex items-center space-x-4 mt-2">
                 <input
                   type="text"
-                  value={language.language}
+                  value={language.language || ""}
                   onChange={e => handleInputChange('languages', language.id, 'language', e.target.value)}
                   placeholder="Language"
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
                 <select
-                  value={language.level}
+                  value={language.level || ""}
                   onChange={e => handleInputChange('languages', language.id, 'level', e.target.value)}
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
@@ -144,7 +145,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
             index < 3 && (
               <div key={nationality.id} className="flex items-center space-x-4 mt-2">
                 <select
-                  value={nationality.nationality}
+                  value={nationality.nationality || ""}
                   onChange={e => handleInputChange('nationalities', nationality.id, 'nationality', e.target.value)}
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
@@ -181,7 +182,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
               <div key={account.id} className="flex items-center space-x-4 mt-2">
                 <input
                   type="text"
-                  value={account.account}
+                  value={account.account || ""}
                   onChange={e => handleInputChange('socialAccounts', account.id, 'account', e.target.value)}
                   placeholder="Social Media Account ID"
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -215,7 +216,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
               <div key={messenger.id} className="flex items-center space-x-4 mt-2">
                 <input
                   type="text"
-                  value={messenger.messenger}
+                  value={messenger.messenger || ""}
                   onChange={e => handleInputChange('messengers', messenger.id, 'messenger', e.target.value)}
                   placeholder="Messenger ID"
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
