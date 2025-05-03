@@ -63,18 +63,20 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
         {/* Hair Color */}
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700">Hair Color</label>
-          <div className="flex justify-between flex-wrap">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 mt-1">
             {colorOptions.map(({ label, value }) => (
-              <CustomRadioButton
-                key={value}
-                id={`hairColor-${value}`}
-                name="hairColor"
-                value={value}
-                checked={formData.hairColor === value}
-                onChange={(e) => handleRadioChange('hairColor', value)}
-                color={value}
-                label={label}
-              />
+              <div key={value} className="flex flex-col items-center">
+                <CustomRadioButton
+                  id={`hairColor-${value}`}
+                  name="hairColor"
+                  value={value}
+                  checked={formData.hairColor === value}
+                  onChange={(e) => handleRadioChange('hairColor', value)}
+                  color={value}
+                  label=""
+                />
+                <span className="text-xs text-center mt-1">{label}</span>
+              </div>
             ))}
           </div>
         </div>
@@ -82,18 +84,20 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
         {/* Eye Color */}
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700">Eye Color</label>
-          <div className="flex justify-between flex-wrap">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 mt-1">
             {colorOptions.map(({ label, value }) => (
-              <CustomRadioButton
-                key={value}
-                id={`eyeColor-${value}`}
-                name="eyeColor"
-                value={value}
-                checked={formData.eyeColor === value}
-                onChange={(e) => handleRadioChange('eyeColor', value)}
-                color={value}
-                label={label}
-              />
+              <div key={value} className="flex flex-col items-center">
+                <CustomRadioButton
+                  id={`eyeColor-${value}`}
+                  name="eyeColor"
+                  value={value}
+                  checked={formData.eyeColor === value}
+                  onChange={(e) => handleRadioChange('eyeColor', value)}
+                  color={value}
+                  label=""
+                />
+                <span className="text-xs text-center mt-1">{label}</span>
+              </div>
             ))}
           </div>
         </div>

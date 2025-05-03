@@ -47,6 +47,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   };
 
   const handleSave = () => {
+    console.log("Save button clicked! Current basicInfo state:", basicInfo);
     setBasicInfo(basicInfo);
   };
 

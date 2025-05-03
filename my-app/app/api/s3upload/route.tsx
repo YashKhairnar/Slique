@@ -1,120 +1,134 @@
-import { NextRequest, NextResponse } from "next/server";
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { auth } from '@/app/auth';
+import { NextResponse } from 'next/server';
+import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { v4 as uuidv4 } from 'uuid';
 
-const s3Client = new S3Client({
-    region: process.env.NEXT_PUBLIC_AWS_S3_REGION,
-    credentials: {
+// Set correct export config for Next.js App Router
+export const dynamic = 'force-dynamic';
+
+export async function POST(request) {
+  try {
+    console.log("S3 upload API route called");
+    
+    // Validate environment variables first using NEXT_PUBLIC_ prefix
+    if (!process.env.NEXT_PUBLIC_AWS_S3_REGION || 
+        !process.env.NEXT_PUBLIC_AWS_S3_ACCESS_KEY_ID || 
+        !process.env.NEXT_PUBLIC_AWS_S3_SECRET_ACCESS_KEY || 
+        !process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME) {
+      console.error("Missing AWS environment variables");
+      console.error("Available env vars:", Object.keys(process.env).filter(key => key.includes('AWS')));
+      return NextResponse.json({ error: "Server configuration error - Missing AWS credentials" }, { status: 500 });
+    }
+    
+    // Initialize S3 client with NEXT_PUBLIC_ prefix variables
+    const s3Client = new S3Client({
+      region: process.env.NEXT_PUBLIC_AWS_S3_REGION,
+      credentials: {
         accessKeyId: process.env.NEXT_PUBLIC_AWS_S3_ACCESS_KEY_ID,
-        secretAccessKey: process.env.NEXT_PUBLIC_AWS_S3_SECRET_ACCESS_KEY
-    }
-});
+        secretAccessKey: process.env.NEXT_PUBLIC_AWS_S3_SECRET_ACCESS_KEY,
+      },
+    });
 
-export async function POST(request: NextRequest) {
-    const session = await auth();
-    const userId = session?.user?.id
+    const formData = await request.formData();
+    console.log("Form data received:", [...formData.keys()]);
 
-    try {
-        const formData = await request.formData();
+    // Initialize response URLs
+    const urls = {
+      mainImage: '',
+      detailedImages: [],
+      videos: []
+    };
+
+    // Process main image
+    const mainImage = formData.get('mainImage');
+    if (mainImage && mainImage instanceof File && mainImage.size > 0) {
+      const imageBuffer = await mainImage.arrayBuffer();
+      const imageKey = `uploads/models/images/${uuidv4()}-${mainImage.name.replace(/\s+/g, '-')}`;
+      
+      try {
+        console.log("Uploading main image to S3:", mainImage.name, "size:", mainImage.size);
+        await s3Client.send(new PutObjectCommand({
+          Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME,
+          Key: imageKey,
+          Body: Buffer.from(imageBuffer),
+          ContentType: mainImage.type,
+        }));
         
-        // Get files from FormData
-        const mainImage = formData.get('mainImage') as File | null;
-        const detailedImages = formData.getAll('detailedImages') as File[];
-        const videos = formData.getAll('videos') as File[];
-
-        // Validation
-        if (!mainImage) {
-            return NextResponse.json({ error: "Main image is required" }, { status: 400 });
-        }
-        if (detailedImages.length === 0) {
-            return NextResponse.json({ error: "Detailed images are required" }, { status: 400 });
-        }
-
-        // Upload main image
-        const mainImageUrl = await uploadFileToS3(
-            await mainImage.arrayBuffer(),
-            `model/${userId}/main/${mainImage.name}`,
-            mainImage.type
-        );
-
-        // Upload detailed images
-        const detailedImagePromises = detailedImages.map(async (file) => {
-            const buffer = await file.arrayBuffer();
-            return uploadFileToS3(
-                buffer,
-                `model/${userId}/detailed/${file.name}`,
-                file.type
-            );
-        });
-
-        // Upload videos (if any)
-        const videoPromises = videos.map(async (file) => {
-            const buffer = await file.arrayBuffer();
-            return uploadFileToS3(
-                buffer,
-                `model/${userId}/videos/${file.name}`,
-                file.type
-            );
-        });
-
-        // Wait for all uploads to complete
-        const [detailedImageUrls, videoUrls] = await Promise.all([
-            Promise.all(detailedImagePromises),
-            Promise.all(videoPromises)
-        ]);
-
-        // Return all URLs
-        return NextResponse.json({
-            success: true,
-            urls: {
-                mainImage: mainImageUrl,
-                detailedImages: detailedImageUrls,
-                videos: videoUrls
-            }
-        });
-
-    } catch (error) {
-        console.error('Upload error:', error);
+        urls.mainImage = `https://${process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME}.s3.${process.env.NEXT_PUBLIC_AWS_S3_REGION}.amazonaws.com/${imageKey}`;
+        console.log("Main image uploaded successfully:", urls.mainImage);
+      } catch (error) {
+        console.error("Error uploading main image to S3:", error);
         return NextResponse.json({ 
-            error: "File upload failed", 
-            details: error instanceof Error ? error.message : 'Unknown error' 
+          error: "Failed to upload main image", 
+          details: error.message 
         }, { status: 500 });
+      }
     }
-}
 
-async function uploadFileToS3(
-    fileBuffer: ArrayBuffer,
-    filename: string,
-    contentType: string
-): Promise<string> {
-    // Generate a unique key for the file
-    const key = `${filename}-${Date.now()}`;
-
-    const params = {
-        Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME!,
-        Key: key,
-        Body: Buffer.from(fileBuffer),
-        ContentType: contentType
-    };
-
-    try {
-        const command = new PutObjectCommand(params);
-        await s3Client.send(command);
-
-        // Return the public URL of the uploaded file
-        return `https://${params.Bucket}.s3.${process.env.NEXT_PUBLIC_AWS_S3_REGION}.amazonaws.com/${params.Key}`;
-    } catch (error) {
-        console.error(`Error uploading file ${filename}:`, error);
-        throw new Error(`Failed to upload ${filename}`);
+    // Process detailed images
+    const detailedImages = formData.getAll('detailedImages');
+    console.log(`Processing ${detailedImages.length} detailed images`);
+    
+    for (const image of detailedImages) {
+      if (image instanceof File && image.size > 0) {
+        const imageBuffer = await image.arrayBuffer();
+        const imageKey = `uploads/models/detailed/${uuidv4()}-${image.name.replace(/\s+/g, '-')}`;
+        
+        try {
+          console.log("Uploading detailed image to S3:", image.name);
+          await s3Client.send(new PutObjectCommand({
+            Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME,
+            Key: imageKey,
+            Body: Buffer.from(imageBuffer),
+            ContentType: image.type,
+          }));
+          
+          urls.detailedImages.push(`https://${process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME}.s3.${process.env.NEXT_PUBLIC_AWS_S3_REGION}.amazonaws.com/${imageKey}`);
+          console.log("Detailed image uploaded successfully");
+        } catch (error) {
+          console.error("Error uploading detailed image:", error);
+          // Continue with other images rather than failing completely
+        }
+      }
     }
-}
 
-// Add type safety
-interface S3UploadResult {
-    success: boolean;
-    urls: {
-        mainImage: string;
-        detailedImages: string[];
-        videos: string[];
-    };
+    // Process videos
+    const videos = formData.getAll('videos');
+    console.log(`Processing ${videos.length} videos`);
+    
+    for (const video of videos) {
+      if (video instanceof File && video.size > 0) {
+        const videoBuffer = await video.arrayBuffer();
+        const videoKey = `uploads/models/videos/${uuidv4()}-${video.name.replace(/\s+/g, '-')}`;
+        
+        try {
+          console.log("Uploading video to S3:", video.name);
+          await s3Client.send(new PutObjectCommand({
+            Bucket: process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME,
+            Key: videoKey,
+            Body: Buffer.from(videoBuffer),
+            ContentType: video.type,
+          }));
+          
+          urls.videos.push(`https://${process.env.NEXT_PUBLIC_AWS_S3_BUCKET_NAME}.s3.${process.env.NEXT_PUBLIC_AWS_S3_REGION}.amazonaws.com/${videoKey}`);
+          console.log("Video uploaded successfully");
+        } catch (error) {
+          console.error("Error uploading video:", error);
+          // Continue with other videos rather than failing completely
+        }
+      }
+    }
+
+    return NextResponse.json({ 
+      success: true, 
+      message: 'Files uploaded successfully', 
+      urls 
+    });
+    
+  } catch (error) {
+    console.error('S3 upload error:', error);
+    return NextResponse.json({ 
+      error: error.message || 'Failed to process upload',
+      stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    }, { status: 500 });
+  }
 }

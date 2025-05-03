@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
-export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) {
+export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) {
   const [formData, setFormData] = useState(() => {
     // Load initial state from localStorage if available
     const savedRequests = localStorage.getItem('pricingRequests');
@@ -89,7 +89,7 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
   };
 
   const handleSave = () => {
-    setPricingInfoPage(formData);
+    setPricingPageInfo(formData);
   };
 
   const handleInputChange = (e) => {
@@ -156,8 +156,8 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
                     className="text-red-500 hover:underline text-sm p-2"
                   >
                     <DeleteButton
-                      width={16}
-                      height={16}
+                      width={48*1.5}
+                      height={48*1.5}
                       color="red"
                     />
                   </button>
@@ -199,8 +199,8 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
                         className="ml-2 text-red-500 hover:underline p-2"
                       >
                         <DeleteButton
-                          width={16}
-                          height={16}
+                          width={48}
+                          height={48}
                           color="red"
                         />
                       </button>
