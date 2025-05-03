@@ -128,10 +128,27 @@ const ExperienceCard = ({exp})=>{
   )
 }
 
+const VideoCard = ({videoUrl})=>{
+  return (
+    <div className="flex justify-center items-center h-full">
+      <iframe
+        width="100%"
+        height="100%"
+        src={videoUrl}
+        title="video"
+        allowFullScreen
+        className="rounded-lg shadow-lg"
+      >
+      </iframe>
+    </div>
+  )
+}
+
 
 export default function Catalogue({ modelDetails }) {
   const [activeTab, setActiveTab] = useState<TabType>("Portfolio");
   const experiences = modelDetails.workInfo || [];
+  const videoUrl = modelDetails.mediaInfo?.videos[0]
 
   const renderContent = () => {
     switch (activeTab) {
@@ -140,7 +157,7 @@ export default function Catalogue({ modelDetails }) {
       case "Instagram":
         return <InstagramFeed username="yash_khairnar" />
       case "Video":
-        return <div className="p-4">This is the Video content.</div>;
+        return <VideoCard videoUrl={videoUrl}/>
       case "Experience":
         return (
           <div className="p-4">

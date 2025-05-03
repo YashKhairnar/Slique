@@ -81,6 +81,7 @@ model Model {
   JobInvitation Invitation[]
   reviewsGiven    Review[] @relation("ModelReviewsGiven")
   reviewsReceived Review[] @relation("ModelReviewsReceived")
+  Notification Notification[]
 }
 
 model Review {
@@ -130,6 +131,7 @@ model Client {
   JobInvitationSent               Invitation[]
   reviewsGiven    Review[] @relation("ClientReviewsGiven")
   reviewsReceived Review[] @relation("ClientReviewsReceived")
+  Notification Notification[]
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model
@@ -232,4 +234,14 @@ model Conversation {
   updatedAt DateTime @updatedAt
 
   @@unique([userAId, userBId]) // Ensures no duplicate conversations between same users
+}
+model Notification {
+  id         String   @id @default(cuid())
+  type       String   // Type of notification (e.g., "message", "like", etc.)
+  read       Boolean  @default(false)
+  time       DateTime @default(now())
+  modelId    String
+  clientId   String
+  model      Model    @relation(fields: [modelId], references: [userId])
+  client     Client   @relation(fields: [clientId], references: [userId])
 }
