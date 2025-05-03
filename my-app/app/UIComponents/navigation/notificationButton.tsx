@@ -1,39 +1,20 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-
+import { pusherClient } from '@/lib/pusher';
 
 const NotificationPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [hasNotifications, setHasNotifications] = useState(true);
+  const [notifications, setNotifications] = useState([])
   const popupRef = useRef(null);
 
-  // Sample notifications data - replace with your actual notifications
-  const notifications = [
-    {
-      id: 1,
-      type: 'like',
-      message: 'John Doe liked your post',
-      time: '2 minutes ago',
-      read: false,
-      userImage: '/path-to-image.jpg'
-    },
-    {
-      id: 2,
-      type: 'comment',
-      message: 'Jane Smith commented on your photo',
-      time: '1 hour ago',
-      read: false,
-      userImage: '/path-to-image.jpg'
-    },
-    {
-      id: 3,
-      type: 'follow',
-      message: 'Mike Johnson started following you',
-      time: '2 hours ago',
-      read: true,
-      userImage: '/path-to-image.jpg'
-    }
-  ];
+  // Subscribe to Pusher channel for notifications
+  useEffect(()=>{
+    pusherClient.subscribe('notifications')
+    pusherClient.bind('like',(data)=>{
+      setNotifications((prev)=>[...prev, data])
+    })
+  },[])
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -41,7 +22,6 @@ const NotificationPopup = () => {
         setIsOpen(false);
       }
     };
-
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
@@ -95,27 +75,13 @@ const NotificationPopup = () => {
           {/* Notifications List */}
           <div className="max-h-[400px] overflow-y-auto">
             {notifications.length > 0 ? (
-              notifications.map((notification) => (
+              notifications.map((notification,index) => (
                 <div
-                  key={notification.id}
+                  key={index}
                   className={`px-4 py-3 hover:bg-gray-50 cursor-pointer flex items-start ${
                     !notification.read ? 'bg-blue-50' : ''
                   }`}
                 >
-                  {/* User Image
-                  <div className="flex-shrink-0 mr-3">
-                    <div className="w-10 h-10 rounded-full bg-gray-200 relative overflow-hidden">
-                      {notification.userImage && (
-                        <Image
-                          src={notification.userImage}
-                          alt=""
-                          fill
-                          className="object-cover"
-                        />
-                      )}
-                    </div>
-                  </div> */}
-
                   {/* Content */}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-gray-800">
