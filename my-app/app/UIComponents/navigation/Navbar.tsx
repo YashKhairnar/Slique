@@ -8,6 +8,7 @@ import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+
 export default function Navbar() {
   const [userType, setUserType] = useState<string | null>(null);
   const { data: session } = useSession();
@@ -29,7 +30,6 @@ export default function Navbar() {
         }
       }
     }
-    
     fetchUserType();
   }, [userId]); 
 

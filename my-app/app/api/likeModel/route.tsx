@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
+import { pusherServer } from '@/lib/pusher';
 
 
 export async function POST(req: NextRequest) {
@@ -18,6 +19,25 @@ export async function POST(req: NextRequest) {
           modelId,
         },
       });
+
+      //create a notification for the model
+      const modelNot = await prisma.notification.create(
+        {
+          data : {
+            clientId : clientId,
+            modelId : modelId,
+            time : new Date(),
+            read : false,
+            type : "like",
+          } 
+        }
+      )
+
+      // Notify the model about the new like
+      pusherServer.trigger('notifications','like',{
+
+      })
+
       return NextResponse.json({ likedStatus: true }, {status:200});
     }
     else{

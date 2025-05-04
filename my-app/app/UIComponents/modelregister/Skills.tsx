@@ -2,7 +2,11 @@
 import { useState, useEffect } from 'react';
 import DeleteButton from '../deletebutton';
 
+<<<<<<< HEAD
 const SkillsForm = ({ onPrevious, setSkillsData, handleSubmit, isSubmitting = false }) => {
+=======
+const SkillsForm = ({  onNext, onPrevious, setSkillsData, handleSubmit}) => {
+>>>>>>> d1bbb8c45f66e9b076a8c6cbac4dfe882ee07f2d
   const [skills, setSkills] = useState([""]);
 
   useEffect(() => {
