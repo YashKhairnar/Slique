@@ -84,6 +84,19 @@ const NotificationPopup = ({userId,userType}) => {
   },[hasNotifications,userId])
 
 
+  // Mark all notifications as read
+  const markAsRead = async()=>{
+    await fetch(`/api/markAsRead`,{
+      method : 'POST',
+      headers : {
+        'content-type' : 'appliation/json',
+      },
+      body : JSON.stringify({
+        userId : userId,
+        userType : userType
+      })
+    })
+  }
   
   return (
     <div className="relative">
@@ -129,6 +142,7 @@ const NotificationPopup = ({userId,userType}) => {
                   setHasNotifications(false);
                   setCount(0)
                   setNotifications([])
+                  markAsRead()
                 }}
                 className="text-sm text-blue-600 hover:text-blue-800"
               >
