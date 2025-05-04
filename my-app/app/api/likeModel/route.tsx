@@ -21,21 +21,43 @@ export async function POST(req: NextRequest) {
       });
 
       //create a notification for the model
-      const modelNot = await prisma.notification.create(
-        {
+      // Check if a notification already exists for this client and model
+      // If it does, update the time and read status
+      // If it doesn't, create a new notification
+      const findNotification = await prisma.notification.findFirst({
+        where : {
+          clientId : clientId,
+          modelId : modelId,
+          type : "like",
+        }
+      })
+      if(findNotification){
+        await prisma.notification.update({
+          where : {
+            id : findNotification.id,
+          },
+          data : {
+            time : new Date(),
+            read : false,
+          }
+        })
+      }
+      else{
+        // Create a new notification
+        await prisma.notification.create({
           data : {
             clientId : clientId,
             modelId : modelId,
             time : new Date(),
             read : false,
             type : "like",
-          } 
-        }
-      )
+          }
+        })
+      }
 
       // Notify the model about the new like
-      pusherServer.trigger('notifications','like',{
-
+      pusherServer.trigger(`notifications-${modelId}`,'likedModel',{
+        type : 'like'
       })
 
       return NextResponse.json({ likedStatus: true }, {status:200});
