@@ -8,6 +8,7 @@ import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+
 export default function Navbar() {
   const [userType, setUserType] = useState<string | null>(null);
   const { data: session } = useSession();
@@ -29,14 +30,9 @@ export default function Navbar() {
         }
       }
     }
-    
     fetchUserType();
   }, [userId]); 
 
-
-  function clearNotifications(){
-    setCount(0)
-  }
  
   // Navigate to liked page based on user type
   const moveToLikedPage = () => {
@@ -62,7 +58,7 @@ export default function Navbar() {
           <Link href="/" className="text-sm">Community</Link>
 
           <div className="flex space-x-1 items-center">
-            <Link href="/message" className="text-sm" onClick={clearNotifications}>Message</Link>
+            <Link href="/message" className="text-sm">Message</Link>
             {msgCount>0 && (<div className="p-1 rounded-full text-white bg-red-500"></div>)}
           </div>
           <Link href="/mySchedule" className="text-sm"> My Schedule</Link>
@@ -102,7 +98,7 @@ export default function Navbar() {
             </button>
 
             {/* Notification button */}
-            <NotificationPopup />
+            <NotificationPopup userId={userId} userType={userType}/>
 
             {/* User profile */}
             <UserProfilePopup />

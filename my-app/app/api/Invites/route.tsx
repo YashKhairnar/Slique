@@ -2,6 +2,7 @@
 import { auth } from "@/app/auth"
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server"
+import { pusherServer } from "@/lib/pusher";
 
 export async function POST(req: NextRequest) {
     try {
@@ -27,17 +28,50 @@ export async function POST(req: NextRequest) {
             clientId,
         }))
 
+        //chech if the invitations already exist
+        const existingInvitations = await prisma.invitation.findMany({
+            where: {
+                modelId: modelId,
+                jobId: {
+                    in: selectedJobs
+                },
+                clientId: clientId
+            }
+        })
+        if (existingInvitations.length > 0) {
+            return NextResponse.json({ error: "Invitations already exist" }, { status: 409 })
+        }
         const res = await prisma.invitation.createMany({
             data: invitations,
             skipDuplicates: true
+        })
+
+
+        // Create notifications for each invitation
+        const notifications = invitations.map(invitation => ({
+            clientId: invitation.clientId,
+            modelId: invitation.modelId,
+            time: new Date(),
+            read: false,
+            type: "invitation",
+        }))
+        await prisma.notification.createMany({
+            data: notifications,
+            skipDuplicates: true
+        })
+        console.log("Notifications created:", notifications)
+        // Notify the model about the new invitations
+
+        
+        //trigger the pusher event
+        pusherServer.trigger(`notifications-${modelId}`, 'invitedModel', {
+            type: 'invitation'
         })
 
         return NextResponse.json({ success: true, count: res.count }, { status: 201 })
 
     } catch (error) {
         console.error("Error creating invitations:", error)
-
-
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 })
     }
 }

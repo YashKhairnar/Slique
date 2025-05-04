@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 
-export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) {
+export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) {
   const [formData, setFormData] = useState(() => {
     // Load initial state from localStorage if available
     const savedRequests = localStorage.getItem('pricingRequests');
@@ -89,7 +89,7 @@ export default function PricingPage({ onNext, onPrevious, setPricingInfoPage }) 
   };
 
   const handleSave = () => {
-    setPricingInfoPage(formData);
+    setPricingPageInfo(formData);
   };
 
   const handleInputChange = (e) => {

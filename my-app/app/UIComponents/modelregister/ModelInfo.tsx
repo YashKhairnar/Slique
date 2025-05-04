@@ -69,7 +69,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
                 key={value}
                 id={`hairColor-${value}`}
                 name="hairColor"
-                value={value}
+                value={label}
                 checked={formData.hairColor === value}
                 onChange={(e) => handleRadioChange('hairColor', value)}
                 color={value}

@@ -17,6 +17,11 @@ export default function ReqBox({ modelDetails, modelId }) {
 
   const router = useRouter();
 
+  // Fetch user type when the component mounts
+  // and whenever the clientId changes
+  // This is to determine if the user is a client or a model
+  // and to conditionally render the component
+  // based on the user type
   useEffect(() => {
     async function fetchUserType() {
       if (clientId) {
@@ -31,6 +36,7 @@ export default function ReqBox({ modelDetails, modelId }) {
     fetchUserType();
   }, [clientId]);
 
+  // Fetch jobs when the modal opens
   useEffect(() => {
     if (isModalOpen) {
       const fetchJobs = async () => {
