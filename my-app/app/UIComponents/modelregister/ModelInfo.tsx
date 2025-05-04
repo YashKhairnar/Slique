@@ -65,18 +65,16 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
           <label className="block text-sm font-medium text-gray-700">Hair Color</label>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 mt-1">
             {colorOptions.map(({ label, value }) => (
-              <div key={value} className="flex flex-col items-center">
-                <CustomRadioButton
-                  id={`hairColor-${value}`}
-                  name="hairColor"
-                  value={value}
-                  checked={formData.hairColor === value}
-                  onChange={(e) => handleRadioChange('hairColor', value)}
-                  color={value}
-                  label=""
-                />
-                <span className="text-xs text-center mt-1">{label}</span>
-              </div>
+              <CustomRadioButton
+                key={value}
+                id={`hairColor-${value}`}
+                name="hairColor"
+                value={label}
+                checked={formData.hairColor === value}
+                onChange={(e) => handleRadioChange('hairColor', value)}
+                color={value}
+                label={label}
+              />
             ))}
           </div>
         </div>

@@ -264,7 +264,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
     //this function will create a contract for the selected applicants
     //it will send the contract steps and the selected applicants to the server
     //and create a contract for each selected applicant
-    const createContract = async (applicantId,jobId) => {
+    const createContract = async ({applicantId,jobId}) => {
         const res = await fetch('/api/contract', {
             method: "POST",
             headers: {
@@ -692,7 +692,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                     />
                 </>
                 )}
-
 
                 <div className="flex justify-between">
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
