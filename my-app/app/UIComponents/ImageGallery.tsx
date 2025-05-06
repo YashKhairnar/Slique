@@ -57,9 +57,9 @@ export default function ImageGallery({
         </div>
         <Link
           href={`/CompCard/${modelDetails.userId}`}
-          className="flex items-center px-3 py-2 text-sm border rounded-md bg-gray-100 hover:bg-gray-200 transition"
+          className="flex items-center px-3 py-2 text-md border rounded-md bg-black text-white hover:shadow-lg"
         >
-          Download CompCard
+          CompCard
         </Link>
 
       </div>
