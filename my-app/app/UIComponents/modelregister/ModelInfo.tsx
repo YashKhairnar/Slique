@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import CustomRadioButton from '@/app/UIComponents/CustomRadioButton';
 
@@ -31,10 +30,12 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
     tattooDescription: "",
   });
 
+  // Initialize formData with the modelInfo prop if available
   useEffect(() => {
     setModelInfo(formData);
   }, [formData]);
 
+  // Handle input changes for text and number fields
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -43,6 +44,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
     }));
   };
 
+  // Handle radio button changes
   const handleRadioChange = (name, value) => {
     setFormData((prevData) => ({
       ...prevData,
@@ -50,10 +52,12 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
     }));
   };
 
+  // Handle save button click
   const handleSave = () => {
     setModelInfo(formData);
   };
 
+  //render the component
   return (
     <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
       {/* Header */}
@@ -62,7 +66,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
       <form className="space-y-8">
         {/* Hair Color */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700">Hair Color</label>
+          <label className="block font-semibold  text-black mb-1">Hair Color</label>
           <div className="flex justify-between flex-wrap">
             {colorOptions.map(({ label, value }) => (
               <CustomRadioButton
@@ -81,7 +85,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
 
         {/* Eye Color */}
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700">Eye Color</label>
+          <label className="block font-semibold text-black mb-1">Eye Color</label>
           <div className="flex justify-between flex-wrap">
             {colorOptions.map(({ label, value }) => (
               <CustomRadioButton
@@ -124,7 +128,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
 
         {/* Tattoos */}
         <div className="mt-4">
-          <label className="block text-sm font-medium text-gray-700">Do you have Tattoos?</label>
+          <label className="block font-semibold text-black mb-1">Do you have Tattoos?</label>
           <div className="flex gap-4 mt-2">
             <label className="flex items-center space-x-2">
               <input

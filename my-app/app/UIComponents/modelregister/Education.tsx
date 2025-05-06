@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
 
 const EducationForm = ({ onNext, onPrevious, setEducationData }) => {
   const [educationFields, setEducationFields] = useState([
@@ -13,16 +14,19 @@ const EducationForm = ({ onNext, onPrevious, setEducationData }) => {
     },
   ]);
 
+  // Function to handle input changes
   useEffect(() => {
     setEducationData(educationFields);
   }, [educationFields]);
 
+  // Function to handle field changes
   const handleFieldChange = (index, field, value) => {
     const updatedFields = [...educationFields];
     updatedFields[index][field] = value;
     setEducationFields(updatedFields);
   };
 
+  // Function to remove a field
   const addEducationField = () => {
     setEducationFields([
       ...educationFields,
@@ -37,6 +41,14 @@ const EducationForm = ({ onNext, onPrevious, setEducationData }) => {
     ]);
   };
 
+  // Function to remove a field 
+  const removeEducationField = (index) => {
+    const updatedFields = [...educationFields];
+    updatedFields.splice(index, 1);
+    setEducationFields(updatedFields);
+  };
+
+  // Function to remove a field
   const handleSave = () => {
     setEducationData(educationFields);
   };
@@ -51,7 +63,16 @@ const EducationForm = ({ onNext, onPrevious, setEducationData }) => {
 
       {educationFields.map((field, index) => (
         <div key={index} className="mb-6 border p-4 rounded-lg bg-gray-50">
-          <h2 className="text-lg font-medium mb-4">Education {index + 1}</h2>
+          <div className='flex justify-between items-center mb-4'>
+              <h2 className="text-lg font-medium mb-4 p-1">Education {index + 1}</h2>
+              <button
+                onClick={() => removeEducationField(index)}
+                className=" text-red-600 hover:underline bg-red-300 p-1 rounded-md"
+              > 
+                <X size={14} />
+              </button>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700">School Name *</label>

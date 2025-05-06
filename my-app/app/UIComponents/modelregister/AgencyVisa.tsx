@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { visaTypes } from './formOptions';  
 
 export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
   const [formData, setFormData] = useState({
@@ -7,34 +8,41 @@ export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
     agencyName: '',
     contractStartDate: '',
     contractEndDate: '',
-    isCitizen: false,
     visaType: '',
     govId: '',
     idUpload: null,
   });
 
+  // Initialize formData with default values
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  // Handle file input change
   const handleFileChange = (e) => {
     const { name, files } = e.target;
     setFormData(prev => ({ ...prev, [name]: files[0] }));
   };
 
+  // Handle radio button change
   const handleRadioChange = (name, value) => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  // Set agencyInfo when formData changes
   useEffect(() => {
     setAgencyInfo(formData);
   }, [formData]);
 
+
+  // Handle save button click
   const handleSave = () => {
     setAgencyInfo(formData);
   };
 
+
+  //render the component
   return (
     <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
       {/* Header */}
@@ -109,34 +117,6 @@ export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
         )}
 
         {/* Visa Information */}
-        <div className="mt-8">
-          <label className="block text-sm font-medium text-gray-700">Are you a citizen of Seoul, South Korea?</label>
-          <div className="flex space-x-8 mt-2">
-            <label className="flex items-center space-x-2">
-              <input
-                type="radio"
-                name="isCitizen"
-                value="yes"
-                checked={formData.isCitizen === true}
-                onChange={() => handleRadioChange('isCitizen', true)}
-                className="text-blue-600"
-              />
-              <span>Yes</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="radio"
-                name="isCitizen"
-                value="no"
-                checked={formData.isCitizen === false}
-                onChange={() => handleRadioChange('isCitizen', false)}
-                className="text-blue-600"
-              />
-              <span>No</span>
-            </label>
-          </div>
-        </div>
-
         <div className="mt-4">
           <label className="block text-sm font-medium text-gray-700">Visa Type</label>
           <select
@@ -145,14 +125,19 @@ export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
             onChange={handleInputChange}
             className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
           >
-            <option value="">Select visa type</option>
-            <option value="Type 1">Type 1</option>
-            <option value="Type 2">Type 2</option>
+            {visaTypes.map((visa)=>{
+              return (
+                <option key={visa.code} value={visa.code}>
+                  {visa.name}
+                </option>
+              );
+            })}
           </select>
         </div>
 
+        {/* Government Number */}
         <div className="mt-4">
-          <label className="block text-sm font-medium text-gray-700">Government-issued ID Number</label>
+          <label className="block text-sm font-medium text-gray-700">Government Issued ID Number</label>
           <input
             type="text"
             name="govId"
@@ -161,13 +146,11 @@ export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
             onChange={handleInputChange}
             className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
           />
-          <p className="text-sm text-gray-500 mt-1">
-            Please enter the 13-digit number on your Alien Registration Card
-          </p>
         </div>
 
+        {/* ID Upload */}
         <div className="mt-4">
-          <label className="block text-sm font-medium text-gray-700">ID Upload</label>
+          <label className="block text-sm font-medium text-gray-700">Upload ID Proof</label>
           <input
             type="file"
             name="idUpload"

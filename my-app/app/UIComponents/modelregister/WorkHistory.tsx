@@ -1,6 +1,6 @@
 'use client';
+import { X, DeleteIcon } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import DeleteButton from '@/app/UIComponents/deletebutton';
 
 const EntertainmentExperience = ({ onNext, onPrevious, setExperienceData }) => {
   const [experiences, setExperiences] = useState([{ id: 1, year: '', title: '', contentType: '', role: '', company: '', location: '' }]);
@@ -9,21 +9,25 @@ const EntertainmentExperience = ({ onNext, onPrevious, setExperienceData }) => {
     setExperienceData(experiences);
   }, [experiences]);
 
+  // Function to handle input changes
   const handleInputChange = (id, key, value) => {
     setExperiences((prev) =>
       prev.map((exp) => (exp.id === id ? { ...exp, [key]: value } : exp))
     );
   };
 
+  // Function to add a new experience
   const addExperience = () => {
     const newId = experiences.length > 0 ? experiences[experiences.length - 1].id + 1 : 1;
     setExperiences((prev) => [...prev, { id: newId, year: '', title: '', contentType: '', role: '', company: '', location: '' }]);
   };
 
+  // Function to remove an experience
   const removeExperience = (id) => {
     setExperiences((prev) => prev.filter((exp) => exp.id !== id));
   };
 
+  // Function to handle save action
   const handleSave = () => {
     setExperienceData(experiences);
   };
@@ -31,7 +35,7 @@ const EntertainmentExperience = ({ onNext, onPrevious, setExperienceData }) => {
   return (
     <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md ">
       {/* Header */}
-      <h1 className="text-3xl font-semibold mb-4">Tell us about your Entertainment Experience</h1>
+      <h1 className="text-3xl font-semibold mb-4">Tell us about your Work Experience</h1>
       <p className="mb-6">Start with your most recent position and work backwards.</p>
 
       {experiences.map((exp, index) => (
@@ -39,9 +43,9 @@ const EntertainmentExperience = ({ onNext, onPrevious, setExperienceData }) => {
           <h2 className="font-semibold mb-2">Experience {index + 1}</h2>
           <button
             onClick={() => removeExperience(exp.id)}
-            className="absolute top-4 right-4 text-red-600 hover:underline"
+            className="absolute top-4 right-4 text-red-600 hover:underline bg-red-300 p-1 rounded-md"
           >
-            <DeleteButton width={16} height={16} color="red" />
+            <X size={14}/>
           </button>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
