@@ -27,6 +27,7 @@ export async function GET(
 
     console.log("Found model details:", modelDetails);
     return NextResponse.json({ "ModelDetails": modelDetails });
+    
   } catch (error) {
     console.error("Error fetching model details:", error);
     return NextResponse.json(

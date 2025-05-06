@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
 
+  experimental : {
+    esmExternals : "loose"
+  },
+  
   webpack: (config) => {
      config.externals = [...config.externals, 'bcrypt'];
      return config;
