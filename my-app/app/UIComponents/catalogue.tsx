@@ -4,7 +4,7 @@ import { useState } from "react";
 import {Card, CardHeader, CardBody} from "@heroui/card";
 import { Building2, MapPin, Calendar } from "lucide-react"
 
-const TABS = ["Portfolio", "Instagram", "Video", "Experience"] as const;
+const TABS = ["Portfolio Pictures", "Portfolio Videos", "Work Experience"] as const;
 type TabType = typeof TABS[number];
 
 const PORTFOLIO_IMAGES = [
@@ -152,13 +152,11 @@ export default function Catalogue({ modelDetails }) {
 
   const renderContent = () => {
     switch (activeTab) {
-      case "Portfolio":
+      case "Portfolio Pictures":
         return <PortfolioGallery images={PORTFOLIO_IMAGES} />;
-      case "Instagram":
-        return <InstagramFeed username="yash_khairnar" />
-      case "Video":
+      case "Portfolio Videos":
         return <VideoCard videoUrl={videoUrl}/>
-      case "Experience":
+      case "Work Experience":
         return (
           <div className="p-4">
             {experiences.length === 0 ? (
