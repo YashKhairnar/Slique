@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import DeleteButton from '../deletebutton';
+import { X } from 'lucide-react';
 
 const SkillsForm = ({  onNext, onPrevious, setSkillsData, handleSubmit}) => {
   const [skills, setSkills] = useState([""]);
@@ -50,10 +50,10 @@ const SkillsForm = ({  onNext, onPrevious, setSkillsData, handleSubmit}) => {
           />
           <button
             onClick={() => removeSkill(index)}
-            className="text-gray-500 hover:text-red-500"
+            className="text-gray-500 hover:text-red-50 bg-red-200 p-2 rounded-md"
             title="Delete skill"
           >
-            <DeleteButton width={16} height={16} color="red" />
+            <X size={14} color="red" />
           </button>
         </div>
       ))}

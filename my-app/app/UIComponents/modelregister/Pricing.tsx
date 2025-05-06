@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import DeleteButton from '@/app/UIComponents/deletebutton';
+import { currencies } from './formOptions';
 
 export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) {
   const [formData, setFormData] = useState(() => {
@@ -23,6 +24,7 @@ export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) 
     }));
   };
 
+  //
   const handleDeleteRequest = (id) => {
     setFormData(prevData => ({
       ...prevData,
@@ -118,8 +120,11 @@ export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) 
             onChange={handleInputChange}
             className="w-full border rounded p-2"
           >
-            <option value="USD">US Dollar (USD)</option>
-            <option value="KRW">South Korean Won (KRW)</option>
+            {currencies.map((currency) => (
+              <option key={currency.code} value={currency.code}>
+                {currency.name} ({currency.symbol})
+              </option>
+            ))}
           </select>
         </div>
 
@@ -134,9 +139,6 @@ export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) 
             onChange={handleInputChange}
             className="w-full border rounded p-2"
           />
-          <p className="text-sm text-gray-500 mt-1">
-            Hourly rate must be at least 50,000 KRW
-          </p>
         </div>
 
         {/* Pre-work Requests */}
@@ -148,7 +150,7 @@ export default function PricingPage({ onNext, onPrevious, setPricingPageInfo }) 
               className="border rounded-lg p-4 mb-4 bg-gray-50"
             >
               <div className="flex justify-between items-center mb-2">
-                <label className="font-semibold">Q.</label>
+                <label className="font-semibold">Question</label>
                 <div>
                   <button
                     type="button"

@@ -2,20 +2,27 @@
 import { useState, useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import DeleteButton from '@/app/UIComponents/deletebutton';
-import LocationInput from '../locationInput';
+import LocationInput from './locationInput';
+import {countries} from './formOptions';
+
 
 export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   
+  // State to manage the basic information form
   const [basicInfo, setBasicInfoState] = useState({
     firstname: "",
     lastname: "",
     languages: [{ id: uuidv4(), language: '', level: '' }],
     nationalities: [{ id: uuidv4(), nationality: '' }],
+    PhoneNumber : "",
+    email : "",
     socialAccounts: [{ id: uuidv4(), account: '' }],
-    messengers: [{ id: uuidv4(), messenger: '' }],
+    // messengers: [{ id: uuidv4(), messenger: '' }],
     location: { city: '', country: '' }
   });
 
+  // Function to add a new field to the form
+  // 'key' is the field name (e.g., languages, nationalities)
   const addField = (key, limit) => {
     if (basicInfo[key].length < limit) {
       setBasicInfoState({
@@ -25,6 +32,8 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
     }
   };
 
+  // Function to remove a field from the form
+  // 'key' is the field name (e.g., languages, nationalities)
   const removeField = (key, id) => {
     setBasicInfoState({
       ...basicInfo,
@@ -32,6 +41,8 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
     });
   };
 
+  // Function to handle input changes for fields with sub-keys (e.g., languages, nationalities)
+  // 'key' is the field name (e.g., languages, nationalities)
   const handleInputChange = (key, id, subKey, value) => {
     setBasicInfoState({
       ...basicInfo,
@@ -39,6 +50,8 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
     });
   };
 
+  // Function to handle changes for other fields (e.g., firstname, lastname)
+  // 'key' is the field name (e.g., firstname, lastname)
   const handleChange = (key, value) => {
     setBasicInfoState({
       ...basicInfo,
@@ -46,20 +59,24 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
     });
   };
 
+  // Function to handle saving the form data
   const handleSave = () => {
     setBasicInfo(basicInfo);
   };
 
+  // Effect to set the initial state of the form when the component mounts
   useEffect(() => {
     setBasicInfo(basicInfo);
   }, [basicInfo]);
+
+
 
   return (
     <div className="w-full bg-white p-10 rounded-lg shadow-md">
       {/* Header */}
       <h1 className="text-3xl font-semibold mb-4">Basic Information</h1>
       <p className="text-sm text-gray-500 mb-8">
-        Please enter the name that will be displayed on the page.
+        Please enter your basic information. This will be used to create your model profile.
       </p>
 
       <form className="space-y-8">
@@ -92,7 +109,36 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             />
           </div>
+
+          <div>
+            <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700">
+              Phone Number
+            </label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              value={basicInfo.PhoneNumber || ""}
+              onChange={e => handleChange('phoneNumber', e.target.value)}
+              placeholder="Phone Number"
+              className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              Email Address
+            </label>
+            <input
+              type='email'
+              id="email"
+              value={basicInfo.email || ""}
+              onChange={e => handleChange('email', e.target.value)}
+              placeholder="Email Address"
+              className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            />
+          </div>
         </div>
+
 
         {/* Language Fields */}
         <div>
@@ -138,6 +184,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           </button>
         </div>
 
+
         {/* Nationality Fields */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Nationalities</label>
@@ -149,9 +196,11 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
                   onChange={e => handleInputChange('nationalities', nationality.id, 'nationality', e.target.value)}
                   className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
-                  <option value="">Country</option>
-                  <option value="India">India</option>
-                  <option value="USA">USA</option>
+                  {countries.map((country) => (
+                    <option key={country.code} value={country.name}>
+                      {country.name}
+                    </option>
+                  ))}
                 </select>
                 {index > 0 && (
                   <button
@@ -209,7 +258,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
         </div>
 
         {/* Messenger */}
-        <div>
+        {/* <div>
           <label className="block text-sm font-medium text-gray-700">Messenger</label>
           {basicInfo.messengers.map((messenger, index) => (
             index < 3 && (
@@ -240,11 +289,11 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           >
             + Add one more
           </button>
-        </div>
+        </div> */}
 
         {/* Location */}
         <div>
-          <LocationInput setLocation={location => handleChange('location', location)} />
+          <LocationInput setLocation={(location) => handleChange('location', location)} />
         </div>
 
         {/* Navigation Buttons */}

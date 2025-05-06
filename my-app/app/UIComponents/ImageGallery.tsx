@@ -1,8 +1,7 @@
 'use client';
-
-import { FiDownload } from "react-icons/fi";
 import { useState } from 'react';
 import Image from "next/image";
+import Link from "next/link";
 
 interface ImageGalleryProps {
   modelDetails: {
@@ -24,6 +23,7 @@ export default function ImageGallery({
   detailedImages = [],
   mainImage = []
 }: ImageGalleryProps) {
+
   const [imageError, setImageError] = useState<{ [key: string]: boolean }>({});
   const SelectedMainImage = mainImage[0];
   
@@ -55,10 +55,13 @@ export default function ImageGallery({
             <p>{modelDetails.basicInfo.location.country} {modelDetails.basicInfo.location.city}</p>
           </div> 
         </div>
-        <button className="flex items-center px-3 py-2 text-sm border rounded-md bg-gray-100 hover:bg-gray-200 transition">
-          <FiDownload className="mr-1" />
-          CompCard
-        </button>
+        <Link
+          href={`/CompCard/${modelDetails.userId}`}
+          className="flex items-center px-3 py-2 text-sm border rounded-md bg-gray-100 hover:bg-gray-200 transition"
+        >
+          Download CompCard
+        </Link>
+
       </div>
 
       {/* Image Gallery Grid */}
