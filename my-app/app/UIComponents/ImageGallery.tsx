@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 
+
 interface ImageGalleryProps {
   modelDetails: {
     basicInfo: {
@@ -26,9 +27,10 @@ export default function ImageGallery({
 
   const [imageError, setImageError] = useState<{ [key: string]: boolean }>({});
   const SelectedMainImage = mainImage[0];
-  
-  // Use a valid local fallback image or an absolute URL
   const fallbackImg = "https://img.icons8.com/ios/50/image--v1.png";
+
+
+
 
   return (
     <div className="w-full p-4">
@@ -36,6 +38,7 @@ export default function ImageGallery({
       <div className="flex justify-between items-center mb-4">
         <div className="flex flex-col">
           <h1 className="font-bold text-3xl md:text-4xl uppercase">{modelDetails.basicInfo.firstname} {modelDetails.basicInfo.lastname}</h1>
+
           <div className="flex items-center space-x-2 mt-2 text-xl">
             <svg
             xmlns="http://www.w3.org/2000/svg"

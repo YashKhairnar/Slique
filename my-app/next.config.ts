@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       {
         hostname : 'img.icons8.com'
       }, 
+      {
+        hostname : 'api.qrserver.com'
+      },
       // {
       //   hostname : 'https://gluckawsbucket.s3.ap-southeast-2.amazonaws.com'
       // }
