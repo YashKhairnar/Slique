@@ -146,7 +146,7 @@ const VideoCard = ({videoUrl})=>{
 
 
 export default function Catalogue({ modelDetails }) {
-  const [activeTab, setActiveTab] = useState<TabType>("Portfolio");
+  const [activeTab, setActiveTab] = useState<TabType>("Portfolio Pictures");
   const experiences = modelDetails.workInfo || [];
   const videoUrl = modelDetails.mediaInfo?.videos[0]
 

@@ -6,6 +6,17 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { getUserType } from "../actions/getUserType";
 
+const platformIcons = {
+  'Instagram' : <img width="24" height="24" src="https://img.icons8.com/color/48/instagram-new--v1.png" alt="instagram-new--v1"/>,
+  'Facebook': <img width="24" height="24" src="https://img.icons8.com/color/48/facebook-new.png" alt="facebook-new"/>,
+  'Twitter' : <img width="24" height="24" src="https://img.icons8.com/color/48/twitter--v1.png" alt="twitter--v1"/>,
+  'LinkedIn' : <img width="24" height="24" src="https://img.icons8.com/color/48/linkedin-circled--v1.png" alt="linkedin-circled--v1"/>,
+  'Snapchat' : <img width="24" height="24" src="https://img.icons8.com/color/48/snapchat--v1.png" alt="snapchat--v1"/>,
+  'TikTok' : <img width="24" height="24" src="https://img.icons8.com/color/48/tiktok--v1.png" alt="tiktok--v1"/>,
+  'Pinterest' : <img width="24" height="24" src="https://img.icons8.com/color/48/pinterest--v1.png" alt="pinterest--v1"/>,
+  'YouTube' : <img width="24" height="24" src="https://img.icons8.com/color/48/youtube-play.png" alt="youtube-play"/>
+}
+
 export default function ReqBox({ modelDetails, modelId }) {
   const { data: session } = useSession();
   const clientId = session?.user?.id;
@@ -14,7 +25,6 @@ export default function ReqBox({ modelDetails, modelId }) {
   const [loading, setLoading] = useState(false);
   const [selectedJobs, setSelectedJobs] = useState([]);
   const [userType, setUserType] = useState("");
-
   const router = useRouter();
 
   // Fetch user type when the component mounts
@@ -36,6 +46,7 @@ export default function ReqBox({ modelDetails, modelId }) {
     fetchUserType();
   }, [clientId]);
 
+
   // Fetch jobs when the modal opens
   useEffect(() => {
     if (isModalOpen) {
@@ -56,6 +67,7 @@ export default function ReqBox({ modelDetails, modelId }) {
     }
   }, [isModalOpen]);
 
+  // Handle job selection
   const handleSelectJob = (jobId) => {
     setSelectedJobs((prevSelected) =>
       prevSelected.includes(jobId)
@@ -64,6 +76,7 @@ export default function ReqBox({ modelDetails, modelId }) {
     );
   };
 
+  // Send invite to the model with selected jobs
   const sendInvite = async () => {
     try {
       await fetch("/api/Invites", {
@@ -77,6 +90,7 @@ export default function ReqBox({ modelDetails, modelId }) {
     }
   };
 
+  // Start a conversation with the model
   const startConversation = async () => {
     try {
       const res = await fetch("/api/conversation", {
@@ -97,6 +111,8 @@ export default function ReqBox({ modelDetails, modelId }) {
     }
   };
 
+
+  
   return (
     <div className="flex flex-col w-full h-[300px] p-6 m-6 justify-center rounded-lg border border-gray-300 shadow-lg bg-white">
       {userType === "client" && (
@@ -122,6 +138,31 @@ export default function ReqBox({ modelDetails, modelId }) {
         </div>
       )}
 
+      {userType === "model" && (
+        <>
+        <span className="text-2xl text-black font-bold">
+          Social Handles
+        </span>
+        <div className="flex flex-col justify-start border rounded-md p-4 bg-gray-50 h-fit">
+          
+          {
+            modelDetails.basicInfo?.socialAccounts?.map((acc)=>{
+              return(
+              <div key={acc.id} className="flex justify-start items-center">
+                <div className="flex items-center">
+                  {platformIcons[acc.platform] || <span>{acc.platform} </span>}
+                </div>
+                <a href={acc.account} className="text-blue-500 hover:underline ml-2">
+                  {acc.account}
+                </a>
+              </div>
+              )
+            })
+          }
+        </div>
+        </>
+      )}
+
       <div className="flex justify-between mt-4">
         <div className="text-center">
           <div className="text-lg font-bold">{modelDetails.Hires}</div>
@@ -135,7 +176,7 @@ export default function ReqBox({ modelDetails, modelId }) {
           <div className="text-sm text-gray-600">Rating</div>
         </div>
         <div className="text-center">
-          <div className="text-lg font-bold">{modelDetails.YOE} years</div>
+          <div className="text-lg font-bold">{modelDetails.basicInfo.yoe} years</div>
           <div className="text-sm text-gray-600">Modelling Experience</div>
         </div>
       </div>

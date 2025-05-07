@@ -15,9 +15,10 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
     languages: [{ id: uuidv4(), language: '', level: '' }],
     nationalities: [{ id: uuidv4(), nationality: '' }],
     PhoneNumber : "",
+    countryCode : "+1",
     email : "",
-    socialAccounts: [{ id: uuidv4(), account: '' }],
-    // messengers: [{ id: uuidv4(), messenger: '' }],
+    socialAccounts: [{ id: uuidv4(), platform:'' ,account:'' }],
+    yoe : 0,
     location: { city: '', country: '' }
   });
 
@@ -111,18 +112,32 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           </div>
 
           <div>
-            <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 mb-1">
               Phone Number
             </label>
-            <input
-              type="tel"
-              id="phoneNumber"
-              value={basicInfo.PhoneNumber || ""}
-              onChange={e => handleChange('phoneNumber', e.target.value)}
-              placeholder="Phone Number"
-              className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-            />
+            <div className="flex">
+              <select
+                value={basicInfo.countryCode || "+1"}
+                onChange={e => handleChange("countryCode", e.target.value)}
+                className="mr-2 w-28 px-3 py-2 border border-gray-300 rounded-md bg-white focus:ring-blue-500 focus:border-blue-500 text-sm"
+              >
+                {countries.map((country) => (
+                  <option key={country.code} value={country.code}>
+                    {country.flag} ({country.dial_code})
+                  </option> 
+                ))}
+              </select>
+              <input
+                type="text"
+                id="phoneNumber"
+                value={basicInfo.PhoneNumber || ""}
+                onChange={e => handleChange("PhoneNumber", e.target.value)}
+                placeholder="1234567890"
+                className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm"
+              />
+            </div>
           </div>
+
 
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700">
@@ -229,6 +244,22 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           {basicInfo.socialAccounts.map((account, index) => (
             index < 5 && (
               <div key={account.id} className="flex items-center space-x-4 mt-2">
+                <select
+                  value={account.platform || ""}
+                  onChange={e => handleInputChange('socialAccounts', account.id, 'platform', e.target.value)}
+                  className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                > 
+                  <option value="">Select Platform</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Twitter">Twitter</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="Snapchat">Snapchat</option>
+                  <option value="Pinterest">Pinterest</option>
+                  <option value="Other">Other</option>
+                </select>
                 <input
                   type="text"
                   value={account.account || ""}
@@ -257,39 +288,20 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
           </button>
         </div>
 
-        {/* Messenger */}
-        {/* <div>
-          <label className="block text-sm font-medium text-gray-700">Messenger</label>
-          {basicInfo.messengers.map((messenger, index) => (
-            index < 3 && (
-              <div key={messenger.id} className="flex items-center space-x-4 mt-2">
-                <input
-                  type="text"
-                  value={messenger.messenger || ""}
-                  onChange={e => handleInputChange('messengers', messenger.id, 'messenger', e.target.value)}
-                  placeholder="Messenger ID"
-                  className="flex-grow px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                />
-                {index > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => removeField('messengers', messenger.id)}
-                    className="text-red-500 text-sm p-2"
-                  >
-                    <DeleteButton />
-                  </button>
-                )}
-              </div>
-            )
-          ))}
-          <button
-            type="button"
-            onClick={() => addField('messengers', 3)}
-            className="mt-2 text-blue-500 text-sm hover:underline"
-          >
-            + Add one more
-          </button>
-        </div> */}
+        {/* Years of Experience */}
+        <div>
+          <label htmlFor="yoe" className="block text-sm font-medium text-gray-700">
+            Years of Work Experience in the Industry
+          </label>
+          <input
+            type="number"
+            id="yoe"
+            value={basicInfo.yoe}
+            onChange={e => handleChange('yoe', e.target.value)}
+            placeholder="Years of Experience"
+            className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+          />
+        </div>
 
         {/* Location */}
         <div>
