@@ -30,6 +30,33 @@ export const currencies = [
   { code: "AED", name: "United Arab Emirates Dirham", symbol: "د.إ" }
 ];
 
+
+export const fashionCategories = [
+  { label: 'Advertising', value: 'advertising' },
+  { label: 'Beauty', value: 'beauty' },
+  { label: 'Catalog', value: 'catalog' },
+  { label: 'Commercial', value: 'commercial' },
+  { label: 'Editorial', value: 'editorial' },
+  { label: 'Fashion', value: 'fashion' },
+  { label: 'Fitness', value: 'fitness' },
+  { label: 'Freelance', value: 'freelance' },
+  { label: 'Hair', value: 'hair' },
+  { label: 'Lingerie', value: 'lingerie' },
+  { label: 'Lifestyle', value: 'lifestyle' },
+  { label: 'Maternity', value: 'maternity' },
+  { label: 'Mature', value: 'mature' },
+  { label: 'Petite', value: 'petite' },
+  { label: 'Plus Size', value: 'plus-size' },
+  { label: 'Print', value: 'print' },
+  { label: 'Promotional', value: 'promotional' },
+  { label: 'Runway', value: 'runway' },
+  { label: 'Sportswear', value: 'sportswear' },
+  { label: 'Stock Photography', value: 'stock-photography' },
+  { label: 'Streetwear', value: 'streetwear' },
+  { label: 'Swimwear', value: 'swimwear' },
+];
+
+
 export const countries = [
   {
     "name": "Afghanistan",

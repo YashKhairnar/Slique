@@ -66,7 +66,6 @@ model Model {
   basicInfo     Json
   agencyInfo    Json
   modelInfo     Json
-  categories    String[]
   Hires         Int        @default(0)
   pricingInfo   Json
   mediaInfo     Json

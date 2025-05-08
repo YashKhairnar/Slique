@@ -1,7 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
 import CustomRadioButton from '@/app/UIComponents/CustomRadioButton';
-
+import { fashionCategories } from './formOptions';
+import { button } from '@nextui-org/theme';
+import { Button } from '@heroui/button';
 // Define the color options as a constant
 const colorOptions = [
   { label: 'Black', value: 'black' },
@@ -14,6 +16,7 @@ const colorOptions = [
   { label: 'Grey', value: '#808080' },
   { label: 'Bold', value: '#fff5ee' },
 ];
+
 
 export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
   const [formData, setFormData] = useState({
@@ -28,6 +31,7 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
     shoeSize: "",
     tattoos: "",
     tattooDescription: "",
+    categories: [ ]
   });
 
   // Initialize formData with the modelInfo prop if available
@@ -101,6 +105,35 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
             ))}
           </div>
         </div>
+
+        {/* Fashion Categories */}
+        <div className="mb-4">
+          <label className="block font-semibold text-black mb-1">Categories</label>
+          <div className="flex flex-wrap gap-4">
+            {fashionCategories.map((category) => (
+              <button
+                key={category.value}
+                type="button"
+                className={`px-4 py-2 rounded-md ${
+                  formData.categories.includes(category.value)
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-200 text-gray-700'
+                }`}
+                onClick={() => {
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    categories: prevData.categories.includes(category.value)
+                      ? prevData.categories.filter((cat) => cat !== category.value)
+                      : [...prevData.categories, category.value],
+                  }));
+                }}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
 
         {/* Measurements */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
