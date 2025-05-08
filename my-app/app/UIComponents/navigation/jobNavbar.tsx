@@ -3,43 +3,43 @@ import { FaSearch } from "react-icons/fa";
 import { useState } from 'react';
 import { DatePicker } from "@heroui/date-picker";
 import { useRouter } from "next/navigation";
+import { recruiterCategories } from "../modelregister/formOptions";
+import { RefreshCw } from 'lucide-react';
 
-export default function JobNavBar({userType}) {
+const Gfilters = [
+  { label: "Male", active: false },
+  { label: "Female", active: false },
+  { label: "Both", active: false }
+];
+
+export default function JobNavBar({userType, filterCat, genderFilter}) {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const router = useRouter()
-  
-
-  const categories = [
-    "Film Makers",
-    "Main",
-    "Audition",
-    "Shopping Mall",
-    "Production",
-    "Agency",
-    "Photographer"
-  ];
-
-  const filters = [
-    { label: "All", active: true },
-    { label: "Foreigner", active: false },
-    { label: "Male", active: false },
-    { label: "Female", active: false },
-    { label: "Both", active: false }
-  ];
 
   return (
     <div className="w-full bg-white border-b">
       {/* Top Categories Bar */}
       <div className="container mx-auto border-b">
         <div className="flex items-center space-x-4 py-4 overflow-x-auto">
-          {categories.map((category, index) => (
+          <button 
+          onClick={()=>{
+            filterCat('all')
+          }}
+            className="px-4 py-2 text-sm font-medium text-gray-700 whitespace-nowrap
+          hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors">
+            All
+          </button>
+          {recruiterCategories.map((category) => (
             <button
-              key={index}
+              onClick={()=>{
+                filterCat(category.value)
+              }}
+              key={category.value}
               className="px-4 py-2 text-sm font-medium text-gray-700 whitespace-nowrap
                          hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
             >
-              {category}
+              {category.label}
             </button>
           ))}
         </div>
@@ -50,9 +50,18 @@ export default function JobNavBar({userType}) {
         {/* Filters Row */}
         <div className="flex justify-between items-center">
           <div className="flex space-x-3">
-            {filters.map((filter, index) => (
+            {Gfilters.map((filter, index) => (
               <button
                 key={index}
+                onClick={()=>{
+                  genderFilter(filter.label.toLowerCase())
+                  filter.active = !filter.active
+                  Gfilters.forEach((f, i) => {
+                    if (i !== index) {
+                      f.active = false;
+                    }
+                  })
+                }}
                 className={`px-6 py-2 text-sm font-semibold rounded-md transition
                            ${filter.active 
                              ? 'bg-gray-700 text-white' 
@@ -62,7 +71,12 @@ export default function JobNavBar({userType}) {
               </button>
             ))}
           </div>
-          <button className="bg-gray-800 px-4 py-2 rounded-lg text-white hover:bg-gray-700 transition">
+          <button 
+            onClick={()=>{
+              filterCat('all')
+            }}
+            className="flex space-x-4 items-center justify-between bg-gray-800 px-4 py-2 rounded-lg text-white hover:bg-gray-700 transition">
+            <RefreshCw size={14} />
             Reset Filters
           </button>
         </div>

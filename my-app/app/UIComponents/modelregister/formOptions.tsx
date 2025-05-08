@@ -30,7 +30,6 @@ export const currencies = [
   { code: "AED", name: "United Arab Emirates Dirham", symbol: "د.إ" }
 ];
 
-
 export const fashionCategories = [
   { label: 'Advertising', value: 'advertising' },
   { label: 'Beauty', value: 'beauty' },
@@ -56,6 +55,28 @@ export const fashionCategories = [
   { label: 'Swimwear', value: 'swimwear' },
 ];
 
+export const recruiterCategories = [
+  { label: "Modeling Agency", value: "modeling-agency" },
+  { label: "Fashion Brand", value: "fashion-brand" },
+  { label: "E-commerce Company", value: "ecommerce-company" },
+  { label: "Magazine / Publication", value: "magazine-publication" },
+  { label: "Casting Director", value: "casting-director" },
+  { label: "Photography Studio", value: "photography-studio" },
+  { label: "Advertising Agency", value: "advertising-agency" },
+  { label: "Production House", value: "production-house" },
+  { label: "Film / TV Company", value: "film-tv-company" },
+  { label: "Event Organizer", value: "event-organizer" },
+  { label: "Freelance Recruiter", value: "freelance-recruiter" },
+  { label: "Beauty Brand", value: "beauty-brand" },
+  { label: "Fitness Brand", value: "fitness-brand" },
+  { label: "Retail Brand", value: "retail-brand" },
+  { label: "Marketing Agency", value: "marketing-agency" },
+  { label: "Talent Agency", value: "talent-agency" },
+  { label: "Entertainment Company", value: "entertainment-company" },
+  { label: "Social Media Agency", value: "social-media-agency" },
+  { label: "Music Label", value: "music-label" },
+  { label: "Startup", value: "startup" },
+];
 
 export const countries = [
   {

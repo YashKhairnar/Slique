@@ -119,6 +119,7 @@ model Client {
   businessRegistrationNumber      String
   contactPerson                   String
   contactNumber                   String
+  countryCode                     String @default("+1")
   businessRegistrationCertificate String
   companyWebsite                  String? // Optional
   instagram                       String? // Optional
@@ -127,9 +128,10 @@ model Client {
   JobsCreated                     Job[]
   Contracts                       Contract[]
   JobInvitationSent               Invitation[]
-  reviewsGiven    Review[] @relation("ClientReviewsGiven")
-  reviewsReceived Review[] @relation("ClientReviewsReceived")
-  Notification Notification[]
+  reviewsGiven                    Review[] @relation("ClientReviewsGiven")
+  reviewsReceived                 Review[] @relation("ClientReviewsReceived")
+  Notification                    Notification[]
+  categories                      String[]
 }
 
 // 7. Like Model to represent many-to-many relationship between Client and Model

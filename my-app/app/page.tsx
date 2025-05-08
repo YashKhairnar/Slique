@@ -30,13 +30,14 @@ export default function ModelList() {
       setFilteredModels(models)
     }
     else{
-      setFilteredModels(models.filter((model) => model.modelInfo.categories.includes(category)));
+      const filteredModels  = models.filter((model) => model.modelInfo.categories.includes(category)) || models
+      setFilteredModels(filteredModels);
     }
   };
 
   return (
     <div className="bg-white min-h-screen">
-      <FilterBar filter={handleFilter} /> {/* Pass filter function */}
+      <FilterBar handlefilter={handleFilter} /> {/* Pass filter function */}
 
       <VerticalNavbar />
       <div className="container mx-auto p-4">

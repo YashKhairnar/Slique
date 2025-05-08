@@ -10,17 +10,18 @@ export default function JobPortal() {
     const [userType, setType] = useState('')
     const {data:session} = useSession()
     const userId = session?.user?.id
+    const [allJobs,setAllJobs] = useState([])
     const [jobs,setJobs] = useState([])
 
     // Fetch user type when component mounts
     useEffect(() => {
-
             async function getJobs(){
                 if(userId){
                     try{
                         const res = await fetch('/api/getAllJobs');
                         const body = await res.json();
                         // console.log(body.jobs)
+                        setAllJobs(body.jobs)
                         setJobs(body.jobs)
                     }
                     catch(error){
@@ -46,9 +47,38 @@ export default function JobPortal() {
 
     }, [userId]);
 
+
+    // Filter jobs based on client or recruiter category type
+    const filterJobRecruiterCategory = (cat:string)=>{
+      if(cat==='all'){
+        setJobs(allJobs)
+      }
+      else{
+        const filteredJobs = allJobs.filter((job) => {
+          return job.client.categories.some((category) => category === cat);
+        });
+        setJobs(filteredJobs)
+      }
+    }
+
+    //filter by job types by gender
+    const genderFilter = (gender:string)=>{
+      const filteredJobs = allJobs.filter((job)=>{
+        return job.gender===gender;
+      })
+      setJobs(filteredJobs)
+    }
+
+    //filter based on job dates
+    // const dateFilter = ( expectedDate:Date)=>{
+    //   const filteredJobs = allJobs.filter((job)=>{
+    //     return job.expected_shooting_date_range === expectedDate;
+    //   })
+    // }
+
     return (
         <div className="flex flex-col h-screen">
-                <JobNavBar userType={userType}/>
+                <JobNavBar userType={userType} filterCat={filterJobRecruiterCategory} genderFilter={genderFilter}/>
                 <div className="w-full">
                     <div className="container mx-auto flex flex-col justify-start w-full">
                         <h1 className="font-bold text-3xl m-4">{userType=='Model' ? <span>Jobs you might like</span>: <span>Latest Job Posts</span>}</h1>
