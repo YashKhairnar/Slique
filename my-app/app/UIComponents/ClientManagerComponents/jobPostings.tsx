@@ -407,7 +407,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 {applicants.map((applicant, index) => (
                                     <TableRow key={index}>
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
-                                        <TableCell>dummy</TableCell>
+                                        <TableCell>{applicant.basicInfo.gender}</TableCell>
                                         <TableCell>5 years</TableCell>
                                         <TableCell>
                                         <button
