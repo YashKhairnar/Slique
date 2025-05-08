@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 import DeleteButton from '@/app/UIComponents/deletebutton';
 import LocationInput from './locationInput';
 import {countries} from './formOptions';
+import { date } from 'zod';
 
 
 export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
@@ -12,6 +13,8 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   const [basicInfo, setBasicInfoState] = useState({
     firstname: "",
     lastname: "",
+    gender : "",
+    dateOfBirth : "",
     languages: [{ id: uuidv4(), language: '', level: '' }],
     nationalities: [{ id: uuidv4(), nationality: '' }],
     PhoneNumber : "",
@@ -63,6 +66,7 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
   // Function to handle saving the form data
   const handleSave = () => {
     setBasicInfo(basicInfo);
+    console.log("Basic Info Saved:", basicInfo);
   };
 
   // Effect to set the initial state of the form when the component mounts
@@ -107,6 +111,37 @@ export default function BasicInfo({ onNext, onPrevious, setBasicInfo }) {
               value={basicInfo.lastname || ""}
               onChange={e => handleChange('lastname', e.target.value)}
               placeholder="Last Name"
+              className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="gender"
+               className="block text-sm font-medium text-gray-700 mb-1"
+            >
+              Gender
+            </label>
+            <select 
+              onChange={e=>handleChange('gender',e.target.value)}
+              id='gender' 
+              className="mr-2 w-full px-3 py-2 border border-gray-300 rounded-md bg-white focus:ring-blue-500 focus:border-blue-500 text-sm">
+              <option value="NA">Select a gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="DOB"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
+              Date of Birth
+            </label>
+            <input
+              type="date"
+              id="DOB"
+              value={basicInfo.dateOfBirth || ""}
+              onChange={e => handleChange('dateOfBirth', e.target.value)}
               className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
             />
           </div>
