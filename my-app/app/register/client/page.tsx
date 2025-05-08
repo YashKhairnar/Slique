@@ -1,4 +1,4 @@
-import ClientRegister from "@/app/UIComponents/ClientRegister";
+import ClientRegister from "@/app/UIComponents/clientregister/ClientRegister";
 
 export default function Signup() {
   return (

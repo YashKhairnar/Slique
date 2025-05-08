@@ -24,10 +24,8 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       );
     }
-
     // Get the data from request
     const formData = await request.formData();
-    
 
     // Extract fields from formData
     const data = {
@@ -36,15 +34,17 @@ export async function POST(request: NextRequest) {
       businessRegistrationNumber: formData.get('businessRegistrationNumber')?.toString() || '',
       email: formData.get('email')?.toString() || '',
       contactPerson: formData.get('contactPerson')?.toString() || '',
+      countryCode: formData.get('countryCode')?.toString() || '',
       contactNumber: formData.get('contactNumber')?.toString() || '',
       businessRegistrationCertificate: formData.get('businessRegistrationCertificate'),
       companyWebsite: formData.get('companyWebsite')?.toString() || '',
       instagram: formData.get('instagram')?.toString() || '',
+      categories: formData.getAll('categories[]') as string[],
       companyDescription: formData.get('companyDescription')?.toString() || '',
     };
 
     // Perform basic validation
-    if (!data.companyName || !data.businessRegistrationNumber || !data.email || !data.contactPerson || !data.contactNumber || !data.businessRegistrationCertificate) {
+    if (!data.companyName || !data.businessRegistrationNumber || !data.email || !data.contactPerson || !data.contactNumber || !data.businessRegistrationCertificate || !data.countryCode || !data.categories) {
       return NextResponse.json(
         { message: 'Missing required fields' },
         { status: 400 }
@@ -65,8 +65,10 @@ export async function POST(request: NextRequest) {
           businessRegistrationNumber: data.businessRegistrationNumber,
           email: data.email,
           contactPerson: data.contactPerson,
+          countryCode: data.countryCode,
           contactNumber: data.contactNumber,
-          businessRegistrationCertificate: certificateUrl,
+          categories: data.categories,
+          businessRegistrationCertificate: certificateUrl ,
           companyWebsite: data.companyWebsite,
           instagram: data.instagram,
           companyDescription: data.companyDescription

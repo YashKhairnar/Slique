@@ -6,7 +6,11 @@ import { prisma } from "@/lib/prisma";
 export async function GET() {
 
   try {
-    const jobs = await prisma.job.findMany();
+    const jobs = await prisma.job.findMany({
+      include:{
+        client : true,
+      }
+    });
 
     if (!jobs) {
       return new Response(JSON.stringify({ error: 'Jobs not found' }), { status: 404 });
