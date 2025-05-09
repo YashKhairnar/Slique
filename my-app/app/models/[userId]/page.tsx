@@ -9,10 +9,7 @@ import Navbar from "@/app/UIComponents/navigation/Navbar";
 import { PrismaClient } from "@prisma/client";
 import { notFound } from 'next/navigation';
 import { Model, User, MediaInfo } from "@prisma/client";
-<<<<<<< HEAD
-=======
 import { getUserType } from "@/app/actions/getUserType";
->>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 
 // Create Prisma client outside of component
 const prisma = new PrismaClient();
@@ -73,12 +70,9 @@ async function getS3Images(userId: string) {
   }
 }
 
-<<<<<<< HEAD
-=======
 
 
 
->>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
 export default async function ModelPage({
   params,
 }: {
@@ -120,11 +114,7 @@ export default async function ModelPage({
       <div className="container mx-auto min-h-screen">
         <div className="flex flex-row justify-center items-start space-y-6 h-full">
           <ModelInfoCard modelDetails={enhancedModelDetails} />
-<<<<<<< HEAD
-          <ReqBox modelDetails={enhancedModelDetails} modelId={userId}/>
-=======
           <ReqBox modelDetails={enhancedModelDetails} modelId={userId}></ReqBox>
->>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
         </div>
         
         {/* Image Gallery */}
@@ -137,23 +127,6 @@ export default async function ModelPage({
         </div>
 
         {/* Catalogue, reviews and Request Form */}
-<<<<<<< HEAD
-         <div className="flex w-full justify-center items-start space-x-4 p-4">
-         {/* Left Side (Scrollable) */}
-          <div className="flex flex-col w-4/6 items-start max-h-screen">
-            <div className="w-full">
-              <Catalogue modelDetails={enhancedModelDetails} />
-            </div>
-            {/* Reviews Section */}
-           <ReviewsSection />
-          </div>
-
-          {/* Right Side (Sticky Request Form) */}
-          <div className="w-2/6 sticky top-4">                                                          
-            <RequestForm modelId={enhancedModelDetails.userId} />
-          </div>
-        </div>
-=======
         <div className="flex flex-col w-full justify-center items-start space-x-4 p-4">
           {/* Catelogue */}
            <Catalogue modelDetails={enhancedModelDetails} />
@@ -165,7 +138,6 @@ export default async function ModelPage({
             <RequestForm modelId={enhancedModelDetails.userId} />
           </div>*/}
         
->>>>>>> f4ab155f1f5b98a62953d139bc79cfb35d2c8cd8
       </div> 
     </div>
   );
