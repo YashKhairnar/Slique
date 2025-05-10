@@ -243,7 +243,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         console.log("confirmed",confirmedApplicants)
         console.log("contractsteps",contractSteps)
         console.log("modalData",modalData)
-    },[applicants,selectedApplicants,confirmedApplicants,contractSteps])
+    },[applicants,selectedApplicants,confirmedApplicants,contractSteps,modalData])
 
     //toggle selection
     function toggleSelection(applicant) {
@@ -257,20 +257,20 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
     //toggle chat modal
     function OpenModel(applicant){
         setIsOpen(true); //open the modal first
-        setModalData({Type:"applicant",obj:applicant});
+        setModalData({type:"applicant",obj:applicant});
     }
 
     //create contract
     //this function will create a contract for the selected applicants
     //it will send the contract steps and the selected applicants to the server
     //and create a contract for each selected applicant
-    const createContract = async ({applicantId,jobId}) => {
+    const createContract = async () => {
         const res = await fetch('/api/contract', {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"  
             },
-            body: JSON.stringify({steps:tempContractSteps, applicantId:applicantId, jobId:jobId})
+            body: JSON.stringify({tempContractSteps, modalData, jobId})
         });
     
         if (res.status==400) {
@@ -462,7 +462,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 {selectedApplicants.map((applicant, index) => (
                                     <TableRow key={index}>
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
-                                        <TableCell>dummy</TableCell>
+                                        <TableCell>{applicant.basicInfo.gender}</TableCell>
                                         <TableCell>{applicant.YOE} years</TableCell>
                                         <TableCell>
                                             <div>
@@ -558,7 +558,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                   <div className="text-gray-600 flex justify-evenly items-center ">
                     <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.basicInfo.firstname} {modalData.obj.basicInfo.lastname}</p>
                     <p><span className="font-medium text-gray-800">Age:</span> 100</p>
-                    <p><span className="font-medium text-gray-800">Gender:</span> dummy </p>
+                    <p><span className="font-medium text-gray-800">Gender:</span> {modalData.obj.basicInfo.gender} </p>
                   </div>
                 </div>
                 </div>
@@ -697,7 +697,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
                             onClick={() => setStep((prev) => prev - 1)}>Previous</button>
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.obj.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
+                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
                     </div>
             </div>
             );
