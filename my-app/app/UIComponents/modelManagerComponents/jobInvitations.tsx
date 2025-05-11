@@ -8,7 +8,7 @@ const InvitationCard = ({ invite }) => {
       const res = await fetch('/api/InviteAction', {
         method: "POST",
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'Accepted', id: invite.id })
+        body: JSON.stringify({ action: 'Accepted', id: invite.id, modelId : invite.modelId, clientId : invite.clientId})
       });
       if (res.ok) {
         console.log("Invite accepted");
@@ -18,7 +18,7 @@ const InvitationCard = ({ invite }) => {
       }
     } catch (error) {
       console.error("Error accepting invite:", error);
-    }
+    } 
   };
 
   const handleReject = async () => {

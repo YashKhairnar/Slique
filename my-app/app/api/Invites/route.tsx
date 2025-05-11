@@ -59,6 +59,7 @@ export async function POST(req: NextRequest) {
             data: notifications,
             skipDuplicates: true
         })
+        
         console.log("Notifications created:", notifications)
         // Notify the model about the new invitations
 
