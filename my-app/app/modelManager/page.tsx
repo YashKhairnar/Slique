@@ -1,6 +1,7 @@
 'use client'
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import RenderViewContent from "../UIComponents/modelManagerComponents/renderviewcontent"
+import { pusherClient } from "@/lib/pusher"
 
 const views = [
   'Contract Status',
@@ -10,6 +11,7 @@ const views = [
 
 export default function ClientManager(){
   const [selectedView, setView] = useState<string>(views[0])
+
   //toggle view 
   function selectView(view){
     setView(view)

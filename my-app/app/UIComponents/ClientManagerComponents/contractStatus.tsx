@@ -1,21 +1,21 @@
-'use client'
+'use client';
+
 import { Input } from "@heroui/input";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
-import {useRouter} from 'next/navigation'
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 
+// Search icon
 export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...props }) => {
-
   return (
     <svg
       aria-hidden="true"
       fill="none"
       focusable="false"
       height={height || size}
-      role="presentation"
-      viewBox="0 0 24 24"
       width={width || size}
+      viewBox="0 0 24 24"
       {...props}
     >
       <path
@@ -36,73 +36,66 @@ export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...pro
   );
 };
 
+// Card component
 const ContractCard = ({ contract }) => {
-  const router = useRouter()
+  const router = useRouter();
 
   return (
-    <div className="flex items-center justify-between bg-white shadow-md rounded-lg p-4 border border-gray-200 w-full h-[200px] m-1">
-     
-     {/* left  */}
-      <div className="flex items-center space-x-4 h-full">
-         {/* Model Image */}
-        <div className="w-[120px] h-[100px]  rounded-lg flex items-center justify-center">
+    <div className="flex flex-col md:flex-row justify-between bg-white shadow-md rounded-xl p-4 border border-gray-200 hover:shadow-lg transition-all w-full mb-4">
+      {/* Left - Model Image & Details */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full">
+        <div className="w-full sm:w-[140px] h-[100px] flex items-center justify-center overflow-hidden rounded-lg border">
           {contract.model.mediaInfo.mainImage ? (
             <Image
               src={contract.model.mediaInfo.mainImage}
               alt="Model"
-              className="object-cover rounded-lg"
-              height={30}
-              width={100}
+              className="object-cover w-full h-full"
+              height={100}
+              width={140}
             />
           ) : (
-            <span className="text-gray-400">No Image</span>
+            <div className="text-gray-400 text-sm">No Image</div>
           )}
         </div>
 
-        {/* Middle - Contract Details */}
-        <div className="flex flex-col space-y-2">
-          <h1 className="text-2xl font-bold">{contract.model.basicInfo.firstname} {contract.model.basicInfo.lastname}</h1>
-          <p className="text-green-600 font-semibold text-lg">Budget : {contract.job.budget} Won</p>
-          <p className="text-gray-600 text-md">Job Shooting location: {contract.job.location}</p>
-          <p className="text-gray-600 text-md">Job Shooting date: {contract.job.date}</p>
-          <p className="text-gray-600 text-md">Job Description: {contract.job.description}</p>
+        <div className="flex flex-col w-full">
+          <h2 className="text-xl font-semibold text-gray-900">
+            {contract.model.basicInfo.firstname} {contract.model.basicInfo.lastname}
+          </h2>
+          <p className="text-sm text-gray-600 mt-1"><span className="font-medium">Budget:</span> {contract.job.budget} Won</p>
+          <p className="text-sm text-gray-600"><span className="font-medium">Location:</span> {contract.job.location}</p>
+          <p className="text-sm text-gray-600"><span className="font-medium">Date:</span> {contract.job.date}</p>
+          <p className="text-sm text-gray-700 mt-2 line-clamp-2"><span className="font-medium">Description:</span> {contract.job.description}</p>
         </div>
       </div>
 
-      {/* Right - Action Buttons */}
-      <div className="flex space-x-3">
-        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100"
-                onClick={()=>{
-                              router.push(`/viewContract/${contract.id}`)}
-                              }>View contract</button>
+      {/* Right - Button */}
+      <div className="flex justify-end items-center mt-4 md:mt-0 md:ml-4">
+        <button
+          onClick={() => router.push(`/viewContract/${contract.id}`)}
+          className="px-5 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition font-medium"
+        >
+          View Contract
+        </button>
       </div>
-
     </div>
   );
 };
 
-
-
-
-
+// Page Component
 export default function ContractStatus() {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [contracts, setContracts] = useState([])
+  const [contracts, setContracts] = useState([]);
 
-  //fetch the contracts first
-  useEffect(()=>{
-    const getContracts = async() =>{
-      const res = await fetch('/api/contract')
-      const body = await res.json()
-      setContracts(body.contracts)
-    }
-
-    getContracts()
-  },[])
-
-  useEffect(()=>{
-    console.log(contracts)
-  },[contracts])
+  // Fetch contracts
+  useEffect(() => {
+    const getContracts = async () => {
+      const res = await fetch("/api/contract");
+      const body = await res.json();
+      setContracts(body.contracts);
+    };
+    getContracts();
+  }, []);
 
   function toggleSortOrder() {
     setSortOrder(sortOrder === "asc" ? "desc" : "asc");
@@ -110,8 +103,8 @@ export default function ContractStatus() {
 
   return (
     <div className="p-6 w-full">
-      {/* Cards Section */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* Top Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Total Contract Amount</h1>
           <span className="text-2xl font-bold text-violet-600">0</span>
@@ -119,22 +112,21 @@ export default function ContractStatus() {
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Contracts in Progress</h1>
-          <span className="text-2xl font-bold text-orange-500">{contracts.length}</span>
+          <span className="text-2xl font-bold text-violet-600">{contracts.length}</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Completed Contracts</h1>
-          <span className="text-2xl font-bold text-green-500">
+          <span className="text-2xl font-bold text-violet-600">
             {contracts.filter((contract) => contract.status === true).length}
           </span>
         </div>
       </div>
 
-      {/* Filters Section */}
-      <div className="mt-6 w-full">
+      {/* Filter & Sort */}
+      <div className="mb-4">
         <h1 className="text-xl font-bold mb-3">All Contracts</h1>
         <div className="flex flex-col sm:flex-row gap-4 items-center w-full">
-          {/* Search Bar */}
           <Input
             classNames={{
               base: "w-full sm:max-w-[16rem] h-10",
@@ -147,7 +139,7 @@ export default function ContractStatus() {
             startContent={<SearchIcon size={18} />}
             type="search"
           />
-          {/* Sort Button */}
+
           <button
             onClick={toggleSortOrder}
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition"
@@ -157,10 +149,10 @@ export default function ContractStatus() {
         </div>
       </div>
 
-      {/* contract cards */}
-      <div className="flex flex-col mt-4">
-        {contracts.map((contract,index)=>(
-          <ContractCard contract={contract} key={index}/>
+      {/* Cards List */}
+      <div className="flex flex-col">
+        {contracts.map((contract, index) => (
+          <ContractCard key={index} contract={contract} />
         ))}
       </div>
     </div>
