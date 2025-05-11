@@ -6,6 +6,7 @@ import { FaRegCircleUser } from "react-icons/fa6";
 import Link from "next/link";
 import {Select, SelectItem} from "@heroui/select";
 import { IoChatbubbleOutline } from "react-icons/io5";
+import { ChevronsRight, X } from 'lucide-react';
 
 //steps for creating a contract
 const milestones = {
@@ -305,6 +306,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         // })
     }
 
+
+    // Render different components based on the current step
     switch (id) {
         case 1: // Show job listings
             return (
@@ -317,7 +320,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <TableHeader>
                             <TableColumn>CATEGORY</TableColumn>
                             <TableColumn>TITLE</TableColumn>
-                            <TableColumn>GENDER</TableColumn>
                             <TableColumn>POSTED ON</TableColumn>
                             <TableColumn>STATUS</TableColumn>
                             <TableColumn>NUMBER OF APPLICANTS</TableColumn>
@@ -330,10 +332,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                         <span className="bg-black text-white font-bold rounded-lg px-3 py-1">{job.contentType}</span>
                                     </TableCell>
                                     <TableCell>{job.title}</TableCell>
-                                    <TableCell>{job.gender}</TableCell>
                                     <TableCell>{new Date(job.createdAt).toLocaleDateString()}</TableCell>
-                                    <TableCell>{job.status}</TableCell>
-                                    <TableCell>
+                                    <TableCell className={`${job.status === 'Open' ? 'text-green-600 font-bold bg-green-200 text-center rounded-lg' : 'text-red-600 bg-red-200 font-bold rounded-lg'}`}>
+                                        {job.status}
+                                    </TableCell>
+                                    <TableCell className="text-center">
                                         <button
                                             onClick={() => {
                                                 setStep(2);
@@ -349,6 +352,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         </TableBody>
                     </Table>
 
+                    {/*  List of accepted invitations */}
                     <div className="flex justify-between p-4">
                         <h1 className="text-lg font-semibold">List of Accepted Invitations</h1>
                     </div>
@@ -357,7 +361,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <TableHeader>
                             <TableColumn>MODEL</TableColumn>
                             <TableColumn>TITLE</TableColumn>
-                            <TableColumn>JOb ID</TableColumn>
                             <TableColumn>STATUS</TableColumn>
                             <TableColumn>START A CONTRACT</TableColumn>
                         </TableHeader>
@@ -367,16 +370,15 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 <TableRow key={index}>
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
-                                    <TableCell>{inv.job.id}</TableCell>
-                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-500" : "text-red-500"}`}>
+                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-600 font-bold bg-green-200 rounded-lg text-center" : "text-red-600"}`}>
                                         {inv.status}
                                     </TableCell>
-                                    <TableCell>
-                                        <button className="bg-green-100 p-1 rounded-md text-green-500 font-bold"
+                                    <TableCell className="text-center">
+                                        <button className="font-bold"
                                                 onClick={()=>{
                                                     setModalData({type:"invite",obj:inv})  //setting modal data as invite
                                                     setStep(4)}}>
-                                            Start
+                                            <ChevronsRight/>
                                         </button>
                                     </TableCell>
                                 </TableRow>
@@ -408,7 +410,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                     <TableRow key={index}>
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
                                         <TableCell>{applicant.basicInfo.gender}</TableCell>
-                                        <TableCell>5 years</TableCell>
+                                        <TableCell>{applicant.basicInfo.yoe} years</TableCell>
                                         <TableCell>
                                         <button
                                             onClick={() => toggleSelection(applicant)}
@@ -463,7 +465,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                     <TableRow key={index}>
                                         <TableCell>{applicant.basicInfo.firstname} {applicant.basicInfo.lastname}</TableCell>
                                         <TableCell>{applicant.basicInfo.gender}</TableCell>
-                                        <TableCell>{applicant.YOE} years</TableCell>
+                                        <TableCell>{applicant.basicInfo.yoe} years</TableCell>
                                         <TableCell>
                                             <div>
                                                 <Link href={`/models/${applicant.userId}`}>
@@ -496,6 +498,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         )}
                     </Table>
 
+                    <div className="flex justify-between">
+                        <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
+                            onClick={() => setStep((prev) => prev - 1)}>Previous</button>
+                    </div>
+
 
 
                     {/* Modal Overlay */}
@@ -524,14 +531,14 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 setStep(prev=>prev+1)
                                 
                             }}
-                            className="mt-4 w-full bg-black text-white py-2 rounded-lg hover:bg-red-600 transition"
+                            className="mt-4 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-400 transition"
                           >
                             Start a contract
                           </button>
                           {/* start contract button */}
                           <button
                             onClick={() => setIsOpen(false)}
-                            className="mt-4 w-full bg-black text-white py-2 rounded-lg hover:bg-red-600 transition"
+                            className="mt-4 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-400 transition"
                           >
                             Cancel
                           </button>
@@ -545,7 +552,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             return (
             
             <div>
-                {modalData.Type==='applicant' && 
+                {modalData.type==='applicant' && 
                 <div>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
@@ -555,16 +562,16 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                 {/* applicant card  */}
                 <div className="shadow-lg rounded-xl p-6 w-full bg-violet-100">
                   <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
-                  <div className="text-gray-600 flex justify-evenly items-center ">
+                  <div className="text-gray-600 flex justify-start space-x-10 items-center ">
                     <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.basicInfo.firstname} {modalData.obj.basicInfo.lastname}</p>
-                    <p><span className="font-medium text-gray-800">Age:</span> 100</p>
+                    <p><span className="font-medium text-gray-800">DOB:</span> {modalData.obj.basicInfo.dateOfBirth}</p>
                     <p><span className="font-medium text-gray-800">Gender:</span> {modalData.obj.basicInfo.gender} </p>
                   </div>
                 </div>
                 </div>
                 }
 
-                {modalData.Type==='invite' && 
+                {modalData.type==='invite' && 
                 <div>
                 <div className="flex  flex-col justify-between p-4">
                     <h1 className="text-lg font-semibold">Contract Process</h1>
@@ -576,8 +583,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                   <h2 className="text-lg font-semibold text-gray-700 mb-4">Applicant Details</h2>        
                   <div className="text-gray-600 flex justify-evenly items-center ">
                     <p><span className="font-medium text-gray-800">Name:</span> {modalData.obj.model.basicInfo.firstname}</p>
-                    <p><span className="font-medium text-gray-800">Age:</span> 100</p>
-                    <p><span className="font-medium text-gray-800">Gender:</span> dummy</p>
+                    <p><span className="font-medium text-gray-800">DOB:</span> {modalData.obj.model.basicInfo.dateOfBirth}</p>
+                    <p><span className="font-medium text-gray-800">Gender:</span> {modalData.obj.model.basicInfo.gender}</p>
                   </div>
                 </div>
                 </div>
@@ -587,13 +594,13 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                 <div className="flex flex-col p-6 justify-start items-center">
                     <div className="flex justify-between w-full">
                         <h1 className=" text-bold text-2xl">Progress Status</h1>
-                        <button className="rounded p-2 shadow-md border border-black"
+                        <button className="rounded p-2 shadow-md bg-yellow-300"
                                 onClick={()=>setAdminMode(prev=>!prev)}>
                             {adminMode?"Exit Admin Mode":"Admin Mode"}
                         </button>
                     </div>
                     {adminMode && (
-                        <div className="w-full mt-4 p-3 text-start bg-green-200 rounded-md ">
+                        <div className="w-full mt-4 p-3 text-start bg-yellow-100 rounded-md ">
                             In this mode you can edit and save the contract steps.
                         </div>
                     )}
@@ -609,7 +616,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                             <TableColumn>STEP</TableColumn>
                             <TableColumn>DESCRIPTION</TableColumn>
                             <TableColumn>STATUS</TableColumn>
-                            <TableColumn>CONTENT</TableColumn>
                         </TableHeader>
 
                         {contractSteps.length > 0 ? (
@@ -620,8 +626,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                         <TableCell>{step.step}</TableCell>
                                         <TableCell>{step.title}</TableCell>
                                         <TableCell>{step.description}</TableCell>
-                                        <TableCell>{step.status}</TableCell>
-                                        <TableCell>content</TableCell>
+                                        <TableCell>
+                                            <div className={`${step.status==="completed" ? "text-green-600 bg-green-100 rounded-lg text-center p-1" : step.status==="in-progress" ? "text-yellow-600 bg-yellow-100 rounded-lg text-center p-1" : "text-red-600 bg-red-100 rounded-lg text-center p-1"}`}>
+                                              {step.status} 
+                                            </div>
+                                        </TableCell>
                                     </TableRow>
                                 )
                             )}
@@ -637,7 +646,6 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                             <TableColumn>TITLE</TableColumn>
                             <TableColumn>DESCRIPTION</TableColumn>
                             <TableColumn>CONTENT TYPE</TableColumn>
-                            <TableColumn>INCLUDED</TableColumn>
                             <TableColumn>DELETE</TableColumn>
                         </TableHeader>
 
@@ -649,16 +657,16 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                         <TableCell>{step.title}</TableCell>
                                         <TableCell>{step.description}</TableCell>
                                         <TableCell>
-                                            <Select className="w-[150px]">
+                                            <Select className="flex space-x-2">
                                                 {progress.map((option,key)=>(
-                                                    <SelectItem key={key}>{option.label}</SelectItem>
+                                                    <SelectItem key={key} className="p-1">{option.label}</SelectItem>
                                                 ))}
                                             </Select>
                                         </TableCell>
-                                        <TableCell>{step.included ? "Yes":"No"}</TableCell>
                                         <TableCell>
-                                            <button  onClick={()=>deleteStep(step.step)}>
-                                                remove
+                                            <button  className="bg-red-300 p-1 rounded-sm"
+                                                onClick={()=>deleteStep(step.step)}>
+                                                <X size={16} />
                                             </button>
                                         </TableCell>
                                     </TableRow>
@@ -766,11 +774,11 @@ export default function JobPostings() {
             <div className="p-4 flex items-center space-x-4 text-gray-700 font-medium rounded-md">
                 {Object.values(milestones).map((milestone, index) => (
                     <div key={index} className="flex items-center">
-                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-orange-400 text-white font-bold text-xl' : ""}`}>
+                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-violet-300 text-white font-bold text-xl border border-black' : 'border border-black '}`}>
                             {milestone}
                         </span>
                         {index !== Object.values(milestones).length - 1 && (
-                            <span className="mx-2 text-gray-400">{'>'}</span>
+                            <span className="mx-2">{'>>'}</span>
                         )}
                     </div>
                 ))}

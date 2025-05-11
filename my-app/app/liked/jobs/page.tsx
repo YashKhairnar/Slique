@@ -1,7 +1,6 @@
 'use client'
 import JobCard from "@/app/UIComponents/jobcard";
 import { useEffect, useState } from "react";
-import { CiBookmark } from "react-icons/ci";
 
 export default function LikedModels() {
     const [jobs, setJobs] = useState([]);
@@ -29,7 +28,6 @@ export default function LikedModels() {
         <div className="h-screen">
             <div className="container mx-auto">
                 <div className="flex items-center px-4 m-4 space-x-2">
-                    <CiBookmark size={36} />
                     <h1 className="text-3xl font-bold">Saved Jobs</h1>
                 </div>
                 

@@ -13,8 +13,29 @@ const notificationEvents = {
     likedJob : 'likedJob',
     appliedToJob : 'appliedToJob',
     inviteAccepted : 'inviteAccepted',
-  }
+  },
 }
+
+const getNotificationMessage = (notification, userType) => {
+  if (userType === 'model') {
+    switch (notification.type) {
+      case 'like':
+        return `${notification.client.companyName} liked your profile`;
+      case 'invitation':
+        return `${notification.client.companyName} invited you to a job`;
+      default:
+        return 'You have a new notification';
+    }
+  } else {
+    switch (notification.type) {
+      case 'inviteAccepted':
+        return `${notification.model.name} accepted your invitation`;
+      default:
+        return 'You have a new notification';
+    }
+  }
+};
+
 
 const NotificationPopup = ({userId,userType}) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -163,17 +184,8 @@ const NotificationPopup = ({userId,userType}) => {
               >
                 {/* Content */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-800 font-medium">
-                    {userType === 'model' && (() => {
-                      switch (notification.type) {
-                        case 'like':
-                          return `${notification.client.companyName} liked your profile`;
-                        case 'invitation':
-                          return `${notification.client.companyName} invited you to a job`;
-                        default:
-                          return 'You have a new notification';
-                      }
-                    })()}
+                  <p className="text-sm text-gray-700">
+                    {getNotificationMessage(notification, userType)}
                   </p>
 
                   <p className="text-xs text-gray-500 mt-1">
