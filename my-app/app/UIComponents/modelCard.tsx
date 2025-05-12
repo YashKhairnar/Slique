@@ -24,9 +24,9 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
         <Image
           src={photo}
           alt="Model"
-          height={400}
-          width={300}
-          className="w-full object-cover"
+          height={1600}
+          width={900}
+          className="w-full h-72"
         />
       </div>
 
