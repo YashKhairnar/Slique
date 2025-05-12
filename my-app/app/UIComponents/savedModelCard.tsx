@@ -24,7 +24,7 @@ const ProfileCard = ({ model, modelId }) => {
         <div className="bg-gray-800 text-white rounded-lg p-6 h-full">
           <div className="grid grid-cols-3 gap-4">
             {Object.entries(model.modelInfo).map(([key, value]) => (
-              key!=="tattooDescription" ? <div key={key}>
+              key!=="tattooDescription" && key!=='categories' ? <div key={key}>
                 <p className="text-lg text-gray-400 capitalize">{key}</p>
                 <p className='text-md text-white'>{value}</p>
               </div>: null
@@ -35,12 +35,12 @@ const ProfileCard = ({ model, modelId }) => {
 
       <div className="w-1/5 space-y-6">
         <div className="flex justify-between items-center">
-          <h3 className="text-2xl font-semibold">{model.basicInfo.firstname}</h3>
+          <h3 className="text-2xl font-semibold">{model.basicInfo.firstname} {model.basicInfo.lastname}</h3>
         </div>
         <button
          onClick={()=>router.push(`/models/${modelId}`)}
          className="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 w-full bg-[#2DD4BF] hover:bg-[#14B8A6] text-white">
-          Hire
+          View Profile
         </button>
         <div className="flex items-center gap-2">
           <svg
@@ -61,8 +61,8 @@ const ProfileCard = ({ model, modelId }) => {
           <span className="text-sm text-gray-500">{model.basicInfo.location.city}, {model.basicInfo.location.country}</span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-sm text-gray-500">Employment</span>
-          <span className="font-medium">46 times</span>
+          <span className="text-sm text-gray-500">Hires</span>
+          <span className="font-medium">{model.Hires} times</span>
         </div>
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-500">Review</span>
@@ -81,12 +81,12 @@ const ProfileCard = ({ model, modelId }) => {
             >
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
             </svg>
-            <span className="font-medium">5.0</span>
+            <span className="font-medium">{model.Hires}</span>
           </div>
         </div>
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-500">Modeling experience</span>
-          <span className="font-medium">{model.YOE} years</span>
+          <span className="font-medium">{model.basicInfo.yoe} years</span>
         </div>
       </div>
     </div>
