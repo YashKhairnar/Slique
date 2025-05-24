@@ -41,33 +41,21 @@ const questions: Question[] = [
   },
   {
     type: "static",
-    question: "What were you shooting?",
+    question: "Purpose of the job ?",
     options: [
       { value: "music_video", label: "Music Video", icon: "🎵" },
       { value: "advertising", label: "Advertising / PR", icon: "📢" },
       { value: "photo_shoot", label: "Photo Shoot", icon: "📸" },
       { value: "youtube", label: "YouTube", icon: "▶️" },
       { value: "drama_movie", label: "Drama / Movie", icon: "🎬" },
-      { value: "etc", label: "Etc", icon: "📝" }
+      { value: "etc", label: "Other", icon: "📝" }
     ],
     key: "shootingType",
     icon: "🎥"
   },
   {
-    type: "static",
-    question: "What's the type of shooting?",
-    options: [
-      { value: "photo", label: "Photo", icon: "📷" },
-      { value: "video", label: "Video", icon: "🎥" },
-      { value: "film", label: "Film", icon: "🎬" },
-      { value: "etc", label: "Etc", icon: "📝" }
-    ],
-    key: "contentType",
-    icon: "🎯"
-  },
-  {
     type: "slider",
-    question: "How long is the shooting time?",
+    question: "Daily working hours ?",
     min: 1,
     max: 10,
     step: 1,
@@ -476,16 +464,61 @@ const ShootingForm: React.FC = () => {
 
             <button
               onClick={() => handleAIGeneration(question.key, formData[question.key])}
-              className="mt-2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-all"
+              className={`mt-2 px-2 py-1 flex items-center gap-2 rounded-lg transition-colors border-2 border-teal-400
+                ${loading[question.key] ? "bg-teal-400 cursor-not-allowed" : "bg-teal-100"} text-black`}
               disabled={loading[question.key]}
               aria-label="Improve text with AI"
             >
-              {loading[question.key] ? "Improving..." : "Improve with AI"}
+              {loading[question.key] ? (
+                <span className="flex items-center gap-2">
+                  <svg
+                    className="animate-spin h-4 w-4 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v8z"
+                    />
+                  </svg>
+                  Improving...
+                </span>
+              ) : (
+                <span className="flex items-center gap-2">
+                  Improve with AI
+                  <img
+                    width="14"
+                    height="14"
+                    src="https://img.icons8.com/forma-light-filled/24/fantasy.png"
+                    alt="magic wand icon"
+                  />
+                </span>
+              )}
             </button>
 
+
             {aiResponses[question.key] && (
-              <p className="mt-2 text-sm text-gray-600 bg-gray-100 p-2 rounded">
-                <strong>AI Suggestion:</strong> {aiResponses[question.key]}
+              <p className="mt-2 text-sm text-gray-600 bg-gray-100 p-2 rounded flex space-x-2">
+                <span>
+                  <strong>AI Suggestion:</strong> {aiResponses[question.key]}
+                </span>
+
+                <button
+                  onClick={() => navigator.clipboard.writeText(aiResponses[question.key])}
+                  aria-label="Copy AI suggestion"
+                >
+                  <img width="24" height="24" src="https://img.icons8.com/fluency-systems-regular/48/copy--v1.png" alt="copy--v1"/>
+                </button>
               </p>
             )}
           </div>
@@ -506,18 +539,62 @@ const ShootingForm: React.FC = () => {
               />
   
               <button
-                onClick={() => generateAdditionalInfo()}
-                className="mt-2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-all"
-                disabled={loading[question.key]}
-                aria-label="Improve text with AI"
-              >
-                {loading[question.key] ? "Generating..." : "Generate with AI"}
-              </button>
+              onClick={() => generateAdditionalInfo()}
+              className={`mt-2 px-2 py-1 flex items-center gap-2 rounded-lg transition-colors border-2 border-teal-400
+                ${loading[question.key] ? "bg-teal-400 cursor-not-allowed" : "bg-teal-100"} text-black`}
+              disabled={loading[question.key]}
+              aria-label="Generate with AI"
+            >
+              {loading[question.key] ? (
+                <span className="flex items-center gap-2">
+                  <svg
+                    className="animate-spin h-4 w-4 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v8z"
+                    />
+                  </svg>
+                  Generating...
+                </span>
+              ) : (
+                <span className="flex items-center gap-2">
+                  Generate with AI
+                  <img
+                    width="24"
+                    height="24"
+                    src="https://img.icons8.com/forma-light-filled/24/fantasy.png"
+                    alt="magic wand icon"
+                  />
+                </span>
+              )}
+            </button>
   
               {aiResponses[question.key] && (
-                <p className="mt-2 text-sm text-gray-600 bg-gray-100 p-2 rounded">
+                <p className="mt-2 text-sm text-gray-600 bg-gray-100 p-2 rounded flex space-x-2">
+                <span>
                   <strong>AI Suggestion:</strong> {aiResponses[question.key]}
-                </p>
+                </span>
+
+                <button
+                  onClick={() => navigator.clipboard.writeText(aiResponses[question.key])}
+                  aria-label="Copy AI suggestion"
+                >
+                  <img width="24" height="24" src="https://img.icons8.com/fluency-systems-regular/48/copy--v1.png" alt="copy--v1"/>
+                </button>
+              </p>
               )}
             </div>
           );
@@ -542,7 +619,7 @@ const ShootingForm: React.FC = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-8">
+    <div className="w-3/4 h-full mx-auto bg-gray-50">
       <AnimatePresence mode="wait">
         {currentStep < questions.length ? (
           <motion.div
@@ -592,7 +669,7 @@ const ShootingForm: React.FC = () => {
               {currentStep > 0 && (
                 <button
                   onClick={() => setCurrentStep(prev => prev - 1)}
-                  className="px-6 py-2 text-gray-600 hover:text-gray-800"
+                  className="px-6 py-2 bg-gray-300 text-black rounded-lg hover:bg-gray-600 hover:text-white"
                   aria-label="Previous question"
                 >
                   Back
@@ -600,7 +677,7 @@ const ShootingForm: React.FC = () => {
               )}
               <button
                 onClick={handleNext}
-                className="ml-auto px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                className="ml-auto px-6 py-2 bg-gray-300 text-black rounded-lg hover:bg-gray-600 hover:text-white transition-colors"
                 aria-label={currentStep === questions.length - 1 ? 'Submit form' : 'Next question'}
               >
                 {currentStep === questions.length - 1 ? 'Submit' : 'Next'}

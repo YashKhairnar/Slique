@@ -75,9 +75,9 @@ export default function JobNavBar({userType, filterCat, genderFilter}) {
             onClick={()=>{
               filterCat('all')
             }}
-            className="flex space-x-4 items-center justify-between bg-gray-800 px-4 py-2 rounded-lg text-white hover:bg-gray-700 transition">
+            className="flex space-x-2 items-center justify-between bg-gray-800 px-4 py-2 rounded-lg text-white hover:bg-gray-700 transition">
             <RefreshCw size={14} />
-            Reset Filters
+            <span>Reset Filters</span>
           </button>
         </div>
 
@@ -114,16 +114,16 @@ export default function JobNavBar({userType, filterCat, genderFilter}) {
 
           {/* Quick Date Buttons */}
           <div className="flex space-x-2">
-            <button className="bg-green-500 px-4 py-2 rounded-lg text-white hover:bg-green-600 transition">
+            <button className="bg-gray-400 px-4 py-2 rounded-lg text-white hover:bg-gray-600 transition">
               Today
             </button>
-            <button className="bg-green-500 px-4 py-2 rounded-lg text-white hover:bg-green-600 transition">
+            <button className="bg-gray-400 px-4 py-2 rounded-lg text-white hover:bg-gray-600 transition">
               Yesterday
             </button>
             {userType!='model' &&(
               <button  
                 onClick={()=>router.push('/quotation')}
-                className="bg-violet-500 px-4 py-2 rounded-lg text-white hover:bg-violet-600 transition">
+                className="bg-teal-400 px-4 py-2 rounded-lg text-white hover:bg-teal-600 transition">
                 Post a Job
               </button>
             )}
