@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/app/auth";  // Ensure this is correctly implemented
 
+// This route handles both creating contract
 export async function POST(req: NextRequest) {
     const session = await auth();
     const clientId = session?.user?.id;
+
     try {
         const obj = await req.json();  
         console.log("Received data:", obj);
@@ -18,29 +20,8 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "Missing or invalid data" }, { status: 400 });
         }
         
-        // Check if contract exists
-        const existingContract = await prisma.contract.findFirst({
-            where: {
-                jobId: jobId,
-                modelId: applicantId,
-                clientId: clientId,
-            }
-        });
-
-        let res;
-        if (existingContract) {
-            // Update existing contract
-            res = await prisma.contract.update({
-                where: {
-                    id: existingContract.id
-                },
-                data: {
-                    contractSteps: steps
-                }
-            });
-        } else {
             // Create new contract
-            res = await prisma.contract.create({
+        const res = await prisma.contract.create({
                 data: {
                     jobId: jobId,
                     modelId: applicantId,
@@ -48,7 +29,6 @@ export async function POST(req: NextRequest) {
                     contractSteps: steps,
                 }
             });
-        }
 
         return NextResponse.json({ message: "Contract created/updated successfully", contract: res });
         
@@ -58,6 +38,30 @@ export async function POST(req: NextRequest) {
     }
 }
 
+//to update an existing contract
+export async function PUT(req:NextRequest){
+    try {
+        const obj = await req.json();  
+        console.log("Received updated data:", obj);
+
+        const contractId = obj.contractId;
+        const steps = obj.steps;
+
+        // Update existing contract
+        const res = await prisma.contract.update({
+            where: { id: contractId },
+            data: {
+                contractSteps: steps,
+            }
+        });
+
+        return NextResponse.json({ message: "Contract updated successfully", contract: res });
+        
+    } catch (error) {
+        console.error("Error updating contract:", error);
+        return NextResponse.json({ error: "Server error" }, { status: 500 });
+    }
+}
 
 //get all contracts for a client
 export async function GET(req: NextRequest) {
