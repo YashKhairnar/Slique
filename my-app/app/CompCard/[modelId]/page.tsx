@@ -36,11 +36,10 @@ export default function CompCard() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center py-10 px-4">
       <div className="w-full max-w-5xl">
-        <h1 className="text-3xl font-semibold text-gray-800 mb-8 text-center">Model Comp Card Preview</h1>
 
         <div className="w-full bg-white border border-gray-200 shadow-lg rounded-lg overflow-hidden">
           {modelDetails ? (
-            <PDFViewer showToolbar={true} style={{ width: "100%", height: "80vh" }} className="rounded-lg">
+            <PDFViewer showToolbar={true} style={{ width: "100%", height: "80vh" }} className="rounded-lg bg-white">
               <ModelCompCard modelDetails={modelDetails} />
             </PDFViewer>
           ) : (

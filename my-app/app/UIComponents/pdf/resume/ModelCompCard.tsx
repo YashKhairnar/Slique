@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer"
 
 // Helper function to safely render a potentially complex value
@@ -52,36 +52,6 @@ const extractValue = (obj: any): string => {
   return safeRender(obj)
 }
 
-// Helper function to format image URL for better PDF compatibility and CORS handling
-const formatImageUrl = (imageUrl: string | undefined): string => {
-  if (!imageUrl) return ""
-
-  try {
-    // Check if the URL is from S3 (amazonaws.com) or another cloud provider
-    const isS3OrCloudUrl = imageUrl.includes('amazonaws.com') || 
-                          imageUrl.includes('cloudfront.net') || 
-                          imageUrl.includes('blob.core.windows.net')
-
-    // For S3 URLs, use a special proxy or direct approach to bypass CORS
-    if (isS3OrCloudUrl) {
-      console.log("Handling cloud storage URL with special CORS considerations")
-      
-      // Option 1: Add cache-busting parameter
-      const urlWithCacheBust = `${imageUrl}${imageUrl.includes('?') ? '&' : '?'}cacheBust=${Date.now()}`
-      
-      // Option 2: You might need to use a CORS proxy in some environments
-      // const corsProxyUrl = `https://your-cors-proxy.com/${encodeURIComponent(imageUrl)}`
-      
-      return urlWithCacheBust
-    }
-
-    // For regular URLs, just add cache busting
-    return `${imageUrl}${imageUrl.includes('?') ? '&' : '?'}cacheBust=${Date.now()}`
-  } catch (err) {
-    console.error("Error formatting image URL:", err)
-    return imageUrl || ""
-  }
-}
 
 // Define styles for PDF document
 const styles = StyleSheet.create({
@@ -90,7 +60,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
     fontFamily: "Helvetica",
     padding: 0,
-  },  leftColumn: {
+  },  
+  
+  leftColumn: {
     width: "35%",
     padding: 20,
     backgroundColor: "#f9f9f9",
@@ -98,36 +70,34 @@ const styles = StyleSheet.create({
     borderRightColor: "#eaeaea",
     borderRightStyle: "solid",
   },
+
   rightColumn: {
     width: "65%",
     padding: 20,
   },
+
   profileImageContainer: {
     alignItems: "center",
     marginBottom: 20,
   },
+
   profileImage: {
-    width: 120,
-    height: 120,
+    width: 140,
+    height: 140,
     borderRadius: 60,
-  },  contactInfo: {
-    marginBottom: 20,
+  },  
+  
+  contactInfo: {
     color: "black",
-    borderTopWidth: 1, 
-    borderTopColor: "#eaeaea",
-    borderTopStyle: "solid",
-    borderBottomWidth: 1,
-    borderBottomColor: "#eaeaea",
-    borderBottomStyle: "solid",
-    paddingTop: 10,
-    paddingBottom: 10,
   },
+
   contactItem: {
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 10,
     paddingBottom: 5,
   },
+
   contactIcon: {
     width: 40,
     marginRight: 8,
@@ -135,41 +105,48 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: "#333333",
   },
+
   contactText: {
     fontSize: 10,
     color: "#666666",
-  },  portfolioText: {
+  },  
+  
+  portfolioText: {
     fontSize: 10,
     color: "#666666",
     marginTop: 5,
   },
+
   sectionTitle: {
     fontSize: 12,
     color: "#a3a284",
     textTransform: "uppercase",
     letterSpacing: 1,
     marginBottom: 10,
-    marginTop: 20,
+    marginTop: 10,
     borderBottomWidth: 1,
     borderBottomColor: "#eaeaea",
     paddingBottom: 5,
   },
+
   modelName: {
     fontSize: 28,
     fontWeight: "bold",
     marginBottom: 5,
     textTransform: "uppercase",
   },
+
   firstName: {
     color: "#333333",
   },
   lastName: {
     color: "#a3a284",
   },
+
   modelTitle: {
     fontSize: 14,
     color: "#333333",
-    marginBottom: 20,
+    marginBottom: 10,
     textTransform: "uppercase",
   },
   summaryText: {
@@ -278,6 +255,7 @@ const styles = StyleSheet.create({
   },
 })
 
+
 const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
   // Parse arrays with safety checks
   const parseArray = (field: any): any[] => {
@@ -297,7 +275,6 @@ const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
   const education = parseArray(modelDetails?.eduInfo)
   const workExperience = parseArray(modelDetails?.workInfo)
   const skills = parseArray(modelDetails?.skillInfo)
-  // Removing training array since we're replacing it with Agency Information
 
   // Handle fields that might be JSON strings instead of objects
   const parseJsonField = (field: any, defaultValue = {}) => {
@@ -318,17 +295,17 @@ const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
   const modelInfo = parseJsonField(modelDetails?.modelInfo)
   const mediaInfo = parseJsonField(modelDetails?.mediaInfo)
   const agencyInfo = parseJsonField(modelDetails?.agencyInfo)
-  const pricingInfo = parseJsonField(modelDetails?.pricingInfo)  // Extract proper main image URL from mediaInfo and format it
   const mainImageUrl = mediaInfo?.mainImage || ""
-  const formattedImageUrl = formatImageUrl(mainImageUrl)
+
   console.log("Main Image URL (original):", mainImageUrl)
-  console.log("Main Image URL (formatted):", formattedImageUrl)
+
     // Add debugging info to track image URL extraction
   if (mediaInfo && typeof mediaInfo === 'string') {
     console.log("MediaInfo is a string, parsed content:", JSON.parse(mediaInfo))
   } else {
     console.log("MediaInfo direct object:", mediaInfo)
   }
+
     // Add debugging info for agencyInfo
   console.log("Agency Info (original):", modelDetails?.agencyInfo)
   console.log("Agency Info (parsed):", agencyInfo)
@@ -341,10 +318,6 @@ const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
     console.log("Gov ID:", agencyInfo.govId)
   }
   
-  // Get additional media if needed
-  const detailedImages = mediaInfo?.detailedImages || []
-  const videos = mediaInfo?.videos || []
-
   // Get formatted name
   const firstName = basicInfo?.firstname || ""
   const lastName = basicInfo?.lastname || ""
@@ -353,13 +326,14 @@ const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
     <Document title={`CompCard - ${firstName} ${lastName}`} author="GLUCK Connect">
       <Page size="A4" style={styles.page}>
         {/* Left Column */}
-        <View style={styles.leftColumn}>          {/* Profile Image */}          <View style={styles.profileImageContainer}>
-            {formattedImageUrl ? (
-              // Use React-PDF's Image component with error handling
+        <View style={styles.leftColumn}>          
+          {/* Profile Image */}          
+          <View style={styles.profileImageContainer}>
+            {mainImageUrl ? (
+              // Use React-PDF's Image component 
               <Image 
-                src={formattedImageUrl} 
+                src={mainImageUrl} 
                 style={styles.profileImage}
-                // React-PDF doesn't support onError, but we've improved URL handling
                 cache={false} // Disable caching to avoid CORS issues
               />
             ) : (
@@ -372,9 +346,11 @@ const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
                 <Text style={{ fontSize: 10, color: "#999999" }}>No image</Text>
               </View>
             )}
-          </View>{/* Contact Information */}
+          </View>
+          
+          {/* Contact Information */}
           <Text style={styles.sectionTitle}>Contact Information</Text>
-          <View style={styles.contactInfo}>
+            <View style={styles.contactInfo}>
             {basicInfo?.PhoneNumber && (
               <View style={styles.contactItem}>
                 <Text style={styles.contactIcon}>TEL:</Text>
@@ -382,7 +358,7 @@ const ModelCompCard = ({ modelDetails }: { modelDetails: any }) => {
                   {safeRender(basicInfo.countryCode || "")} {safeRender(basicInfo.PhoneNumber)}
                 </Text>
               </View>
-            )}
+             )}
 
             {modelDetails?.user?.email && (
               <View style={styles.contactItem}>

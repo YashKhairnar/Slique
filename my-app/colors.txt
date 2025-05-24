@@ -1,0 +1,2 @@
+job card bag : bg-gray-800
+post a job button : bg-teal-400 on hover : bg-teal-500

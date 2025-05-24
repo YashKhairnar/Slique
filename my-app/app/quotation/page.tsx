@@ -4,7 +4,7 @@ import Quotationbox from '../UIComponents/quotationbox';
 
 const QuotationPage = () => {
   return (
-    <div className='bg-zinc-200 h-screen'>
+    <div>
       <Quotationbox/>
     </div>
       
