@@ -619,7 +619,7 @@ const ShootingForm: React.FC = () => {
   };
 
   return (
-    <div className="w-3/4 h-full mx-auto bg-gray-50">
+    <div className="w-3/4 h-full mx-auto border border-gray-800 rounded-2xl">
       <AnimatePresence mode="wait">
         {currentStep < questions.length ? (
           <motion.div
