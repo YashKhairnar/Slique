@@ -220,6 +220,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
     const [adminMode, setAdminMode] = useState(false);
     const [tempContractSteps, applySteps] = useState(contractSteps)
     const [isAddStepModalOpen, setAddStepModalOpen] = useState(false);
+    const [jobContracts, setJobContracts] = useState([])
     
     //this useeffect is only for the job applicants milestone
     useEffect(() => {
@@ -227,9 +228,10 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             const fetchApplications = async () => {
                 try {
                     const res = await fetch(`/api/fetchJobApplicants?jobId=${jobId}`);
-                    const applicantsData = await res.json();
+                    const obj = await res.json();
                     // console.log(applicantsData.applicants)
-                    setApplicants(applicantsData.applicants);
+                    setApplicants(obj.applicants);
+                    setJobContracts(obj.Contract);
                 } catch (error) {
                     console.error("Error fetching applications:", error);
                 }
@@ -244,7 +246,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         console.log("confirmed",confirmedApplicants)
         console.log("contractsteps",contractSteps)
         console.log("modalData",modalData)
-    },[applicants,selectedApplicants,confirmedApplicants,contractSteps,modalData])
+        console.log("jobContracts",jobContracts)
+    },[applicants,selectedApplicants,confirmedApplicants,contractSteps,modalData,jobContracts])
 
     //toggle selection
     function toggleSelection(applicant) {
@@ -252,7 +255,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             prev.some(a => a.userId === applicant.userId) // Check if already selected
                 ? prev.filter(a => a.userId !== applicant.userId) // Remove if present
                 : [...prev, applicant] // Add if not present
-        );
+        );;
     }
     
     //toggle chat modal
@@ -413,14 +416,27 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                         <TableCell>{applicant.basicInfo.yoe} years</TableCell>
                                         <TableCell>
                                         <button
-                                            onClick={() => toggleSelection(applicant)}
+                                            onClick={(e) => {
+                                                if( jobContracts.some(c=>c.modelId===applicant.userId)) {
+                                                    e.stopPropagation(); // Prevent row click event
+                                                    alert("This applicant is already contracted.");
+                                                    return;
+                                                }
+                                                else
+                                                    toggleSelection(applicant)
+
+                                            }}
                                             className={`px-3 py-1 rounded-md ${
+                                                jobContracts.some(c=>c.modelId===applicant.userId) ? 'bg-gray-500 text-white cursor-not-allowed' :
                                                 selectedApplicants.some(a=>a.userId===applicant.userId) 
                                                 ? "bg-red-500 text-white" 
                                                 : "bg-green-500 text-white"
                                             }`}
                                         >
-                                            {selectedApplicants.some(a=>a.userId===applicant.userId) ? "Deselect" : "Select"}
+                                        {
+                                            jobContracts.some(c=>c.modelId===applicant.userId) ? "Contracted" :
+                                            selectedApplicants.some(a=>a.userId===applicant.userId) ? "Deselect" : "Select"
+                                        }
                                         </button>
                                         </TableCell>
                                     </TableRow>
