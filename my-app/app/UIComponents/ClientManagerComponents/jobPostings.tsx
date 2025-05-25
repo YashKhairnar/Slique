@@ -29,7 +29,7 @@ const defaultContractSteps = [
       "step": 1,
       "title": "Introduction & Agreement Overview",
       "description": "Briefly describe the purpose of the contract, define roles, and mention legal enforceability.",
-      "status": "completed",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -38,7 +38,7 @@ const defaultContractSteps = [
       "step": 2,
       "title": "Personal & Contact Information",
       "description": "Collect model and client details including name, contact, and identification if necessary.",
-      "status": "completed",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -47,7 +47,7 @@ const defaultContractSteps = [
       "step": 3,
       "title": "Scope of Work",
       "description": "Define type of work, deliverables, and exclusivity clauses if applicable.",
-      "status": "in-progress",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
