@@ -24,7 +24,6 @@ export async function POST(request: NextRequest) {
       title,
       description,
       shootingType,
-      contentType,
       hours,
       modelsRequired,
       scope,
@@ -37,7 +36,7 @@ export async function POST(request: NextRequest) {
     } = data;
 
     if (
-      !title || !description || !shootingType || !contentType || !hours ||
+      !title || !description || !shootingType || !hours ||
       !modelsRequired || !scope || !expected_shooting_data_range || !deadline ||
       !gender || !budget || !exposure  || !additionalInfo
     ) {
@@ -54,7 +53,6 @@ export async function POST(request: NextRequest) {
         title,
         description,
         shootingType,
-        contentType,
         hours,
         modelsRequired,
         scope,

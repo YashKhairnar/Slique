@@ -28,7 +28,7 @@ export default function ClientManager(){
             <button
               key={index}
               className={`p-3 text-lg text-start rounded-lg font-semibold transition-all ${
-                selectedView === view ? 'bg-gray-200 text-violet-700' : 'text-violet-500 hover:bg-gray-100'
+                selectedView === view ? 'bg-gray-200 text-teal-600' : 'text-teal-400 hover:bg-gray-50'
               }`}
               onClick={() => selectView(view)}
             >
@@ -41,7 +41,7 @@ export default function ClientManager(){
       {/* Right Content (Scrollable) */}
       <div className="w-4/5 flex flex-col h-screen">
         {/* Header */}
-        <div className="bg-violet-500 text-3xl text-white p-4 font-bold shadow-md">
+        <div className="bg-teal-400 text-3xl text-white p-4 font-bold shadow-md">
           Client Manager
         </div>
 

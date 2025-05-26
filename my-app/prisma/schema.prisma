@@ -172,7 +172,6 @@ model Job {
   deadline                     DateTime
   hours                        Int
   expected_shooting_data_range DateTime
-  contentType                  String
   shootingType                 String
   modelsRequired               Int
   scope                        String // domestic OR international

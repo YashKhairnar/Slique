@@ -67,7 +67,7 @@ const defaultContractSteps = [
       "description": "Outline ownership of content, usage rights, and duration.",
       "status": "pending",
       "contentType": "checkbox",
-      "content" : "",
+      "content" : "unchecked",
       "included": true
     },
     {
@@ -94,7 +94,7 @@ const defaultContractSteps = [
       "description": "Define cancellation fees, rescheduling terms, and force majeure conditions.",
       "status": "pending",
       "contentType": "checkbox",
-      "content" : "",
+      "content" : "unchecked",
       "included": true
     },
     {
@@ -336,7 +336,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                     </TableCell>
                                     <TableCell>{job.title}</TableCell>
                                     <TableCell>{new Date(job.createdAt).toLocaleDateString()}</TableCell>
-                                    <TableCell className={`${job.status === 'Open' ? 'text-green-600 font-bold bg-green-200 text-center rounded-lg' : 'text-red-600 bg-red-200 font-bold rounded-lg'}`}>
+                                    <TableCell className={`${job.status === 'Open' ? 'text-teal-500 font-bold text-center rounded-lg' : 'text-red-600 font-bold rounded-lg'}`}>
                                         {job.status}
                                     </TableCell>
                                     <TableCell className="text-center">
@@ -373,7 +373,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 <TableRow key={index}>
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
-                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-600 font-bold bg-green-200 rounded-lg text-center" : "text-red-600"}`}>
+                                    <TableCell className={`${inv.status==="Accepted" ? "text-teal-500 font-bold  text-center" : "text-red-600"}`}>
                                         {inv.status}
                                     </TableCell>
                                     <TableCell className="text-center">
@@ -790,7 +790,7 @@ export default function JobPostings() {
             <div className="p-4 flex items-center space-x-4 text-gray-700 font-medium rounded-md">
                 {Object.values(milestones).map((milestone, index) => (
                     <div key={index} className="flex items-center">
-                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-violet-300 text-white font-bold text-xl border border-black' : 'border border-black '}`}>
+                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-teal-100 font-bold text-xl border border-black' : 'border border-black '}`}>
                             {milestone}
                         </span>
                         {index !== Object.values(milestones).length - 1 && (
