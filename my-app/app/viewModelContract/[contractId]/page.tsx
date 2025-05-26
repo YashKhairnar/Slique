@@ -12,7 +12,7 @@ export default function ModelContractInteraction() {
   const [activeTab, setActiveTab] = useState('steps');
   const [stepContent, setStepContent] = useState({});
   const [editingStep, setEditingStep] = useState(null);
-  
+  const [editModalOpen, setEditModalOpen] = useState(false)  
   // Get contract details
   useEffect(() => {
     const getContract = async () => {
@@ -47,6 +47,14 @@ export default function ModelContractInteraction() {
     setStepContent({
       ...stepContent,
       [stepIndex]: value
+    });
+  };
+
+  // Handle checkbox change for a step  
+  const handleCheckboxChange = (e, stepIndex) => {
+    const checked = e.target.checked ? 'checked' : 'unchecked'; // Toggle the checkbox state
+    setStepContent({
+      [stepIndex]: checked
     });
   };
 
@@ -122,7 +130,7 @@ export default function ModelContractInteraction() {
             <p className="text-gray-600 mt-1">For job: {contract.job?.title || 'Loading...'}</p>
           </div>
           <div className="mt-4 md:mt-0">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-md font-medium bg-green-100 text-green-800">
               {contract.job.status}
             </span>
           </div>
@@ -171,7 +179,7 @@ export default function ModelContractInteraction() {
               onClick={() => setActiveTab('steps')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'steps'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-teal-500 border-b-2 border-teal-500'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -181,7 +189,7 @@ export default function ModelContractInteraction() {
               onClick={() => setActiveTab('job')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'job'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-teal-500 border-b-2 border-teal-500'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -200,58 +208,69 @@ export default function ModelContractInteraction() {
                 <div className="space-y-6">
                   {steps.map((step, index) => (
                     // stepcard 
-                    <div key={index} className="bg-gray-50 rounded-lg p-4">
+                    <div key={index} className="bg-gray-50 rounded-lg p-4 flex justify-between items-center">
                       <div className="flex items-center mb-2">
-                        <div className="h-6 w-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-medium mr-2">
+                        <div className="h-6 w-6 rounded-full bg-black text-white flex items-center justify-center text-xs font-medium mr-2">
                           {step.step}
                         </div>
-                        <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${step.step}`}</h3>
+                        <div className='flex flex-col p-2'>
+                          <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${step.step}`}</h3>
+                          <p className="text-sm text-gray-600">{step.description || 'No description available'}</p>
+                          <p className='px-1 max-w-fit text-sm font-light bg-teal-100 text-teal-700 border-1 border-dashed border-teal-500 '>{step.contentType}</p>
+                        </div>
                       </div>
-                      <p className="text-sm text-gray-600 ml-8">{step.description || 'No description available'}</p>
+                      
                       
                       {/* Content interaction */}
-                      {step.status === 'complete' ? (
-                        <>
-                          <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                       <div className="flex items-center space-x-4">
+                          {step.status === 'complete' && (
+                          <span className="p-2 rounded-full text-sm font-medium bg-green-100 text-green-800">
                             Completed
                           </span>
+                          )}
+                          
                           <button
-                            onClick={() => setEditingStep(step.step)}
-                            className="ml-4 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                            onClick={() => {
+                              setEditModalOpen(true)
+                              setEditingStep(step.step)
+                            }}
+                            className=" p-2 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700"
                           >
                             Edit
                           </button>
-                        </>
-                      ) : (
-                        <button
-                          onClick={() => setEditingStep(step.step)}
-                          className="ml-4 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
-                        >
-                          Edit
-                        </button>
-                      )}
+                        </div>
 
-                      {editingStep === step.step && (
-                        <div className="mt-4 ml-8">
+
+                      {editingStep === step.step && editModalOpen && (
+                        <div className="absolute top-0 left-0 w-full h-full bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
                           {step.contentType === 'text' && (
-                            <div>
+                            <div className='bg-white p-6 rounded-lg shadow-lg w-full max-w-md'>
+                              <label className="block text-sm font-medium text-gray-700">Edit Content</label>
                               <textarea
                                 value={stepContent[step.step] || step.content || ''}
                                 onChange={(e) => handleContentChange(e, step.step)}
                                 className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
                                 rows="2"
                               ></textarea>
-                              <button
+                              <div className="flex mt-1 space-x-2">
+                                <button
                                 onClick={() => saveStepContent(step.step)}
-                                className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
-                              >
+                                className="py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                                >
                                 Save
-                              </button>
+                                </button>
+                                <button
+                                  onClick={() => setEditModalOpen(false)}
+                                  className="py-1 px-3 bg-black text-white text-sm rounded"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
                             </div>
                           )}
 
                           {step.contentType === 'file' && (
-                            <div>
+                            <div className='bg-white p-6 rounded-lg shadow-lg w-full max-w-md'>
                               <label className="block text-sm font-medium text-gray-700">Upload File</label>
                               <input
                                 type="file"
@@ -264,20 +283,35 @@ export default function ModelContractInteraction() {
                               >
                                 Upload
                               </button>
+                              <button
+                                onClick={() => setEditModalOpen(false)}
+                                className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                              >
+                                Cancel
+                              </button>
                             </div>
                           )}
 
                           {step.contentType === 'checkbox' && (
-                            <Checkbox
-                              checked={stepContent[step.step] || step.content || false}
-                              onChange={(e) => handleContentChange(e, step.step)}
+                            <div className='bg-white p-6 rounded-lg shadow-lg w-full max-w-md'>
+                              <Checkbox
+                                onChange={(e) => {
+                                handleCheckboxChange(e, step.step)
+                              }}
                             >
                               Mark as Completed
                             </Checkbox>
+                            <button  onClick={() => saveStepContent(step.step)} className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700">
+                              Save
+                            </button>
+                            <button onClick={() => setEditModalOpen(false)} className="mt-2 py-1 px-3 bg-black text-white text-sm rounded">
+                              Cancel
+                            </button>
+                            </div>
                           )}
 
                           {step.contentType === 'signature' && (
-                            <div>
+                            <div className='bg-white p-6 rounded-lg shadow-lg w-full max-w-md'>
                               <label className="block text-sm font-medium text-gray-700">Signature</label>
                               <input
                                 type="text"
@@ -285,12 +319,20 @@ export default function ModelContractInteraction() {
                                 onChange={(e) => handleContentChange(e, step.step)}
                                 className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
                               />
-                              <button
+                              <div className="flex mt-1 space-x-2">
+                                <button
                                 onClick={() => saveStepContent(step.step)}
-                                className="mt-2 py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
-                              >
+                                className="py-1 px-3 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                                >
                                 Save
-                              </button>
+                                </button>
+                                <button
+                                  onClick={() => setEditModalOpen(false)}
+                                  className="py-1 px-3 bg-black text-white text-sm rounded"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
                             </div>
                           )}
                         </div>
@@ -341,7 +383,7 @@ export default function ModelContractInteraction() {
                   </div>
                   
                   <Link href={`/jobDescription?jobId=${contract.jobId}`}>
-                    <button className="py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+                    <button className="py-2 px-4 bg-teal-400 text-white text-sm font-medium rounded-md hover:bg-teal-500 transition-colors">
                       View Full Job Details
                     </button>
                   </Link>

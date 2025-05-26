@@ -41,7 +41,7 @@ export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...pro
 const ContractCard = ({ contract }) => {
   const router = useRouter()
   return (
-    <div className="flex items-center justify-between bg-white shadow-md rounded-lg p-4 border border-gray-200 w-full h-[200px] m-1">
+    <div className="flex items-center justify-between bg-gray-50 shadow-md rounded-lg p-4 border border-gray-200 w-full h-[150px] m-1">
      
      {/* left  */}
       <div className="flex items-center space-x-4 h-full">
@@ -63,14 +63,15 @@ const ContractCard = ({ contract }) => {
         {/* Middle - Contract Details */}
         <div className="flex flex-col space-y-2">
           <h1 className="text-2xl font-bold">{contract.client.companyName}</h1>
-          <p className="text-green-600 font-semibold text-lg">Budget : {contract.job.budget} Won</p>
-          <a href={contract.client.companyWebsite} className="text-gray-600 text-md text-blue-400 font-bold">{contract.client.companyWebsite}</a>
+          <p className="text-md">Budget : {contract.job.budget} Won</p>
+          <p className="text-md">Status: {contract.status ? "Completed" : "In Progress"}</p>
+          <a href={contract.client.companyWebsite} target="_blank" className="text-md text-blue-500 font-semibold">{contract.client.companyWebsite}</a>
         </div>
       </div>
 
       {/* Right - Action Buttons */}
       <div className="flex space-x-3">
-        <button className="border border-gray-300 px-4 py-2 rounded-lg text-gray-800 hover:bg-gray-100"
+        <button className="border border-gray-300 px-4 py-2 rounded-lg text-white bg-black"
                 onClick={()=>{
                               router.push(`/viewModelContract/${contract.id}`)}
                               }>View contract</button>
@@ -115,17 +116,17 @@ export default function ContractStatus() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Total Contract Amount</h1>
-          <span className="text-2xl font-bold text-violet-600">NA</span>
+          <span className="text-2xl font-bold text-teal-400">NA</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Contracts in Progress</h1>
-          <span className="text-2xl font-bold text-orange-500">{contracts.length}</span>
+          <span className="text-2xl font-bold text-teal-400">{contracts.length}</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
           <h1 className="text-lg font-semibold text-gray-700">Completed Contracts</h1>
-          <span className="text-2xl font-bold text-green-500">{contracts.filter((contract) => contract.status === true).length}</span>
+          <span className="text-2xl font-bold text-teal-400">{contracts.filter((contract) => contract.status === true).length}</span>
         </div>
       </div>
 

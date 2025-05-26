@@ -417,7 +417,7 @@ const ShootingForm: React.FC = () => {
                 key={option.value}
                 onClick={() => setFormData({
                   ...formData,
-                  [question.key]: option.value
+                  [question.key]: option.label
                 })}
                 className={`
                   p-4 rounded-lg border-2 transition-all

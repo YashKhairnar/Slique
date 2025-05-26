@@ -32,6 +32,7 @@ export default function ContractDetailsPage() {
         const body = await res.json();
         const con = body.contract;
         setContract(con);
+        console.log('Fetched contract:', con);
       } catch (error) {
         console.error("Error fetching contract:", error);
       } finally {
@@ -225,7 +226,7 @@ export default function ContractDetailsPage() {
           
           <div>
             <h3 className="text-sm font-medium text-gray-500">CONTRACT CREATED</h3>
-            <p className="mt-2 text-sm text-gray-900">{new Date(contract.createdAt).toLocaleDateString()}</p>
+            <p className="mt-2 text-sm text-gray-900">{new Date(`${contract.createdAt}`).toLocaleDateString()}</p>
             <p className="text-sm text-gray-500">ID: {contract.id}</p>
           </div>
         </div>
@@ -382,7 +383,7 @@ export default function ContractDetailsPage() {
                               {step.step}
                             </div>
                             <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${step.step}`}</h3>
-                            {step.status==='completed' ? (
+                            {step.status==='complete' ? (
                               <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
                                 Completed
                               </span>

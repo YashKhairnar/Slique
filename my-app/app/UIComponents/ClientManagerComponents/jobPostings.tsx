@@ -29,7 +29,7 @@ const defaultContractSteps = [
       "step": 1,
       "title": "Introduction & Agreement Overview",
       "description": "Briefly describe the purpose of the contract, define roles, and mention legal enforceability.",
-      "status": "completed",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -38,7 +38,7 @@ const defaultContractSteps = [
       "step": 2,
       "title": "Personal & Contact Information",
       "description": "Collect model and client details including name, contact, and identification if necessary.",
-      "status": "completed",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -47,7 +47,7 @@ const defaultContractSteps = [
       "step": 3,
       "title": "Scope of Work",
       "description": "Define type of work, deliverables, and exclusivity clauses if applicable.",
-      "status": "in-progress",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -67,7 +67,7 @@ const defaultContractSteps = [
       "description": "Outline ownership of content, usage rights, and duration.",
       "status": "pending",
       "contentType": "checkbox",
-      "content" : "",
+      "content" : "unchecked",
       "included": true
     },
     {
@@ -94,7 +94,7 @@ const defaultContractSteps = [
       "description": "Define cancellation fees, rescheduling terms, and force majeure conditions.",
       "status": "pending",
       "contentType": "checkbox",
-      "content" : "",
+      "content" : "unchecked",
       "included": true
     },
     {
@@ -215,7 +215,7 @@ const defaultContractSteps = [
   };
   
 // Show different processes based on the step
-export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites}) {
+export function ShowProcess({ setView, id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites}) {
     const [modalData, setModalData] = useState({type:"",obj:""});
     const [adminMode, setAdminMode] = useState(false);
     const [tempContractSteps, applySteps] = useState(contractSteps)
@@ -284,6 +284,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             alert("Could not create contract")
         }else {
             console.log("Contract created successfully!");
+            setView("Contract Status");
         }
     };
     
@@ -332,11 +333,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                             {jobs.map((job) => (
                                 <TableRow key={job.id}>
                                     <TableCell>
-                                        <span className="bg-black text-white font-bold rounded-lg px-3 py-1">{job.contentType}</span>
+                                        <span className="bg-black text-white font-bold rounded-lg px-3 py-1">{job.category}</span>
                                     </TableCell>
                                     <TableCell>{job.title}</TableCell>
                                     <TableCell>{new Date(job.createdAt).toLocaleDateString()}</TableCell>
-                                    <TableCell className={`${job.status === 'Open' ? 'text-green-600 font-bold bg-green-200 text-center rounded-lg' : 'text-red-600 bg-red-200 font-bold rounded-lg'}`}>
+                                    <TableCell className={`${job.status === 'Open' ? 'text-teal-500 font-bold text-center rounded-lg' : 'text-red-600 font-bold rounded-lg'}`}>
                                         {job.status}
                                     </TableCell>
                                     <TableCell className="text-center">
@@ -373,7 +374,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 <TableRow key={index}>
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
-                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-600 font-bold bg-green-200 rounded-lg text-center" : "text-red-600"}`}>
+                                    <TableCell className={`${inv.status==="Accepted" ? "text-teal-500 font-bold  text-center" : "text-red-600"}`}>
                                         {inv.status}
                                     </TableCell>
                                     <TableCell className="text-center">
@@ -706,7 +707,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         </button>
                         <button onClick={()=>saveContract()}
                                     className="rounded-md p-2 text-md font-bold bg-green-500 text-white">
-                                    Save Contract
+                            Save Contract
                         </button>
                     </div>
                     <AddStepModal
@@ -721,7 +722,11 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
                             onClick={() => setStep((prev) => prev - 1)}>Previous</button>
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
+                            onClick={() => {
+                                modalData.type==='applicant' ? createContract(modalData.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)
+                                }}>
+                            Create Contract
+                        </button>
                     </div>
             </div>
             );
@@ -735,7 +740,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
 }
 
 // Main Job Postings component
-export default function JobPostings() {
+export default function JobPostings({setView}) {
     const { data: session } = useSession();
     const clientId = session?.user?.id;
     const [jobs, setJobs] = useState([]);
@@ -790,7 +795,7 @@ export default function JobPostings() {
             <div className="p-4 flex items-center space-x-4 text-gray-700 font-medium rounded-md">
                 {Object.values(milestones).map((milestone, index) => (
                     <div key={index} className="flex items-center">
-                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-violet-300 text-white font-bold text-xl border border-black' : 'border border-black '}`}>
+                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-teal-100 font-bold text-xl border border-black' : 'border border-black '}`}>
                             {milestone}
                         </span>
                         {index !== Object.values(milestones).length - 1 && (
@@ -801,6 +806,7 @@ export default function JobPostings() {
             </div>
 
             <ShowProcess 
+                setView = {setView}
                 jobs={jobs} 
                 isOpen={isOpen}
                 setIsOpen={setIsOpen}
