@@ -77,34 +77,33 @@ model Model {
   JobApplied    Job[]
   Contracts     Contract[]
   JobInvitation Invitation[]
-  reviewsGiven    Review[] @relation("ModelReviewsGiven")
-  reviewsReceived Review[] @relation("ModelReviewsReceived")
+  reviewsGiven    ClientReview[] 
+  reviewsReceived  ModelReview[]
   Notification Notification[]
 }
 
-model Review {
-  id       String  @id @default(uuid()) // Unique identifier
-  fromId   String  // The ID of the reviewer (either a Client or a Model)
-  forId    String  // The ID of the recipient (either a Client or a Model)
-  content  String  @db.Text // Review content
-  rating   Int    
-  
-  reviewerType ReviewerType // Enum to determine if the reviewer is a Client or a Model
-
-   // Relations
-  fromClient Client? @relation("ClientReviewsGiven", fields: [fromId], references: [userId], map: "FK_Review_From_Client")
-  forClient  Client? @relation("ClientReviewsReceived", fields: [forId], references: [userId], map: "FK_Review_For_Client")
-
-  fromModel  Model?  @relation("ModelReviewsGiven", fields: [fromId], references: [userId], map:  "FK_Review_From_Model")
-  forModel   Model?  @relation("ModelReviewsReceived", fields: [forId], references: [userId], map:"FK_Review_For_Model")
-
-  createdAt DateTime @default(now()) // Timestamp for when the review was created
-  updatedAt DateTime @updatedAt      // Auto-update timestamp
+model ModelReview {
+  id       String   @id @default(cuid())
+  modelId  String
+  clientId String
+  rating   Int      // Rating given by the client
+  comment  String?  // Optional comment
+  createdAt DateTime @default(now())
+  model    Model    @relation(fields: [modelId], references: [userId])
+  client   Client   @relation(fields: [clientId], references: [userId])
+  @@unique([modelId, clientId]) // Ensure a client can only review a model once
 }
 
-enum ReviewerType {
-  CLIENT // Client reviewing a Model
-  MODEL  // Model reviewing a Client
+model ClientReview{
+  id       String   @id @default(cuid())
+  clientId String
+  modelId  String
+  rating   Int      // Rating given by the model
+  comment  String?  // Optional comment
+  createdAt DateTime @default(now())
+  client   Client   @relation(fields: [clientId], references: [userId])
+  model    Model    @relation(fields: [modelId], references: [userId])
+  @@unique([clientId, modelId]) // Ensure a model can only review a client once
 }
 
 // 6. Client Model
@@ -128,8 +127,8 @@ model Client {
   JobsCreated                     Job[]
   Contracts                       Contract[]
   JobInvitationSent               Invitation[]
-  reviewsGiven                    Review[] @relation("ClientReviewsGiven")
-  reviewsReceived                 Review[] @relation("ClientReviewsReceived")
+  reviewsGiven                    ModelReview[] 
+  reviewsReceived                 ClientReview[]
   Notification                    Notification[]
   categories                      String[]
 }
@@ -205,6 +204,8 @@ model Contract {
   client        Client @relation(fields: [clientId], references: [userId])
   model         Model  @relation(fields: [modelId], references: [userId])
   job           Job    @relation(fields: [jobId], references: [id])
+  createdAt     DateTime @default(now())
+  endDate       DateTime? // Optional end date for the contract
 }
 
 model Message {

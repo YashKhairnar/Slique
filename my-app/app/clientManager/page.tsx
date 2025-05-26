@@ -47,7 +47,7 @@ export default function ClientManager(){
 
         {/* View Content (Scrollable) */}
         <div className="flex-1 overflow-y-auto p-4">
-          <RenderViewContent view={selectedView} />
+          <RenderViewContent view={selectedView} setView={setView} />
         </div>
       </div>
     </div>

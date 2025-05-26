@@ -39,6 +39,9 @@ export const SearchIcon = ({ size = 24, strokeWidth = 1.5, width, height, ...pro
 // Card component
 const ContractCard = ({ contract }) => {
   const router = useRouter();
+  const [ reviewModal, setReviewModal ] = useState(false);
+  const [ reviewText, setReviewText ] = useState("");
+  const [ rating, setRating ] = useState(0);
 
   return (
     <div className="flex flex-col md:flex-row justify-between bg-white shadow-md rounded-xl p-4 border border-gray-200 hover:shadow-lg transition-all w-full mb-4">
@@ -73,17 +76,58 @@ const ContractCard = ({ contract }) => {
       </div>
 
       {/* Right - Button */}
-      <div className="flex justify-between items-end mt-4 md:mt-0 md:ml-4 min-w-fit">
+      <div className="flex flex-col justify-center items-end mt-4 md:mt-0 md:ml-4 min-w-[180px] space-y-1">
         <button
           onClick={() => router.push(`/viewContract/${contract.id}`)}
-          className="px-5 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-500 transition font-medium text-sm"
+          className="px-5 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-500 transition font-medium text-sm text-start"
         >
           View Contract
         </button>
+        {contract.status && (
+          <button
+            onClick={() => setReviewModal(true)}
+            className="px-5 py-2 text-yellow-600 rounded-lg font-semibold text-sm text-start border-1 border-yellow-600"
+          >
+            Write a Review
+          </button>
+        )}
       </div>
+
+      {/* Review Modal */}
+      {reviewModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+            <h2 className="text-xl font-semibold mb-4">Write a Review</h2>
+            <textarea
+              className="w-full h-24 p-2 border border-gray-300 rounded-md mb-4"
+              placeholder="Write your review here..."
+              value={reviewText}
+              onChange={(e) => setReviewText(e.target.value)}
+            />  
+            <div className="flex justify-between items-center mb-4">
+              <div className="flex items-center space-x-2">
+                <span className="mr-2">Rating:</span>
+                {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  onClick={() => setRating(star)}
+                  className={`text-lg ${rating >= star ? "text-yellow-500" : "text-gray-400"}`}
+                >
+                  ★
+                </button>
+                ))} 
+              </div>
+              <button 
+                className="px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition"
+                onClick={()=>{setReviewModal(false); setReviewText(""); setRating(0);}}>
+                Close
+              </button>
+            </div>
+       </div>
+      </div>)}
+
     </div>
-  );
-};
+)}
 
 // Page Component
 export default function ContractStatus() {
@@ -158,6 +202,7 @@ export default function ContractStatus() {
           <ContractCard key={index} contract={contract} />
         ))}
       </div>
+
     </div>
   );
 }

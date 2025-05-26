@@ -3,7 +3,6 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Checkbox } from "@heroui/checkbox";
-import { set } from 'date-fns';
 
 export default function ModelContractInteraction() {
   const params = useParams<{contractId:string}>();
