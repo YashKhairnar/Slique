@@ -42,6 +42,35 @@ const ContractCard = ({ contract }) => {
   const [ reviewModal, setReviewModal ] = useState(false);
   const [ reviewText, setReviewText ] = useState("");
   const [ rating, setRating ] = useState(0);
+  
+  // Function to submit review
+  const submitReview = async ()=>{
+    const res = await fetch("/api/review",{
+      method : "POST",
+      headers :{
+        "Content-Type": "application/json",
+      },
+      body : JSON.stringify({
+        modelId : contract.modelId,
+        clientId : contract.clientId,
+        contractId  : contract.id,
+        comment : reviewText,
+        rating : rating,
+        type : "modelReview"
+      })
+    });
+
+    if(res.ok){
+      const body = await res.json();
+      console.log("Review submitted successfully:", body);
+      setReviewModal(false);
+      setReviewText("");
+      setRating(0);
+    } else {
+      console.error("Failed to submit review");
+    }
+  }
+
 
   return (
     <div className="flex flex-col md:flex-row justify-between bg-white shadow-md rounded-xl p-4 border border-gray-200 hover:shadow-lg transition-all w-full mb-4">
@@ -104,7 +133,7 @@ const ContractCard = ({ contract }) => {
               value={reviewText}
               onChange={(e) => setReviewText(e.target.value)}
             />  
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex-col justify-between items-center mb-4">
               <div className="flex items-center space-x-2">
                 <span className="mr-2">Rating:</span>
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -117,11 +146,21 @@ const ContractCard = ({ contract }) => {
                 </button>
                 ))} 
               </div>
-              <button 
-                className="px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition"
-                onClick={()=>{setReviewModal(false); setReviewText(""); setRating(0);}}>
-                Close
-              </button>
+              <div className="flex justify-between items-center mt-4">
+                <button 
+                  onClick={()=>{
+                              submitReview(contract.id, reviewText, rating);
+                              setReviewModal(false); setReviewText(""); setRating(0);
+                  }}    
+                   className="px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition">
+                   Submit Review
+                </button>
+                <button 
+                  className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-500 transition"
+                  onClick={()=>{setReviewModal(false); setReviewText(""); setRating(0);}}>
+                    Close
+                </button>
+              </div>
             </div>
        </div>
       </div>)}
@@ -206,3 +245,7 @@ export default function ContractStatus() {
     </div>
   );
 }
+function async(modelId: any, clientId: any, id: any, reviewText: string, rating: number) {
+  throw new Error("Function not implemented.");
+}
+

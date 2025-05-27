@@ -44,18 +44,30 @@ export async function PUT(req:NextRequest){
         const obj = await req.json();  
         console.log("Received updated data:", obj);
 
-        const contractId = obj.contractId;
-        const steps = obj.steps;
+        if(obj.status==='update'){
+            const contractId = obj.contractId;
+            const steps = obj.steps;
+            // Update existing contract
+            const res = await prisma.contract.update({
+                where: { id: contractId },
+                data: {
+                    contractSteps: steps,
+                }
+            });
 
-        // Update existing contract
-        const res = await prisma.contract.update({
-            where: { id: contractId },
-            data: {
-                contractSteps: steps,
-            }
-        });
-
-        return NextResponse.json({ message: "Contract updated successfully", contract: res });
+            return NextResponse.json({ message: "Contract updated successfully", contract: res });
+        }
+        else if(obj.status === 'complete'){
+            const contractId = obj.contractId
+            //mark contract as completed
+            const res = await prisma.contract.update({
+                where : { id : contractId},
+                data : {
+                    status : true
+                }
+            })
+            return NextResponse.json({ message: "Contract marked as completed", contract: res });
+        }
         
     } catch (error) {
         console.error("Error updating contract:", error);
