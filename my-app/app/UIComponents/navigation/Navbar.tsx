@@ -48,14 +48,15 @@ export default function Navbar() {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex justify-center items-center space-x-6">
 
-          <Link href="/" className="font-bold text-2xl">GLUCK</Link>
-          {userType !== 'model' && (
-            <Link href="/quotation" className="text-sm">Request a Quote</Link>
-          )}
+          <Link href="/" className="font-bold text-2xl">SLIQUE</Link>
 
-          <Link href="/jobsPortal" className="text-sm">Casting Place</Link>
+          <Link href="/modelPage" className="text-sm">Models</Link>
 
-          <Link href="/" className="text-sm">Community</Link>
+           <Link href="/jobsPortal" className="text-sm">Casting Jobs</Link>
+
+          {/* {userType !== 'model' && (
+            <Link href="/quotation" className="text-sm">Post a Job</Link>
+          )} */}
 
           <div className="flex space-x-1 items-center">
             <Link href="/message" className="text-sm">Message</Link>

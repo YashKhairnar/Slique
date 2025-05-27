@@ -1,74 +1,36 @@
-'use client'
-import ModelCard from "./UIComponents/modelCard";
-import VerticalNavbar from "./UIComponents/navigation/verticalNavbar";
-import FilterBar from "./UIComponents/filterbar";
-import { useEffect, useState } from "react";
+import Head from 'next/head';
+import Link from 'next/link';
 
-export default function ModelList() {
-  const [models, setModels] = useState([]); // Store the filtered models
-  const [filteredModels, setFilteredModels] = useState([]); // Store the original list
-
-  useEffect(() => {
-    const getModels = async () => {
-      try {
-        const res = await fetch('/api/getAllModels');
-        if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
-
-        const data = await res.json(); // Parse JSON response
-        setModels(data.models); // Set both filtered and original model lists
-        setFilteredModels(data.models);
-      } catch (error) {
-        console.error("Error fetching models:", error);
-      }
-    };
-
-    getModels();
-  }, []); // ✅ Runs only once on mount
-
-  const handleFilter = (category) => {
-    if(category==='All'){
-      setFilteredModels(models)
-    }
-    else{
-      const filteredModels  = models.filter((model) => model.modelInfo.categories.includes(category)) || models
-      setFilteredModels(filteredModels);
-    }
-  };
-
+export default function Home() {
   return (
-    <div className="bg-white min-h-screen">
-      <FilterBar handlefilter={handleFilter} /> {/* Pass filter function */}
+    <div className="bg-background text-text h-screen">
+        <section className="py-20 text-center h-2/5 bg-violet-100">
+          <h2 className="text-4xl font-extrabold mb-4">Connect with Top Models & Casting Opportunities</h2>
+          <p className="text-lg mb-6">Join Slique to discover and be discovered in the modeling industry.</p>
+          <Link href="/modelPage" className="inline-block bg-black text-white px-6 py-3 rounded-md text-lg">Get Started for free</Link>
+        </section>
 
-      <VerticalNavbar />
-      <div className="container mx-auto p-4">
-        {/* Recommended Models Section */}
-        <h2 className="my-6 text-3xl font-semibold">Recommended Models</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {filteredModels.map((model, index) => (
-            <ModelCard
-              key={index}
-              photo={model.mediaInfo.mainImage}
-              location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-              modelId={model.userId}
-            />
-          ))}
-        </div>
-
-        {/* Featured Models Section */}
-        <section className="mb-12">
-          <h2 className="my-6 text-3xl font-semibold">Featured Models</h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {filteredModels.map((model, index) => (
-              <ModelCard
-                key={index}
-                photo={model.mediaInfo.mainImage}
-                location={`${model.basicInfo.location.city || "City"}, ${model.basicInfo.location.country || "Country"}`}
-                modelId={model.userId}
-              />
-            ))}
+        <section id="features" className="py-20 h-2/5 bg-primary text-white">
+          <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+              <h3 className="text-xl font-semibold mb-2">Talent Discovery</h3>
+              <p>Advanced search filters to find the perfect match for your casting needs.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold mb-2">Secure Communication</h3>
+              <p>Built-in messaging system for seamless interaction between models and agencies.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold mb-2">Portfolio Management</h3>
+              <p>Easily upload and manage your work samples to attract potential opportunities.</p>
+            </div>
           </div>
         </section>
-      </div>
+
+      <footer id="contact" className="bg-gray-400 h-1/5 py-6 text-center text-gray-800">
+        <p>&copy; 2025 Slique Connect. All rights reserved.</p>
+        <p>Contact us at <a href="mailto:info@sliqueconnect.com" className="text-primary">info@sliqueconnect.com</a></p>
+      </footer>
     </div>
   );
 }
