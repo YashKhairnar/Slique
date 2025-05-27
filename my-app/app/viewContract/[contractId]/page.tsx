@@ -46,6 +46,8 @@ export default function ContractDetailsPage() {
 
   // Parse contractSteps from JSON if needed
   const steps = contract?.contractSteps || []
+  //check if all the steps are completed
+  const allStepsCompleted = steps.every(step => step.status === 'complete');
   
   // Initialize edited steps when steps change
   useEffect(() => {
@@ -62,7 +64,8 @@ export default function ContractDetailsPage() {
         },
         body: JSON.stringify({
           steps: editedSteps,
-          contractId : contract.id
+          contractId : contract.id,
+          status : 'update'
         })
       });
       
@@ -152,6 +155,25 @@ export default function ContractDetailsPage() {
     setEditingStepIndex(null);
   };
 
+  //mark contract as complete
+  const markContractAsComplete = async (contractId)=>{
+    const res = await fetch('/api/contract',{
+      method : "PUT",
+      headers : {
+        contentType : 'application/json'
+      },
+      body : JSON.stringify({contractId:contractId,status:'complete'})
+    })
+    if (res.ok) {
+      const updatedContract = await res.json();
+      setContract(updatedContract.contract);
+      alert('Contract marked as complete');
+    } else {
+      console.error('Failed to mark contract as complete');
+      alert('Failed to mark contract as complete');
+    }
+  }
+
   if (loading) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-8 flex justify-center items-center min-h-[60vh]">
@@ -191,8 +213,8 @@ export default function ContractDetailsPage() {
             <p className="text-gray-600 mt-1">For job: {contract.job?.title || 'Loading...'}</p>
           </div>
           <div className="mt-4 md:mt-0">
-            <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 ${contract.job.status==='open'? 'bg-green-300 text-green-800' : contract.job.status==='closed' ? 'bg-red-300 text-red-800' : 'bg-green-300 text-green-800'}`}>
-              {contract.job.status}
+            <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 ${contract.status? 'bg-green-300 text-green-800' : 'bg-yellow-300 text-yellow-800' }`}>
+              Contract Status: {contract.status ? 'Completed' : 'In Progress'} 
             </span>
           </div>
         </div>
@@ -296,6 +318,14 @@ export default function ContractDetailsPage() {
                       Cancel
                     </button>
                   </div>
+                )}
+
+                {/* the mark contract as complete upon completion of all steps */}
+                { allStepsCompleted && !contract.status && (
+                  <button 
+                    onClick={()=>{markContractAsComplete(contract.id)}}>
+                    Mark Contract as Complete
+                  </button>
                 )}
               </div>
               

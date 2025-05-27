@@ -13,8 +13,7 @@ const milestones = {
     1: 'List of Job Postings',
     2: 'Select Job Applicants',
     3: 'Confirm Applicants',
-    4: 'Contract Process',
-    5: 'Write Review'
+    4: 'Contract Process'
 };
 
 const progress = [
@@ -730,10 +729,6 @@ export function ShowProcess({ setView, id, jobs, isOpen, setIsOpen, setStep, job
                     </div>
             </div>
             );
-
-        case 5:
-            return <div>Write Review</div>;
-
         default:
             return null;
     }

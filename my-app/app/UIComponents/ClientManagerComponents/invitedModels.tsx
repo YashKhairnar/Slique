@@ -22,7 +22,7 @@ const InvitationCard = ({ invitation }) => {
   const { id, status, model, job } = invitation;
 
   return (
-    <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+    <div className="bg-white w-1/2 rounded-lg shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
       <div className="p-5">
         <div className="flex justify-between items-start mb-4">
           <div>
@@ -61,13 +61,13 @@ const InvitationCard = ({ invitation }) => {
 
         <div className="flex gap-2 pt-3 border-t border-gray-100">
           <Link href={`/models/${model.userId}`} className="flex-1">
-            <button className="w-full py-2 px-4 bg-white text-blue-600 text-sm font-medium border border-blue-600 rounded-md hover:bg-blue-50 transition-colors">
+            <button className="w-full py-2 px-4 bg-white text-teal-600 text-sm font-medium border border-teal-600 rounded-md hover:bg-teal-50 transition-colors">
               View Profile
             </button>
           </Link>
           
           <Link href={`/jobDescription?jobId=${job.id}`} className="flex-1">
-            <button className="w-full py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+            <button className="w-full py-2 px-4 bg-teal-600 text-white text-sm font-medium rounded-md hover:bg-teal-700 transition-colors">
               Job Details
             </button>
           </Link>
@@ -95,10 +95,7 @@ export default function InvitedModel(){
 
     return (
         <div className="mt-2">
-            <div className="flex justify-between p-4">
-                <h1 className="text-2xl font-semibold">Invited Models</h1>
-            </div>
-
+            
             {/* table of invites  */}
             {invites.map((invite, index) => (
                 <div key={index}>

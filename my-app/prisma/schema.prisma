@@ -86,11 +86,13 @@ model ModelReview {
   id       String   @id @default(cuid())
   modelId  String
   clientId String
+  contractId String 
   rating   Int      // Rating given by the client
   comment  String?  // Optional comment
   createdAt DateTime @default(now())
   model    Model    @relation(fields: [modelId], references: [userId])
   client   Client   @relation(fields: [clientId], references: [userId])
+  contract Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
   @@unique([modelId, clientId]) // Ensure a client can only review a model once
 }
 
@@ -98,12 +100,14 @@ model ClientReview{
   id       String   @id @default(cuid())
   clientId String
   modelId  String
+  contractId String // Optional, if the review is linked to a specific contract
   rating   Int      // Rating given by the model
   comment  String?  // Optional comment
   createdAt DateTime @default(now())
   client   Client   @relation(fields: [clientId], references: [userId])
   model    Model    @relation(fields: [modelId], references: [userId])
   @@unique([clientId, modelId]) // Ensure a model can only review a client once
+  Contract Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
 }
 
 // 6. Client Model
@@ -206,6 +210,9 @@ model Contract {
   job           Job    @relation(fields: [jobId], references: [id])
   createdAt     DateTime @default(now())
   endDate       DateTime? // Optional end date for the contract
+
+  modelReviewsGiven    ModelReview[]
+  clientReviewsGiven   ClientReview[]
 }
 
 model Message {

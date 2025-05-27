@@ -14,7 +14,11 @@ export async function GET(
       where: { userId: modelId }, // Changed userId to id assuming your model has an 'id' field
       include: {
         user: true,
-        reviewsReceived: true
+        reviewsReceived: {
+          include : {
+            client : true,
+          }
+        }
       },
     });
     
