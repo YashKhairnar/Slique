@@ -12,7 +12,7 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
   const router = useRouter();
   
   const handleViewMore = () => {
-    router.push(`/models/${modelId}`);
+    router.push(`/modelDetails/${modelId}`);
   };
   
   return (

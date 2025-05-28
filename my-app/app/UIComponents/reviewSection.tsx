@@ -20,7 +20,7 @@ const StarRating = ({ rating }: { rating: number }) => {
 
 const ReviewCard = ({ review }) => {
   return (
-    <div className="bg-gray-200 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+    <div className="bg-gray-100 p-6 rounded-lg shadow-sm">
       <div className="flex justify-between items-start mb-4">
         <div className="flex gap-4">
           {review.userImage ? (
@@ -31,7 +31,7 @@ const ReviewCard = ({ review }) => {
               width={50}
             />
           ) : (
-            <FaUserCircle className="w-12 h-12 text-gray-400" />
+            <FaUserCircle className="w-12 h-12 text-black" />
           )}
           <div>
             <h3 className="font-bold text-gray-900">{review?.client?.companyName}</h3>
@@ -48,7 +48,7 @@ const ReviewCard = ({ review }) => {
           </div>
         </div>
       </div>
-      <p className="text-gray-600 leading-relaxed">{review.comment}</p>
+      <p className="text-black leading-relaxed italic">{review.comment}</p>
     </div>
   );
 };
@@ -66,7 +66,7 @@ const ReviewsSection = ({reviews}) => {
           <div className="flex items-center gap-2 mt-2">
             <StarRating rating={Math.round(averageRating)} />
             <span className="text-gray-600">
-              {averageRating.toFixed(1)} ({reviews.length} reviews)
+               Based on {reviews.length} reviews
             </span>
           </div>
         </div>

@@ -39,7 +39,7 @@ const ProfileCard = ({ model, modelId }) => {
         </div>
         <button
          onClick={()=>router.push(`/models/${modelId}`)}
-         className="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 w-full bg-[#2DD4BF] hover:bg-[#14B8A6] text-white">
+         className="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 w-full bg-primary hover:bg-violet-500 text-white">
           View Profile
         </button>
         <div className="flex items-center gap-2">
@@ -60,6 +60,7 @@ const ProfileCard = ({ model, modelId }) => {
           </svg>
           <span className="text-sm text-gray-500">{model.basicInfo.location.city}, {model.basicInfo.location.country}</span>
         </div>
+
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-500">Hires</span>
           <span className="font-medium">{model.Hires} times</span>
