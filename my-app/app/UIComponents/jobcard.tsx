@@ -10,7 +10,7 @@ export default function JobCard({ post,userType }) {
     <div className="w-full my-6">
       <div className="border rounded-lg shadow-lg bg-white overflow-hidden hover:shadow-2xl transition-shadow duration-300">
         {/* Header */}
-        <div className="bg-gray-800 text-white px-6 py-4">
+        <div className="bg-black text-white px-6 py-4">
           <div className="flex items-center justify-between">
             
             <span className={`rounded-full text-sm px-3 py-1 ${

@@ -131,7 +131,7 @@ export default function ReqBox({ modelDetails, modelId }) {
             </button>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="border rounded-md px-4 py-2 bg-primary hover:bg-violet-500 text-white w-5/6 transition-colors duration-200"
+              className="border rounded-md px-4 py-2 bg-black hover:bg-gray-500 text-white w-5/6 transition-colors duration-200"
             >
               Invite Model
             </button>
@@ -172,7 +172,7 @@ export default function ReqBox({ modelDetails, modelId }) {
         <div className="text-center">
           <div className="text-lg font-bold flex items-center justify-center">
             <span className="text-yellow-400 mr-1">★</span>{modelDetails.reviewsReceived.rating}
-            <span className="text-sm text-gray-500 ml-1">{averageRating}||0</span>
+            <span className="text-sm text-gray-500 ml-1">{averageRating||0}</span>
           </div>
           <div className="text-sm text-gray-600">Rating</div>
         </div>
@@ -213,7 +213,7 @@ export default function ReqBox({ modelDetails, modelId }) {
                 <p>No open jobs found.</p>
                 <button
                   onClick={() => router.push("/quotation")}
-                  className="px-5 py-2 bg-primary text-white rounded-lg mt-2"
+                  className="px-5 py-2 bg-green-200 text-green-400 rounded-lg mt-2"
                 >
                   Create a New Job Post
                 </button>
@@ -237,7 +237,7 @@ export default function ReqBox({ modelDetails, modelId }) {
               </button>
 
               <button
-                className="border rounded-md px-4 py-2 bg-primary hover:bg-violet-500 text-white transition-colors duration-200"
+                className="border rounded-md px-4 py-2 bg-black hover:bg-gray-500 text-white transition-colors duration-200"
                 onClick={sendInvite}
               >
                 Send Invitation

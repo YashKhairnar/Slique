@@ -38,7 +38,7 @@ const TabButton = ({
 
 // Portfolio Gallery Component
 const PortfolioGallery = ({ images }: { images: string[] }) => (
-  <div className="h-full w-full grid grid-cols-2 gap-2 overflow-y-auto p-2">
+  <div className="h-full w-full grid grid-cols-3 gap-2 overflow-y-auto p-2">
     {images.map((image, index) => (
       <Image
         key={index}
@@ -53,21 +53,9 @@ const PortfolioGallery = ({ images }: { images: string[] }) => (
   </div>
 );
 
-//instagram feed 
-const InstagramFeed = ({ username }: { username: string }) => (
-  <div className="p-4">
-    <iframe
-      src={`https://www.instagram.com/${username}/embed`}
-      className="w-full h-[500px] border-none"
-      allowFullScreen
-    ></iframe>
-  </div>
-);
-
 //experience card 
 
 const ExperienceCard = ({exp})=>{
-  console.log(exp)
   return (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <Card
@@ -176,8 +164,8 @@ export default function Catalogue({ modelDetails }) {
   };
 
   return (
-    <div className="relative h-[600px] w-full mx-auto p-6 flex flex-col shadow-lg rounded-xl bg-gray-100">
-      <div className="sticky top-0 justify-between p-2 border-b z-10 rounded-xl bg-white">
+    <div className="relative h-[600px] w-full mx-auto p-6 flex flex-col rounded-xl shadow-lg">
+      <div className="sticky top-0 justify-between z-10 rounded-xl bg-white">
         {TABS.map((tab) => (
           <TabButton
             key={tab}
