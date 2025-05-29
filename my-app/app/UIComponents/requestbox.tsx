@@ -172,7 +172,7 @@ export default function ReqBox({ modelDetails, modelId }) {
         <div className="text-center">
           <div className="text-lg font-bold flex items-center justify-center">
             <span className="text-yellow-400 mr-1">★</span>{modelDetails.reviewsReceived.rating}
-            <span className="text-sm text-gray-500 ml-1">{averageRating}</span>
+            <span className="text-sm text-gray-500 ml-1">{averageRating}||0</span>
           </div>
           <div className="text-sm text-gray-600">Rating</div>
         </div>

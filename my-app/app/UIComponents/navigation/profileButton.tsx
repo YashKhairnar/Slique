@@ -47,10 +47,10 @@ const UserProfilePopup = () => {
   }, []);
 
   //
-  const switchUser = () => {
+  const switchUser = (t) => {
     // Only allow switching if userType is null
     if (!userType) {
-      setSelectedView(prev => prev === 'Model' ? 'Client' : 'Model');
+      setSelectedView(t);
     }
   };
 
@@ -90,9 +90,9 @@ const UserProfilePopup = () => {
           {/* User Profile Section */}
           <div className="px-4 py-3 border-b border-black flex flex-col items-center">
             {/* Profile Image */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 ">
               {session?.user?.image ? (
-                <div className="relative w-[60px] h-[60px] rounded-full overflow-hidden">
+                <div className="relative w-[60px] h-[60px] rounded-full overflow-hidden border border-white">
                   <Image
                     src={session.user.image}
                     alt="Profile"
@@ -102,8 +102,8 @@ const UserProfilePopup = () => {
                   />
                 </div>
               ) : (
-                <div className="w-[40px] h-[40px] rounded-full bg-black flex items-center justify-center">
-                  <span className="text-white text-sm">
+                <div className="w-[40px] h-[40px] rounded-full bg-black flex items-center justify-center border border-white">
+                  <span className="text-white text-sm capitalize">
                     {session?.user?.name?.[0] || session?.user?.email?.[0]}
                   </span>
                 </div>
@@ -115,15 +115,15 @@ const UserProfilePopup = () => {
             </p>
 
             {/* Toggle View Buttons - Only show both if userType is null */}
-            <div className='flex space-x-6 p-1 rounded-full'>
+            <div className='flex space-x-3 rounded-md  '>
               {(!userType) && (
                 <button 
-                  className={`px-3 py-2 ${
+                  className={`p-2 w-1/2 ${
                     selectedView === 'Model' 
-                      ? 'text-white' 
+                      ? 'bg-white text-black' 
                       : ''
                   }`}
-                  onClick={switchUser}
+                  onClick={()=>switchUser('Model')}
                   disabled={!canToggle}
                 >
                   Model
@@ -131,12 +131,12 @@ const UserProfilePopup = () => {
               )}
               {(!userType) && (
                 <button 
-                  className={`px-3 py-2 ${
+                  className={`p-2 w-1/2 ${
                     selectedView === 'Client' 
-                      ? 'text-white font-bold' 
+                      ? 'bg-white text-black' 
                       : ''
                   }`}
-                  onClick={switchUser}
+                  onClick={()=>switchUser('Client')}
                   disabled={!canToggle}
                 >
                   Client
@@ -149,8 +149,8 @@ const UserProfilePopup = () => {
               {selectedView === 'Model' && (
                 <div className='flex flex-col space-y-4 py-4'>
                   <button 
-                    className={`p-2 ${isModel ? 'bg-white text-black' : 'bg-violet-200 text-violet-700'} 
-                      font-bold text-md rounded-lg px-4 flex justify-evenly items-center`}
+                    className={`p-2 ${isModel ? 'bg-white text-black' : 'bg-white text-black'} 
+                      font-semibold rounded-lg px-4 flex justify-evenly items-center`}
                     onClick={() => !isModel && Router.push('/register/model')}
                     disabled={isModel}
                   >
@@ -159,7 +159,7 @@ const UserProfilePopup = () => {
                   </button>
                   <button 
                     onClick={()=>Router.push('/modelManager')}
-                    className='p-2 bg-white text-black font-bold text-md rounded-lg px-4'>
+                    className='p-2 bg-white text-black font-semibold rounded-lg px-4'>
                     Model Manager
                   </button>
                 </div>
@@ -168,7 +168,7 @@ const UserProfilePopup = () => {
               {selectedView === 'Client' && (
                 <div className='flex flex-col space-y-4 py-4'>
                   <button 
-                    className={`p-2 ${isClient ? 'bg-white text-black' : 'bg-violet-200 text-violet-700'} 
+                    className={`p-2 ${isClient ? 'bg-white text-black' : 'bg-white text-black'} 
                       font-bold text-md rounded-lg px-4 flex justify-evenly items-center`}
                     onClick={() => !isClient && Router.push('/register/client')}
                     disabled={isClient}
@@ -234,12 +234,12 @@ const UserProfilePopup = () => {
               Settings
             </a>
 
-            <div className="border-t border-gray-200 mt-1">
+            <div>
               <button
                 onClick={() => signOut({
                   callbackUrl: '/auth/login'
                 })}
-                className="flex w-full items-center px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                className="flex w-full items-center text-sm text-red-600 hover:bg-gray-100 p-2 m-1 rounded-md"
               >
                 <svg
                   className="w-4 h-4 mr-3 text-red-500 font-semibold"

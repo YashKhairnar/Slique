@@ -1,7 +1,6 @@
 'use client'
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import RenderViewContent from "../UIComponents/modelManagerComponents/renderviewcontent"
-import { pusherClient } from "@/lib/pusher"
 
 const views = [
   'Contract Status',
@@ -26,7 +25,7 @@ export default function ClientManager(){
             <button
               key={index}
               className={`p-3 text-lg text-start rounded-lg font-semibold transition-all ${
-                selectedView === view ? 'bg-gray-200 text-teal-600' : 'text-teal-400 hover:bg-gray-100'
+                selectedView === view ? 'bg-gray-200 text-black' : 'text-gray-400 hover:bg-gray-100'
               }`}
               onClick={() => selectView(view)}
             >
@@ -39,7 +38,7 @@ export default function ClientManager(){
       {/* Right Content (Scrollable) */}
       <div className="w-4/5 flex flex-col h-screen">
         {/* Header */}
-        <div className="bg-teal-400 text-3xl text-white p-4 font-bold shadow-md">
+        <div className="bg-gray-300 text-3xl text-black p-4 font-bold shadow-md capitalize">
           Model Manager
         </div>
   

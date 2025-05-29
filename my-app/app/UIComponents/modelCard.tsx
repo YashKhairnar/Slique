@@ -17,7 +17,7 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
   
   return (
     <div
-      className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer rounded-lg overflow-hidden"
+      className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer rounded-lg overflow-hidden border-gray-200 bg-black"
       data-v0-t="card"
     >
       <div className="relative">
@@ -30,15 +30,15 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
         />
       </div>
 
-      <div className="flex items-center justify-between space-x-2 p-4">
-        <div className='flex'>
+      <div className="flex items-center justify-between space-x-3 p-4">
+        <div className='flex space-x-2'>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
           height="24"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="currentColor"
+          stroke="white"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -47,15 +47,16 @@ export default function ModelCard({ photo, location, modelId }: ModelCardProps) 
           <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
-        <span className="text-sm text-gray-600 flex items-center">
+        <span className="text-sm text-white flex items-center">
           {location}
         </span>
         </div>
 
         <button 
           onClick={handleViewMore}
+          className='text-white'
         >
-          <img width="16" height="16" src="https://img.icons8.com/small/16/external-link-squared.png" alt="external-link-squared"/>
+          ...
         </button>
       </div>
     </div>

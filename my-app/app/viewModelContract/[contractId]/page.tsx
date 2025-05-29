@@ -179,7 +179,7 @@ export default function ModelContractInteraction() {
               onClick={() => setActiveTab('steps')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'steps'
-                  ? 'text-teal-500 border-b-2 border-teal-500'
+                  ? 'text-black border-b-2 border-black'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -189,7 +189,7 @@ export default function ModelContractInteraction() {
               onClick={() => setActiveTab('job')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'job'
-                  ? 'text-teal-500 border-b-2 border-teal-500'
+                  ? 'text-black border-b-2 border-black'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -351,7 +351,7 @@ export default function ModelContractInteraction() {
           {activeTab === 'job' && (
             <div>
               <h2 className="text-lg font-medium text-gray-900 mb-4">Job Information</h2>
-              
+            
               {contract.job ? (
                 <>
                   <div className="bg-gray-50 rounded-lg p-4 mb-6">
@@ -382,8 +382,8 @@ export default function ModelContractInteraction() {
                     </div>
                   </div>
                   
-                  <Link href={`/jobDescription?jobId=${contract.jobId}`}>
-                    <button className="py-2 px-4 bg-teal-400 text-white text-sm font-medium rounded-md hover:bg-teal-500 transition-colors">
+                  <Link href={`/jobDescription/${contract.jobId}`}>
+                    <button className="py-2 px-4 bg-black text-white text-sm font-medium rounded-md hover:bg-gray-500 transition-colors">
                       View Full Job Details
                     </button>
                   </Link>

@@ -262,7 +262,7 @@ export default function ContractDetailsPage() {
               onClick={() => setActiveTab('steps')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'steps'
-                  ? 'text-teal-400 border-b-2 border-teal-400'
+                  ? 'text-black border-b-2 border-black'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -272,7 +272,7 @@ export default function ContractDetailsPage() {
               onClick={() => setActiveTab('job')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'job'
-                  ? 'text-teal-400 border-b-2 border-teal-400'
+                  ? 'text-black border-b-2 border-black'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -290,7 +290,7 @@ export default function ContractDetailsPage() {
                 {!isEditing ? (
                   <button 
                     onClick={() => setIsEditing(true)}
-                    className="py-2 px-4 bg-teal-400 text-white text-sm font-medium rounded-md hover:bg-teal-600 transition-colors"
+                    className="py-2 px-4 bg-black text-white text-sm font-medium rounded-md hover:bg-gray-500 transition-colors"
                     aria-label="Edit contract steps"
                   >
                     Edit Steps
@@ -561,7 +561,7 @@ export default function ContractDetailsPage() {
                     </div>
                   </div>
                   <Link href={`/jobDescription?jobId=${contract.jobId}`}>
-                    <button className="py-2 px-4 bg-teal-400 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+                    <button className="py-2 px-4 bg-black text-white text-sm font-medium rounded-md hover:bg-gray-500 transition-colors">
                       View Full Job Details
                     </button>
                   </Link>

@@ -108,14 +108,14 @@ const ContractCard = ({ contract }) => {
       <div className="flex flex-col justify-center items-end mt-4 md:mt-0 md:ml-4 min-w-[180px] space-y-1">
         <button
           onClick={() => router.push(`/viewContract/${contract.id}`)}
-          className="px-5 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-500 transition font-medium text-sm text-start"
+          className="px-5 py-2 bg-black text-white rounded-lg hover:bg-gray-500 transition font-semibold text-sm border-1 "
         >
           View Contract
         </button>
         {contract.status && (
           <button
             onClick={() => setReviewModal(true)}
-            className="px-5 py-2 text-yellow-600 rounded-lg font-semibold text-sm text-start border-1 border-yellow-600"
+            className="px-5 py-2 text-yellow-600 rounded-lg font-semibold text-sm border-1 border-yellow-600"
           >
             Write a Review
           </button>
@@ -192,18 +192,18 @@ export default function ContractStatus() {
       {/* Top Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
-          <h1 className="text-lg font-semibold text-gray-700">Total Contract Amount</h1>
-          <span className="text-2xl font-bold text-teal-400">0</span>
+          <h1 className="text-lg font-semibold text-black">Total Contract Amount</h1>
+          <span className="text-2xl font-bold text-gray-400">0</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
-          <h1 className="text-lg font-semibold text-gray-700">Contracts in Progress</h1>
-          <span className="text-2xl font-bold text-teal-400">{contracts.length}</span>
+          <h1 className="text-lg font-semibold text-black">Contracts in Progress</h1>
+          <span className="text-2xl font-bold text-gray-400">{contracts.length}</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
-          <h1 className="text-lg font-semibold text-gray-700">Completed Contracts</h1>
-          <span className="text-2xl font-bold text-teal-400">
+          <h1 className="text-lg font-semibold text-black">Completed Contracts</h1>
+          <span className="text-2xl font-bold text-gray-400">
             {contracts.filter((contract) => contract.status === true).length}
           </span>
         </div>
