@@ -336,8 +336,11 @@ export function ShowProcess({ setView, id, jobs, isOpen, setIsOpen, setStep, job
                                     </TableCell>
                                     <TableCell>{job.title}</TableCell>
                                     <TableCell>{new Date(job.createdAt).toLocaleDateString()}</TableCell>
-                                    <TableCell className={`${job.status === 'Open' ? 'text-teal-500 font-bold text-center rounded-lg' : 'text-red-600 font-bold rounded-lg'}`}>
-                                        {job.status}
+                                    <TableCell>
+                                        <span
+                                          className={`${job.status === 'Open' ? 'text-green-600 font-bold text-center p-1 rounded-lg bg-green-100' : 'text-red-600 font-bold rounded-lg'}`}>
+                                           {job.status}
+                                        </span>
                                     </TableCell>
                                     <TableCell className="text-center">
                                         <button
@@ -345,7 +348,7 @@ export function ShowProcess({ setView, id, jobs, isOpen, setIsOpen, setStep, job
                                                 setStep(2);
                                                 setJobId(job.id);
                                             }}
-                                            className="font-bold text-blue-500"
+                                            className="font-bold text-black bg-yellow-200 px-3 py-1 rounded-lg hover:bg-yellow-400 transition"
                                         >
                                             {job.applicants.length}
                                         </button>
@@ -373,8 +376,12 @@ export function ShowProcess({ setView, id, jobs, isOpen, setIsOpen, setStep, job
                                 <TableRow key={index}>
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
-                                    <TableCell className={`${inv.status==="Accepted" ? "text-teal-500 font-bold  text-center" : "text-red-600"}`}>
-                                        {inv.status}
+                                    <TableCell >
+                                        <span>
+                                            <span className={`font-bold rounded-lg px-3 py-1 ${inv.status === 'Accepted' ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100'}`}>
+                                                {inv.status === 'Accepted' ? 'Accepted' : 'Pending'}
+                                            </span>
+                                        </span>
                                     </TableCell>
                                     <TableCell className="text-center">
                                         <button className="font-bold"
@@ -790,7 +797,7 @@ export default function JobPostings({setView}) {
             <div className="p-4 flex items-center space-x-4 text-gray-700 font-medium rounded-md">
                 {Object.values(milestones).map((milestone, index) => (
                     <div key={index} className="flex items-center">
-                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-teal-100 font-bold text-xl border border-black' : 'border border-black '}`}>
+                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-gray-100 font-bold text-xl border border-black' : 'border border-black '}`}>
                             {milestone}
                         </span>
                         {index !== Object.values(milestones).length - 1 && (

@@ -151,7 +151,7 @@ export default function JobDescription(){
               {userType==='model' && !job.applicants.includes(userId) && (
                 <div className='flex'>
                   <button 
-                  className="border rounded-md px-4 py-2 bg-[#82E0D4] hover:bg-[#6BC4B8] text-white transition-colors duration-200"
+                  className="border rounded-md px-4 py-2 bg-black hover:bg-gray-500 text-white transition-colors duration-200"
                   onClick={handleApplyClick}
                 >
                   Apply
@@ -254,7 +254,7 @@ export default function JobDescription(){
                 Cancel
               </button>
               <button 
-                className="border rounded-md px-4 py-2 bg-[#82E0D4] hover:bg-[#6BC4B8] text-white transition-colors duration-200"
+                className="border rounded-md px-4 py-2 bg-black hover:bg-gray-400 text-white transition-colors duration-200"
                 onClick={handleSubmitApplication}
               >
                 Submit Application

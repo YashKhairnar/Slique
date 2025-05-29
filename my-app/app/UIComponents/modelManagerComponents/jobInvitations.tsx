@@ -1,5 +1,6 @@
 'use client'
 import { useSession } from 'next-auth/react';
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 
 const InvitationCard = ({ invite }) => {
@@ -39,19 +40,14 @@ const InvitationCard = ({ invite }) => {
     }
   };
 
-  const handleViewJobInfo = () => {
-    // Handle view job info logic
-    console.log('Viewing Job Info');
-  };
-
   return (
-    <div className="max-w-md mx-auto bg-gray-200 rounded-xl shadow-md overflow-hidden md:max-w-2xl m-2">
+    <div className="max-w-md bg-gray-100 rounded-xl shadow-md overflow-hidden md:max-w-2xl w-1/2">
       <div className="md:flex">
         <div className="p-8">
-          <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">Invitation</div>
-          <p className="mt-2 text-gray-500">Job Title: {invite.job.title}</p>
-          <p className="mt-2 text-gray-500">Client: {invite.client.companyName}</p>
-          <p className="mt-2 text-gray-500">Status: {invite.status}</p>
+          <div className="uppercase tracking-wide text-black font-semibold text-xl">Invitation</div>
+          <p className="mt-2 text-gray-600">Job Title: {invite.job.title}</p>
+          <p className="mt-2 text-gray-600">Client: {invite.client.companyName}</p>
+          <p className="mt-2 text-gray-600">Status: {invite.status}</p>
           {invite.status === "Pending" && (
             <div className="mt-4 flex space-x-3">
               <button
@@ -68,12 +64,15 @@ const InvitationCard = ({ invite }) => {
               </button>
             </div>
           )}
-          <button
-            onClick={handleViewJobInfo}
-            className="mt-4 px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-600"
+
+          <div className='mt-2 py-2'>
+          <Link
+            href={`/jobDescription/${invite.job.id}`}
+            className="px-4 py-2 bg-black text-white font-medium rounded-md hover:bg-gray-500"
           >
             View Job Info
-          </button>
+          </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -115,18 +115,18 @@ export default function ContractStatus() {
       {/* Cards Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
-          <h1 className="text-lg font-semibold text-gray-700">Total Contract Amount</h1>
-          <span className="text-2xl font-bold text-teal-400">NA</span>
+          <h1 className="text-lg font-semibold text-black">Total Contract Amount</h1>
+          <span className="text-2xl font-bold text-gray-700">NA</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
-          <h1 className="text-lg font-semibold text-gray-700">Contracts in Progress</h1>
-          <span className="text-2xl font-bold text-teal-400">{contracts.length}</span>
+          <h1 className="text-lg font-semibold  text-black">Contracts in Progress</h1>
+          <span className="text-2xl font-bold text-gray-700">{contracts.length}</span>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl p-6 border border-gray-200 flex flex-col items-center">
-          <h1 className="text-lg font-semibold text-gray-700">Completed Contracts</h1>
-          <span className="text-2xl font-bold text-teal-400">{contracts.filter((contract) => contract.status === true).length}</span>
+          <h1 className="text-lg font-semibold  text-black">Completed Contracts</h1>
+          <span className="text-2xl font-bold text-gray-700">{contracts.filter((contract) => contract.status === true).length}</span>
         </div>
       </div>
 

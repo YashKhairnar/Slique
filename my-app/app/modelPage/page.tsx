@@ -36,7 +36,7 @@ export default function ModelList() {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-gray-200 min-h-screen">
       <FilterBar handlefilter={handleFilter} /> {/* Pass filter function */}
 
       <VerticalNavbar />

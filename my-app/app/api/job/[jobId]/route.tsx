@@ -6,7 +6,7 @@ import { auth } from "@/app/auth";
 export async function GET(request:NextRequest, { params }:{params:Promise<{jobId:string}>}) {
   const id = (await params).jobId
   const session = await auth()
-  // console.log(id)
+  console.log(id)
   
   try {
     const job = await prisma.job.findUnique({
