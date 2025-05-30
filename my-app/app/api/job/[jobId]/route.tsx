@@ -11,9 +11,21 @@ export async function GET(request:NextRequest, { params }:{params:Promise<{jobId
   try {
     const job = await prisma.job.findUnique({
       where: { id: id },
-      include: { client: true,
-                 applicants : true,
-                 likedBy  : true
+      include: { 
+        client: {
+          include : {
+            reviewsReceived : {
+              include : {
+                model : { 
+                 include : {
+                   user: true
+                }
+              }
+            },
+          }
+        }},
+        applicants : true,
+        likedBy  : true,
       },
     });
 
