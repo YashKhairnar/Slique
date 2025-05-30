@@ -7,6 +7,7 @@ import { formatDistanceToNow, format } from 'date-fns'; // date-fns for date for
 import { getUserType } from '../../actions/getUserType';
 import { useSession } from 'next-auth/react';
 import { useParams } from 'next/navigation';
+import Image from 'next/image';
 
 export default function JobDescription(){
   const {jobId} =  useParams(); // Extract job id from URL query params
@@ -38,6 +39,7 @@ export default function JobDescription(){
     }
   }, [jobId]);
 
+  // Fetch user type based on userId
   useEffect(() => {
     async function fetchUserType() {
       if (userId) {
@@ -134,13 +136,9 @@ export default function JobDescription(){
                   </div>
                   {/* Additional Badges */}
                   <div className="flex gap-3 mt-3">
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
-                      <Crown className="w-4 h-4 mr-1 inline" />
-                      100% Job Success Rate
-                    </span>
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
-                      <Star className="w-4 h-4 mr-1 inline" />
-                      Top Rated
+                    <span className="bg-yellow-100 text-yellow-600 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">
+                      <Star className="w-4 h-4 mr-1 inline fill-yellow-600" />
+                      {job.client.reviewsReceived.reduce((acc,review)=>acc + review.rating,0,)/ job.client.reviewsReceived.length} based on {job.client.reviewsReceived.length} reviews 
                     </span>
                   </div>
                 </div>
@@ -179,7 +177,7 @@ export default function JobDescription(){
                   <p><strong>Vacancies:</strong> {job.modelsRequired}</p>
                   <p><strong>Working hours per day:</strong> {job.hours}</p>
                   <p><strong>Gender Recruitment:</strong> {job.gender}</p>
-                  <p><strong>Content Type:</strong> {job.contentType}</p>
+                  <p><strong>Content Type:</strong> {job.shootingType}</p>
                   <p><strong>Contact Person:</strong> {job.client.contactPerson}</p>
                   <p><strong>Applicants: </strong>{job.applicants.length}</p>
                 </div>
@@ -211,6 +209,9 @@ export default function JobDescription(){
               <div className="bg-white shadow-md rounded-2xl p-6 h-full">
                 <div className="flex justify-between items-start mb-4">
                   <h2 className="text-2xl font-bold text-gray-800">{job.title}</h2>
+                  <h2
+                    className={`text-xl font-semibold px-2 py-1 ${job.status === 'Open' ? 'text-green-600 bg-green-100 rounded-lg' : 'text-red-600 bg-red-100 rounded-lg'} `}
+                    >{job.status}</h2>
                 </div>
                         
                 <div className="mb-4">
@@ -224,15 +225,39 @@ export default function JobDescription(){
                     <p className="text-gray-600">{job.additionalInfo}</p>
                   </div>
                 )}
-            
-                {/* Uncomment below if you want a read more functionality */}
-                {/* <button className="mt-4 text-green-600 hover:underline font-medium">Read More</button> */}
+          
               </div>
             </div>
-
           </div>
         </div>
+
+        {/* model reviews section */}
+        <div className="container mx-auto px-4 py-2 max-w-6xl">
+        <h2 className="text-xl font-bold mb-4">Client Reviews</h2>
+          <div className="bg-white shadow rounded-lg p-6 mt-4">
+            {job.client.reviewsReceived.length > 0 ? (
+              job.client.reviewsReceived.map((review, index) => (
+                <div key={index} className="border-b last:border-0 py-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Image
+                      src="https://img.icons8.com/ios/50/gender-neutral-user--v1.png"
+                      alt="M"    
+                      className="w-8 h-8 rounded-full"
+                      width={30}
+                      height={30}
+                    />
+                    <span className="font-semibold">{review.model.basicInfo.firstname} {review.model.basicInfo.lastname}</span>
+                    <span className="text-yellow-500">{'★'.repeat(review.rating)}</span>
+                  </div>
+                  <p className="text-gray-600">{review.comment}</p>
+                </div>
+              ))
+            ) : (
+              <p className="text-gray-500">No reviews yet.</p>
+            )}
+        </div>
       </div>
+
 
       {/* Modal Component */}
       {isModalOpen && (
@@ -263,6 +288,7 @@ export default function JobDescription(){
           </div>
         </div>
       )}
+      </div>
     </>
   );
 };

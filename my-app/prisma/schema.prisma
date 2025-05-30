@@ -100,7 +100,7 @@ model ClientReview{
   id       String   @id @default(cuid())
   clientId String
   modelId  String
-  contractId String // Optional, if the review is linked to a specific contract
+  contractId String 
   rating   Int      // Rating given by the model
   comment  String?  // Optional comment
   createdAt DateTime @default(now())
