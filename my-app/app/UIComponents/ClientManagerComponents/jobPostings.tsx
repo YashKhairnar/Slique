@@ -13,8 +13,7 @@ const milestones = {
     1: 'List of Job Postings',
     2: 'Select Job Applicants',
     3: 'Confirm Applicants',
-    4: 'Contract Process',
-    5: 'Write Review'
+    4: 'Contract Process'
 };
 
 const progress = [
@@ -29,7 +28,7 @@ const defaultContractSteps = [
       "step": 1,
       "title": "Introduction & Agreement Overview",
       "description": "Briefly describe the purpose of the contract, define roles, and mention legal enforceability.",
-      "status": "completed",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -38,7 +37,7 @@ const defaultContractSteps = [
       "step": 2,
       "title": "Personal & Contact Information",
       "description": "Collect model and client details including name, contact, and identification if necessary.",
-      "status": "completed",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -47,7 +46,7 @@ const defaultContractSteps = [
       "step": 3,
       "title": "Scope of Work",
       "description": "Define type of work, deliverables, and exclusivity clauses if applicable.",
-      "status": "in-progress",
+      "status": "pending",
       "contentType": "text",
       "content" : "",
       "included": true
@@ -67,7 +66,7 @@ const defaultContractSteps = [
       "description": "Outline ownership of content, usage rights, and duration.",
       "status": "pending",
       "contentType": "checkbox",
-      "content" : "",
+      "content" : "unchecked",
       "included": true
     },
     {
@@ -94,7 +93,7 @@ const defaultContractSteps = [
       "description": "Define cancellation fees, rescheduling terms, and force majeure conditions.",
       "status": "pending",
       "contentType": "checkbox",
-      "content" : "",
+      "content" : "unchecked",
       "included": true
     },
     {
@@ -215,11 +214,12 @@ const defaultContractSteps = [
   };
   
 // Show different processes based on the step
-export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites}) {
+export function ShowProcess({ setView, id, jobs, isOpen, setIsOpen, setStep, jobId, setJobId, applicants, setApplicants, selectedApplicants, selectApplicants, confirmedApplicants,confirmApplicants, contractSteps, setContractSteps, acceptedInvites}) {
     const [modalData, setModalData] = useState({type:"",obj:""});
     const [adminMode, setAdminMode] = useState(false);
     const [tempContractSteps, applySteps] = useState(contractSteps)
     const [isAddStepModalOpen, setAddStepModalOpen] = useState(false);
+    const [jobContracts, setJobContracts] = useState([])
     
     //this useeffect is only for the job applicants milestone
     useEffect(() => {
@@ -227,9 +227,10 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             const fetchApplications = async () => {
                 try {
                     const res = await fetch(`/api/fetchJobApplicants?jobId=${jobId}`);
-                    const applicantsData = await res.json();
+                    const obj = await res.json();
                     // console.log(applicantsData.applicants)
-                    setApplicants(applicantsData.applicants);
+                    setApplicants(obj.applicants);
+                    setJobContracts(obj.Contract);
                 } catch (error) {
                     console.error("Error fetching applications:", error);
                 }
@@ -244,7 +245,8 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
         console.log("confirmed",confirmedApplicants)
         console.log("contractsteps",contractSteps)
         console.log("modalData",modalData)
-    },[applicants,selectedApplicants,confirmedApplicants,contractSteps,modalData])
+        console.log("jobContracts",jobContracts)
+    },[applicants,selectedApplicants,confirmedApplicants,contractSteps,modalData,jobContracts])
 
     //toggle selection
     function toggleSelection(applicant) {
@@ -252,7 +254,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             prev.some(a => a.userId === applicant.userId) // Check if already selected
                 ? prev.filter(a => a.userId !== applicant.userId) // Remove if present
                 : [...prev, applicant] // Add if not present
-        );
+        );;
     }
     
     //toggle chat modal
@@ -281,6 +283,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
             alert("Could not create contract")
         }else {
             console.log("Contract created successfully!");
+            setView("Contract Status");
         }
     };
     
@@ -329,12 +332,15 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                             {jobs.map((job) => (
                                 <TableRow key={job.id}>
                                     <TableCell>
-                                        <span className="bg-black text-white font-bold rounded-lg px-3 py-1">{job.contentType}</span>
+                                        <span className="bg-black text-white font-bold rounded-lg px-3 py-1">{job.category}</span>
                                     </TableCell>
                                     <TableCell>{job.title}</TableCell>
                                     <TableCell>{new Date(job.createdAt).toLocaleDateString()}</TableCell>
-                                    <TableCell className={`${job.status === 'Open' ? 'text-green-600 font-bold bg-green-200 text-center rounded-lg' : 'text-red-600 bg-red-200 font-bold rounded-lg'}`}>
-                                        {job.status}
+                                    <TableCell>
+                                        <span
+                                          className={`${job.status === 'Open' ? 'text-green-600 font-bold text-center p-1 rounded-lg bg-green-100' : 'text-red-600 font-bold rounded-lg'}`}>
+                                           {job.status}
+                                        </span>
                                     </TableCell>
                                     <TableCell className="text-center">
                                         <button
@@ -342,7 +348,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                                 setStep(2);
                                                 setJobId(job.id);
                                             }}
-                                            className="font-bold text-blue-500"
+                                            className="font-bold text-black bg-yellow-200 px-3 py-1 rounded-lg hover:bg-yellow-400 transition"
                                         >
                                             {job.applicants.length}
                                         </button>
@@ -370,8 +376,12 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                 <TableRow key={index}>
                                     <TableCell>{inv.model.basicInfo.firstname} {inv.model.basicInfo.lastname}</TableCell>
                                     <TableCell>{inv.job.title}</TableCell>
-                                    <TableCell className={`${inv.status==="Accepted" ? "text-green-600 font-bold bg-green-200 rounded-lg text-center" : "text-red-600"}`}>
-                                        {inv.status}
+                                    <TableCell >
+                                        <span>
+                                            <span className={`font-bold rounded-lg px-3 py-1 ${inv.status === 'Accepted' ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100'}`}>
+                                                {inv.status === 'Accepted' ? 'Accepted' : 'Pending'}
+                                            </span>
+                                        </span>
                                     </TableCell>
                                     <TableCell className="text-center">
                                         <button className="font-bold"
@@ -413,14 +423,27 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                                         <TableCell>{applicant.basicInfo.yoe} years</TableCell>
                                         <TableCell>
                                         <button
-                                            onClick={() => toggleSelection(applicant)}
+                                            onClick={(e) => {
+                                                if( jobContracts.some(c=>c.modelId===applicant.userId)) {
+                                                    e.stopPropagation(); // Prevent row click event
+                                                    alert("This applicant is already contracted.");
+                                                    return;
+                                                }
+                                                else
+                                                    toggleSelection(applicant)
+
+                                            }}
                                             className={`px-3 py-1 rounded-md ${
+                                                jobContracts.some(c=>c.modelId===applicant.userId) ? 'bg-gray-500 text-white cursor-not-allowed' :
                                                 selectedApplicants.some(a=>a.userId===applicant.userId) 
                                                 ? "bg-red-500 text-white" 
                                                 : "bg-green-500 text-white"
                                             }`}
                                         >
-                                            {selectedApplicants.some(a=>a.userId===applicant.userId) ? "Deselect" : "Select"}
+                                        {
+                                            jobContracts.some(c=>c.modelId===applicant.userId) ? "Contracted" :
+                                            selectedApplicants.some(a=>a.userId===applicant.userId) ? "Deselect" : "Select"
+                                        }
                                         </button>
                                         </TableCell>
                                     </TableRow>
@@ -690,7 +713,7 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         </button>
                         <button onClick={()=>saveContract()}
                                     className="rounded-md p-2 text-md font-bold bg-green-500 text-white">
-                                    Save Contract
+                            Save Contract
                         </button>
                     </div>
                     <AddStepModal
@@ -705,21 +728,21 @@ export function ShowProcess({ id, jobs, isOpen, setIsOpen, setStep, jobId, setJo
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
                             onClick={() => setStep((prev) => prev - 1)}>Previous</button>
                         <button className="bg-black mt-4 px-4 py-2 rounded-md text-white text-bold"
-                            onClick={() => {modalData.type==='applicant' ? createContract(modalData.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)}}>Create Contract</button>
+                            onClick={() => {
+                                modalData.type==='applicant' ? createContract(modalData.userId, jobId) : createContract(modalData.obj.modelId, modalData.obj.jobId)
+                                }}>
+                            Create Contract
+                        </button>
                     </div>
             </div>
             );
-
-        case 5:
-            return <div>Write Review</div>;
-
         default:
             return null;
     }
 }
 
 // Main Job Postings component
-export default function JobPostings() {
+export default function JobPostings({setView}) {
     const { data: session } = useSession();
     const clientId = session?.user?.id;
     const [jobs, setJobs] = useState([]);
@@ -774,7 +797,7 @@ export default function JobPostings() {
             <div className="p-4 flex items-center space-x-4 text-gray-700 font-medium rounded-md">
                 {Object.values(milestones).map((milestone, index) => (
                     <div key={index} className="flex items-center">
-                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-violet-300 text-white font-bold text-xl border border-black' : 'border border-black '}`}>
+                        <span className={`p-2 rounded-lg ${currentStep === index + 1 ? 'bg-gray-100 font-bold text-xl border border-black' : 'border border-black '}`}>
                             {milestone}
                         </span>
                         {index !== Object.values(milestones).length - 1 && (
@@ -785,6 +808,7 @@ export default function JobPostings() {
             </div>
 
             <ShowProcess 
+                setView = {setView}
                 jobs={jobs} 
                 isOpen={isOpen}
                 setIsOpen={setIsOpen}

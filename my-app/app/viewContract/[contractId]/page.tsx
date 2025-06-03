@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 
@@ -14,10 +14,11 @@ export default function ContractDetailsPage() {
   const [isAddStepModalOpen, setIsAddStepModalOpen] = useState(false);
   const [editingStepIndex, setEditingStepIndex] = useState(null);
   const [newStep, setNewStep] = useState({
+    step : '',
     title: '',
     description: '',
-    status: 'pending',
-    contentType: 'text',
+    status: '',
+    contentType: '',
     content: '',
     included: true
   });
@@ -31,24 +32,22 @@ export default function ContractDetailsPage() {
         const body = await res.json();
         const con = body.contract;
         setContract(con);
+        console.log('Fetched contract:', con);
       } catch (error) {
         console.error("Error fetching contract:", error);
       } finally {
         setLoading(false);
       }
     };
-    
     if (conId) {
       getContract();
     }
   }, [conId]);
 
   // Parse contractSteps from JSON if needed
-  const steps = contract?.contractSteps ? 
-    (typeof contract.contractSteps === 'string' 
-      ? JSON.parse(contract.contractSteps) 
-      : contract.contractSteps) 
-    : [];
+  const steps = contract?.contractSteps || []
+  //check if all the steps are completed
+  const allStepsCompleted = steps.every(step => step.status === 'complete');
   
   // Initialize edited steps when steps change
   useEffect(() => {
@@ -59,21 +58,20 @@ export default function ContractDetailsPage() {
   const saveContractSteps = async () => {
     try {
       const res = await fetch('/api/contract', {
-        method: 'POST',
+        method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           steps: editedSteps,
-          jobId: contract.jobId,
-          applicantId: contract.modelId
+          contractId : contract.id,
+          status : 'update'
         })
       });
       
       if (!res.ok) {
         throw new Error('Failed to update contract');
       }
-      
       // Update the contract in state
       setContract({
         ...contract,
@@ -105,44 +103,46 @@ export default function ContractDetailsPage() {
   };
 
   // Handle new step form change
-  const handleNewStepChange = (e, field) => {
-    const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    setNewStep({
-      ...newStep,
-      [field]: value
-    });
+  const handleNewStepChange = (e,field) => {
+    setNewStep((prev) => ({
+      ...prev,
+      [field]: e.target.value
+    }));
   };
+
+  //add new step
+  const addNewStep = ()=>{
+    const newStepData = {
+      ...newStep,
+      step: editedSteps.length + 1, // Auto-increment step number
+    };
+    setEditedSteps((prev) => [...prev, newStepData]);
+    setNewStep({
+      step: '',
+      title: '',
+      description: '',
+      status: '',
+      contentType: '',
+      content: '',
+      included: true
+    });
+    setIsAddStepModalOpen(false);
+  }
+
+  useEffect(()=>{
+    console.log('Edited Steps:', editedSteps);
+  },[editedSteps])
 
   // Remove step
   const removeStep = (index) => {
     const updatedSteps = [...editedSteps];
     updatedSteps.splice(index, 1);
-    
     // Renumber steps
     updatedSteps.forEach((step, i) => {
       step.step = i + 1;
     });
     
     setEditedSteps(updatedSteps);
-  };
-
-  // Add new step
-  const addStep = () => {
-    const step = editedSteps.length + 1;
-    const stepToAdd = {
-      ...newStep,
-      step
-    };
-    setEditedSteps([...editedSteps, stepToAdd]);
-    setIsAddStepModalOpen(false);
-    setNewStep({
-      title: '',
-      description: '',
-      status: 'pending',
-      contentType: 'text',
-      content: '',
-      included: true
-    });
   };
 
   // Start editing a step
@@ -154,6 +154,25 @@ export default function ContractDetailsPage() {
   const endEditingStep = () => {
     setEditingStepIndex(null);
   };
+
+  //mark contract as complete
+  const markContractAsComplete = async (contractId)=>{
+    const res = await fetch('/api/contract',{
+      method : "PUT",
+      headers : {
+        contentType : 'application/json'
+      },
+      body : JSON.stringify({contractId:contractId,status:'complete'})
+    })
+    if (res.ok) {
+      const updatedContract = await res.json();
+      setContract(updatedContract.contract);
+      alert('Contract marked as complete');
+    } else {
+      console.error('Failed to mark contract as complete');
+      alert('Failed to mark contract as complete');
+    }
+  }
 
   if (loading) {
     return (
@@ -194,8 +213,8 @@ export default function ContractDetailsPage() {
             <p className="text-gray-600 mt-1">For job: {contract.job?.title || 'Loading...'}</p>
           </div>
           <div className="mt-4 md:mt-0">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
-              {contract.job.status}
+            <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 ${contract.status? 'bg-green-300 text-green-800' : 'bg-yellow-300 text-yellow-800' }`}>
+              Contract Status: {contract.status ? 'Completed' : 'In Progress'} 
             </span>
           </div>
         </div>
@@ -229,7 +248,7 @@ export default function ContractDetailsPage() {
           
           <div>
             <h3 className="text-sm font-medium text-gray-500">CONTRACT CREATED</h3>
-            <p className="mt-2 text-sm text-gray-900">{new Date(contract.createdAt).toLocaleDateString()}</p>
+            <p className="mt-2 text-sm text-gray-900">{new Date(`${contract.createdAt}`).toLocaleDateString()}</p>
             <p className="text-sm text-gray-500">ID: {contract.id}</p>
           </div>
         </div>
@@ -243,7 +262,7 @@ export default function ContractDetailsPage() {
               onClick={() => setActiveTab('steps')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'steps'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-black border-b-2 border-black'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -253,7 +272,7 @@ export default function ContractDetailsPage() {
               onClick={() => setActiveTab('job')}
               className={`px-4 py-4 text-sm font-medium ${
                 activeTab === 'job'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-black border-b-2 border-black'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -264,7 +283,6 @@ export default function ContractDetailsPage() {
         
         {/* Tab Contents */}
         <div className="p-6">
-          
           {activeTab === 'steps' && (
             <div>
               <div className="flex justify-between items-center mb-4">
@@ -272,7 +290,7 @@ export default function ContractDetailsPage() {
                 {!isEditing ? (
                   <button 
                     onClick={() => setIsEditing(true)}
-                    className="py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors"
+                    className="py-2 px-4 bg-black text-white text-sm font-medium rounded-md hover:bg-gray-500 transition-colors"
                     aria-label="Edit contract steps"
                   >
                     Edit Steps
@@ -281,10 +299,16 @@ export default function ContractDetailsPage() {
                   <div className="flex space-x-2">
                     <button 
                       onClick={saveContractSteps}
-                      className="py-2 px-4 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 transition-colors"
+                      className="py-2 px-4 bg-teal-400 text-white text-sm font-medium rounded-md hover:bg-teal-600 transition-colors"
                       aria-label="Save contract steps"
                     >
-                      Save Changes
+                      Save Contract Steps
+                    </button>
+                    <button
+                     onClick={() => setIsAddStepModalOpen(true)}
+                     className="py-2 px-4 bg-teal-400 text-white text-sm font-medium rounded-md hover:bg-teal-600 transition-colors"
+                     >
+                    Add Step
                     </button>
                     <button 
                       onClick={cancelEditing}
@@ -294,6 +318,14 @@ export default function ContractDetailsPage() {
                       Cancel
                     </button>
                   </div>
+                )}
+
+                {/* the mark contract as complete upon completion of all steps */}
+                { allStepsCompleted && !contract.status && (
+                  <button 
+                    onClick={()=>{markContractAsComplete(contract.id)}}>
+                    Mark Contract as Complete
+                  </button>
                 )}
               </div>
               
@@ -315,13 +347,15 @@ export default function ContractDetailsPage() {
                           </div>
                           <div>
                             <label className="block text-sm font-medium text-gray-700">Description</label>
-                            <textarea
-                              value={step.description || ''}
-                              onChange={(e) => handleStepChange(e, 'description', index)}
-                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
-                              rows="3"
-                            ></textarea>
+                              <textarea
+                                value={step.description || ''}
+                                onChange={(e) => handleStepChange(e, 'description', index)}
+                                className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                                rows="3"
+                              >
+                            </textarea>
                           </div>
+
                           <div>
                             <label className="block text-sm font-medium text-gray-700">Status</label>
                             <select
@@ -330,10 +364,10 @@ export default function ContractDetailsPage() {
                               className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
                             >
                               <option value="pending">Pending</option>
-                              <option value="in-progress">In Progress</option>
                               <option value="completed">Completed</option>
                             </select>
                           </div>
+
                           <div>
                             <label className="block text-sm font-medium text-gray-700">Content Type</label>
                             <select
@@ -348,6 +382,7 @@ export default function ContractDetailsPage() {
                               <option value="signature">Signature</option>
                             </select>
                           </div>
+
                           <div className="flex items-center">
                             <input
                               id={`included-${index}`}
@@ -360,39 +395,43 @@ export default function ContractDetailsPage() {
                               Include in contract
                             </label>
                           </div>
+
                           <div className="flex justify-end space-x-2 pt-2">
                             <button
                               onClick={endEditingStep}
                               className="py-1 px-3 bg-gray-500 text-white text-sm rounded hover:bg-gray-600"
                             >
-                              Done
+                              Add
                             </button>
                           </div>
                         </div>
                       ) : (
-                        // Step display
+                        // Step display when not editing
                         <>
                           <div className="flex items-center mb-2">
-                            <div className="h-6 w-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-medium mr-2">
-                              {index + 1}
+                            <div className="h-6 w-6 rounded-full bg-black text-white flex items-center justify-center text-xs font-medium mr-2">
+                              {step.step}
                             </div>
-                            <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${index + 1}`}</h3>
-                            {step.completed && (
+                            <h3 className="text-md font-medium text-gray-900">{step.title || `Step ${step.step}`}</h3>
+                            {step.status==='complete' ? (
                               <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
                                 Completed
                               </span>
-                            )}
+                            ):
+                              <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">
+                                Pending
+                              </span> }
                             {isEditing && (
                               <div className="ml-auto flex space-x-2">
                                 <button
                                   onClick={() => startEditingStep(index)}
-                                  className="py-1 px-2 bg-yellow-500 text-white text-xs rounded hover:bg-yellow-600"
+                                  className="py-1 px-2 bg-yellow-100 text-yellow-600 text-xs rounded"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => removeStep(index)}
-                                  className="py-1 px-2 bg-red-500 text-white text-xs rounded hover:bg-red-600"
+                                  className="py-1 px-2 bg-red-100 text-red-600 text-xs rounded"
                                 >
                                   Remove
                                 </button>
@@ -413,23 +452,85 @@ export default function ContractDetailsPage() {
                   <p>No contract steps defined yet</p>
                 </div>
               )}
-              {isEditing && (
-                <div className="mt-6">
-                  <button
-                    onClick={() => setIsAddStepModalOpen(true)}
-                    className="py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors"
-                  >
-                    Add Step
-                  </button>
-                </div>
-              )}
-            </div>
+              
+
+               {/* add new step */}
+               {isAddStepModalOpen && (
+                <div className=" flex flex-col space-y-3 z-50 fixed inset-0 items-center justify-center bg-gray-800 bg-opacity-50 ">
+                    <div className='bg-white rounded-lg p-6 w-full max-w-md'>
+                      <h3 className="text-lg font-medium text-gray-900 mb-4">Add New Step</h3>
+                      <label className="block text-sm font-medium text-gray-700">Title</label>
+                      <input
+                              type="text"
+                              onChange={(e) => handleNewStepChange(e, 'title')}
+                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                      />
+
+                      <label className="block text-sm font-medium text-gray-700">Description</label>
+                      <textarea
+                              onChange={(e) => handleNewStepChange(e, 'Description')}
+                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                              >
+                      </textarea>
+
+                      <label className="block text-sm font-medium text-gray-700">Status</label>
+                      <select
+                              onChange={(e) => handleNewStepChange(e, 'status')}
+                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                            >
+                              <option value="pending">Pending</option>
+                              <option value="completed">Completed</option>
+                      </select>
+
+                      <label className="block text-sm font-medium text-gray-700">Content Type</label>
+                      <select
+                              onChange={(e) => handleNewStepChange(e, 'contentType')}
+                              className="mt-1 block w-full p-2 border border-gray-300 rounded-md"
+                            >
+                              <option value="text">Text</option>
+                              <option value="file">File</option>
+                              <option value="checkbox">Checkbox</option>
+                              <option value="form">Form</option>
+                              <option value="signature">Signature</option>
+                      </select>
+
+                      <div className='flex space-x-2 items-center'>
+                        <input
+                                type="checkbox"
+                                onChange={(e) => handleNewStepChange(e, 'included')}
+                                className="h-4 w-4 text-blue-600 border-gray-300 rounded"
+                        />
+                        <label className="ml-2 block text-sm text-gray-700 p-2">
+                                Include in contract
+                        </label>
+                      </div>
+
+
+                      <div className="flex justify-end space-x-2 pt-2">
+                        <button
+                              onClick={()=>addNewStep()}
+                              className="py-1 px-3 bg-teal-400 text-white text-sm rounded hover:bg-teal-600"
+                        >
+                              Update
+                        </button>
+
+                        <button
+                              onClick={() => setIsAddStepModalOpen(false)}
+                              className="py-1 px-3 bg-gray-500 text-white text-sm rounded hover:bg-gray-600"
+                            >
+                              Cancel
+                        </button>
+                      </div>
+
+                    </div>
+                  </div>
+                    )}
+                  </div> 
           )}
-          
+
           {activeTab === 'job' && (
             <div>
               <h2 className="text-lg font-medium text-gray-900 mb-4">Job Information</h2>
-              
               {contract.job ? (
                 <>
                   <div className="bg-gray-50 rounded-lg p-4 mb-6">
@@ -460,7 +561,7 @@ export default function ContractDetailsPage() {
                     </div>
                   </div>
                   <Link href={`/jobDescription?jobId=${contract.jobId}`}>
-                    <button className="py-2 px-4 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+                    <button className="py-2 px-4 bg-black text-white text-sm font-medium rounded-md hover:bg-gray-500 transition-colors">
                       View Full Job Details
                     </button>
                   </Link>

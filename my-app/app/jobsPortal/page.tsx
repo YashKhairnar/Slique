@@ -82,9 +82,17 @@ export default function JobPortal() {
                 <div className="w-full">
                     <div className="container mx-auto flex flex-col justify-start w-full">
                         <h1 className="font-bold text-3xl m-4">{userType=='Model' ? <span>Jobs you might like</span>: <span>Latest Job Posts</span>}</h1>
-                        {jobs.map((job) => (
-                            <JobCard key={job.id} post={job} userType={userType} />
-                        ))}
+                        {
+                            jobs!=null && jobs.length > 0 ? (
+                                jobs.map((post) => (
+                                    <JobCard key={post.id} post={post} userType={userType} />
+                                ))
+                            ) : (
+                                <div className="text-center text-gray-500 mt-8">
+                                    <p>No jobs available at the moment.</p>
+                                </div>
+                            )
+                        }
                     </div>
                 </div>
             

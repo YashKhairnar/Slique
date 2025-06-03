@@ -7,6 +7,7 @@ import NotificationPopup from "./notificationButton";
 import { getUserType } from "@/app/actions/getUserType";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { FaArrowRight } from "react-icons/fa6";
 
 
 export default function Navbar() {
@@ -44,18 +45,19 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="border-b sticky top-0 bg-white z-50">
+    <nav className="sticky top-0 bg-black z-50 text-white">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex justify-center items-center space-x-6">
 
-          <Link href="/" className="font-bold text-2xl">GLUCK</Link>
-          {userType !== 'model' && (
-            <Link href="/quotation" className="text-sm">Request a Quote</Link>
-          )}
+          <Link href="/" className="font-bold text-2xl">SLIQUE</Link>
 
-          <Link href="/jobsPortal" className="text-sm">Casting Place</Link>
+          <Link href="/modelPage" className="text-sm">Models</Link>
 
-          <Link href="/" className="text-sm">Community</Link>
+           <Link href="/jobsPortal" className="text-sm">Casting Jobs</Link>
+
+          {/* {userType !== 'model' && (
+            <Link href="/quotation" className="text-sm">Post a Job</Link>
+          )} */}
 
           <div className="flex space-x-1 items-center">
             <Link href="/message" className="text-sm">Message</Link>
@@ -67,8 +69,9 @@ export default function Navbar() {
         {/* Login button if not authenticated and not on the login page */}
         {!session?.user && pathName!=='/auth/login' &&(
           <Link href="/auth/login">
-            <button className="border rounded-md bg-black text-white px-4 py-2">
+            <button className=" bg-black text-white px-4 py-2">
               Login
+              <FaArrowRight className="inline ml-2" />
             </button>
           </Link>
         )}
@@ -82,7 +85,7 @@ export default function Navbar() {
               onClick={moveToLikedPage}
             >
               <svg
-                className="w-6 h-6 text-black"
+                className="w-6 h-6 text-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

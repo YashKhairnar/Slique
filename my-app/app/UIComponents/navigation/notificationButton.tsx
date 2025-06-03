@@ -124,11 +124,11 @@ const NotificationPopup = ({userId,userType}) => {
       {/* Notification Bell Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors duration-200 relative"
+        className="flex items-center justify-center w-10 h-10 rounded-full relative"
         aria-label="Notifications"
       >
         <svg
-          className="w-6 h-6 text-black"
+          className="w-6 h-6 text-white"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -207,7 +207,6 @@ const NotificationPopup = ({userId,userType}) => {
           </div>
 
           {/* Footer */}
-          
         </div>
       )}
     </div>

@@ -8,7 +8,10 @@ export async function GET(req:NextRequest){
 
     const applicants = await prisma.job.findUnique({
         where : { id : jobId},
-        select : {applicants:true},
+        select : {
+            applicants:true,
+            Contract : true
+        },
     })
 
     // console.log(applicants)

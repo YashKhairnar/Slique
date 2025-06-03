@@ -10,14 +10,15 @@ export async function GET() {
     const jobs = await prisma.job.findMany({
       include:{
         client : true,
+      },
+      orderBy: {
+        createdAt : 'desc'
       }
     });
 
     if (!jobs) {
       return new Response(JSON.stringify({ error: 'Jobs not found' }), { status: 404 });
     }
-
-    
     return NextResponse.json({jobs});
 
   } catch (error) {

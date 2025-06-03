@@ -11,7 +11,9 @@ export async function GET(request: Request) {
 
     const jobs = await prisma.job.findMany({
       where: { clientId: clientId },
-      include : {applicants:true}
+      include : {
+        applicants:true,
+      }
     });
 
     return new Response(JSON.stringify(jobs), { status: 200 });

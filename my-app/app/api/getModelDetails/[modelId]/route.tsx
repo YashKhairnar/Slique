@@ -19,7 +19,11 @@ export async function GET(
       where: { userId: modelId },
       include: {
         user: true,
-        reviewsReceived: true
+        reviewsReceived: {
+          include : {
+            client : true,
+          }
+        }
       },
     });
     

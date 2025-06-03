@@ -47,10 +47,10 @@ const UserProfilePopup = () => {
   }, []);
 
   //
-  const switchUser = () => {
+  const switchUser = (t) => {
     // Only allow switching if userType is null
     if (!userType) {
-      setSelectedView(prev => prev === 'Model' ? 'Client' : 'Model');
+      setSelectedView(t);
     }
   };
 
@@ -63,11 +63,11 @@ const UserProfilePopup = () => {
       {/* User Icon Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors duration-200"
+        className="flex items-center justify-center w-10 h-10 rounded-full"
         aria-label="User menu"
       >
         <svg
-          className="w-6 h-6 text-black"
+          className="w-6 h-6 text-white"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -85,14 +85,14 @@ const UserProfilePopup = () => {
       {isOpen && (
         <div
           ref={popupRef}
-          className="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-lg py-1 z-50 border border-gray-200"
+          className="absolute right-0 mt-2 w-72 bg-black rounded-lg shadow-lg py-1 z-50 "
         >
           {/* User Profile Section */}
-          <div className="px-4 py-3 border-b border-gray-200 flex flex-col items-center">
+          <div className="px-4 py-3 border-b border-black flex flex-col items-center">
             {/* Profile Image */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 ">
               {session?.user?.image ? (
-                <div className="relative w-[60px] h-[60px] rounded-full overflow-hidden">
+                <div className="relative w-[60px] h-[60px] rounded-full overflow-hidden border border-white">
                   <Image
                     src={session.user.image}
                     alt="Profile"
@@ -102,41 +102,41 @@ const UserProfilePopup = () => {
                   />
                 </div>
               ) : (
-                <div className="w-[40px] h-[40px] rounded-full bg-gray-200 flex items-center justify-center">
-                  <span className="text-gray-600 text-sm">
+                <div className="w-[40px] h-[40px] rounded-full bg-black flex items-center justify-center border border-white">
+                  <span className="text-white text-sm capitalize">
                     {session?.user?.name?.[0] || session?.user?.email?.[0]}
                   </span>
                 </div>
               )}
             </div>
 
-            <p className="text-lg font-medium text-gray-700 p-2 items-center">
+            <p className="text-lg font-medium text-white p-2 items-center capitalize">
               {session?.user?.name}
             </p>
 
             {/* Toggle View Buttons - Only show both if userType is null */}
-            <div className='bg-gray-200 flex space-x-6 p-1 rounded-full'>
-              {(!userType || isModel) && (
+            <div className='flex space-x-3 rounded-md  '>
+              {(!userType) && (
                 <button 
-                  className={`px-3 py-2 ${
+                  className={`p-2 w-1/2 ${
                     selectedView === 'Model' 
-                      ? 'bg-white rounded-full text-green-500 font-bold' 
+                      ? 'bg-white text-black' 
                       : ''
                   }`}
-                  onClick={switchUser}
+                  onClick={()=>switchUser('Model')}
                   disabled={!canToggle}
                 >
                   Model
                 </button>
               )}
-              {(!userType || isClient) && (
+              {(!userType) && (
                 <button 
-                  className={`px-3 py-2 ${
+                  className={`p-2 w-1/2 ${
                     selectedView === 'Client' 
-                      ? 'bg-white rounded-full text-green-500 font-bold' 
+                      ? 'bg-white text-black' 
                       : ''
                   }`}
-                  onClick={switchUser}
+                  onClick={()=>switchUser('Client')}
                   disabled={!canToggle}
                 >
                   Client
@@ -145,21 +145,21 @@ const UserProfilePopup = () => {
             </div>
 
             {/* Registration Buttons */}
-            <div className='py-2 w-full'>
+            <div className='py-1 w-full'>
               {selectedView === 'Model' && (
                 <div className='flex flex-col space-y-4 py-4'>
                   <button 
-                    className={`p-2 ${isModel ? 'bg-green-200 text-green-700' : 'bg-violet-200 text-violet-700'} 
-                      font-bold text-md rounded-lg px-4 flex justify-evenly items-center`}
+                    className={`p-2 ${isModel ? 'bg-white text-black' : 'bg-white text-black'} 
+                      font-semibold rounded-lg px-4 flex justify-evenly items-center`}
                     onClick={() => !isModel && Router.push('/register/model')}
                     disabled={isModel}
                   >
                     Model Registration
-                    {isModel && <FaCheck className="text-green-700" />}
+                    {isModel && <FaCheck className="text-black" />}
                   </button>
                   <button 
                     onClick={()=>Router.push('/modelManager')}
-                    className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
+                    className='p-2 bg-white text-black font-semibold rounded-lg px-4'>
                     Model Manager
                   </button>
                 </div>
@@ -168,17 +168,17 @@ const UserProfilePopup = () => {
               {selectedView === 'Client' && (
                 <div className='flex flex-col space-y-4 py-4'>
                   <button 
-                    className={`p-2 ${isClient ? 'bg-green-200 text-green-700' : 'bg-violet-200 text-violet-700'} 
+                    className={`p-2 ${isClient ? 'bg-white text-black' : 'bg-white text-black'} 
                       font-bold text-md rounded-lg px-4 flex justify-evenly items-center`}
                     onClick={() => !isClient && Router.push('/register/client')}
                     disabled={isClient}
                   >
                     Client Registration
-                    {isClient && <FaCheck className="text-green-700" />}
+                    {isClient && <FaCheck className="text-black" />}
                   </button>
                   <button 
                     onClick={()=>Router.push('/clientManager')}
-                    className='p-2 bg-violet-200 text-violet-700 font-bold text-md rounded-lg px-4'>
+                    className='p-2 bg-white text-black font-bold text-md rounded-lg px-4'>
                     Client Manager
                   </button>
                 </div>
@@ -190,7 +190,7 @@ const UserProfilePopup = () => {
           <div className="py-1">
             <a
               href="/profile/client"
-              className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              className="flex items-center p-2 m-1 text-sm text-white hover:bg-gray-100 hover:text-black rounded-md"
             >
               <svg
                 className="w-4 h-4 mr-3 text-gray-500"
@@ -210,7 +210,7 @@ const UserProfilePopup = () => {
 
             <a
               href="/settings"
-              className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              className="flex items-center p-2 m-1 text-sm text-white hover:bg-gray-100 hover:text-black rounded-md"
             >
               <svg
                 className="w-4 h-4 mr-3 text-gray-500"
@@ -234,15 +234,15 @@ const UserProfilePopup = () => {
               Settings
             </a>
 
-            <div className="border-t border-gray-200 mt-1">
+            <div>
               <button
                 onClick={() => signOut({
                   callbackUrl: '/auth/login'
                 })}
-                className="flex w-full items-center px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                className="flex w-full items-center text-sm text-red-600 hover:bg-gray-100 p-2 m-1 rounded-md"
               >
                 <svg
-                  className="w-4 h-4 mr-3 text-red-500"
+                  className="w-4 h-4 mr-3 text-red-500 font-semibold"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
