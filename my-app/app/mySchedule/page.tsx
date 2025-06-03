@@ -34,15 +34,18 @@ const ProjectScheduleCalendar = () => {
         setLoading(true);
         const response = await fetch("/api/contract");
         const data = await response.json();
+
         const transformedJobs = data.contracts.map((contract) => ({
           id: contract.job.id,
           name: contract.job.title || "Untitled Job",
-          startDate: new Date(contract.job.expected_shooting_data_range),
-          endDate: new Date(contract.job.deadline),
+          startDate: contract.job.startDate,
+          endDate: contract.job.endDate,
           status: contract.job.status,
           client: contract.client.companyName || "Unknown Client",
         }));
+
         setJobs(transformedJobs);
+
       } catch (error) {
         console.error("Error fetching jobs:", error);
       } finally {
@@ -60,6 +63,11 @@ const ProjectScheduleCalendar = () => {
     }));
   }, [jobs]);
 
+  useEffect(() => { 
+    console.log("Colorized Jobs:", colorizedJobs);
+  }
+  , [colorizedJobs]);
+
   const getJobsForDate = (date) => {
     return colorizedJobs.filter((job) => {
       const currentDate = new Date(date);
@@ -71,6 +79,7 @@ const ProjectScheduleCalendar = () => {
       return currentDate >= startDate && currentDate <= endDate;
     });
   };
+
 
   const daysInMonth = useMemo(() => {
     const start = startOfMonth(currentMonth);
@@ -143,44 +152,44 @@ const ProjectScheduleCalendar = () => {
               </div>
             ))}
 
-{daysInMonth.map((day, index) => {
-  const jobsOnDay = getJobsForDate(day);
-  const isCurrentMonth = day.getMonth() === currentMonth.getMonth();
-  const today = isToday(day);
-  const weekend = [0, 6].includes(day.getDay());
+        {daysInMonth.map((day, index) => {
+          const jobsOnDay = getJobsForDate(day);
+          const isCurrentMonth = day.getMonth() === currentMonth.getMonth();
+          const today = isToday(day);
+          const weekend = [0, 6].includes(day.getDay());
+        
+          const jobColor = jobsOnDay.length > 0 ? jobsOnDay[0].color.bg : "";
+        
+          return (
+            <div
+              key={index}
+              className={`relative p-1 min-h-[4rem] md:min-h-[5rem] rounded-md border transition-all
+              ${!isCurrentMonth ? "bg-gray-50 text-gray-400" : jobColor || "bg-white"}
+              ${today ? "border-blue-500 ring ring-blue-200" : "border-gray-200"}
+              ${weekend ? "bg-blue-50" : ""}`}
+            >
+              <span className="text-sm font-semibold">{format(day, "d")}</span>
+              <div className="absolute bottom-1 left-1 right-1 flex flex-wrap gap-1">
+                {jobsOnDay.map((job) => (
+                  <div
+                    key={job.id}
+                    onClick={() => setSelectedJob(job)}
+                    className="h-1.5 rounded-full flex-1 cursor-pointer"
+                    style={{
+                      backgroundColor: job.color.hex,
+                      minWidth: "25%",
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        })}
 
-  const jobColor = jobsOnDay.length > 0 ? jobsOnDay[0].color.bg : "";
+        </div>
 
-  return (
-    <div
-      key={index}
-      className={`relative p-1 min-h-[4rem] md:min-h-[5rem] rounded-md border transition-all
-      ${!isCurrentMonth ? "bg-gray-50 text-gray-400" : jobColor || "bg-white"}
-      ${today ? "border-blue-500 ring ring-blue-200" : "border-gray-200"}
-      ${weekend ? "bg-blue-50" : ""}`}
-    >
-      <span className="text-sm font-semibold">{format(day, "d")}</span>
-      <div className="absolute bottom-1 left-1 right-1 flex flex-wrap gap-1">
-        {jobsOnDay.map((job) => (
-          <div
-            key={job.id}
-            onClick={() => setSelectedJob(job)}
-            className="h-1.5 rounded-full flex-1 cursor-pointer"
-            style={{
-              backgroundColor: job.color.hex,
-              minWidth: "25%",
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-})}
-
-          </div>
-
-          {/* Job Legend */}
-          <div className="mt-6 border-t pt-4">
+        {/* Job Legend */}
+        <div className="mt-6 border-t pt-4">
             <h6 className="text-lg font-semibold text-blue-600 mb-2">Current Jobs</h6>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
               {colorizedJobs.map((job) => (
@@ -193,8 +202,8 @@ const ProjectScheduleCalendar = () => {
                   <div>
                     <p className={`font-medium ${job.color.text}`}>{job.name}</p>
                     <p className="text-xs text-gray-600">
-                      {format(new Date(job.startDate), "MMM d")} -{" "}
-                      {format(new Date(job.endDate), "MMM d")}
+                      {new Date(job.startDate).toLocaleDateString()} -{" "}
+                      {new Date(job.endDate).toLocaleDateString()}
                     </p>
                     <p className="text-xs text-gray-500">{job.client}</p>
                   </div>

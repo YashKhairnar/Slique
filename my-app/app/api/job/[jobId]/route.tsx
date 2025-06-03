@@ -18,12 +18,12 @@ export async function GET(request:NextRequest, { params }:{params:Promise<{jobId
               include : {
                 model : { 
                  include : {
-                   user: true
-                }
+                   user: true,
+                },
               }
-            },
-          }
-        }},
+             },
+           }
+          }},
         applicants : true,
         likedBy  : true,
       },

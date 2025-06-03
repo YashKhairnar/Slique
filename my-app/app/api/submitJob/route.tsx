@@ -2,7 +2,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/app/auth'; // Ensure this is your custom auth function
-import { nullable } from 'zod';
 
 
 export async function POST(request: NextRequest) {
@@ -27,7 +26,8 @@ export async function POST(request: NextRequest) {
       hours,
       modelsRequired,
       scope,
-      expected_shooting_data_range,
+      expected_shooting_start_date,
+      expected_shooting_end_date,
       deadline,
       gender,
       budget,
@@ -37,8 +37,8 @@ export async function POST(request: NextRequest) {
 
     if (
       !title || !description || !shootingType || !hours ||
-      !modelsRequired || !scope || !expected_shooting_data_range || !deadline ||
-      !gender || !budget || !exposure  || !additionalInfo
+      !modelsRequired || !scope || !expected_shooting_start_date ||!expected_shooting_end_date || !deadline ||
+      !gender || !budget || !exposure  || !additionalInfo 
     ) {
       return NextResponse.json(
         { message: 'Missing required fields' },
@@ -56,7 +56,8 @@ export async function POST(request: NextRequest) {
         hours,
         modelsRequired,
         scope,
-        expected_shooting_data_range: new Date(expected_shooting_data_range),
+        startDate: new Date(expected_shooting_start_date),
+        endDate: new Date(expected_shooting_end_date),
         deadline: new Date(deadline),
         gender,
         budget,
