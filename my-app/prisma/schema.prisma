@@ -174,7 +174,8 @@ model Job {
   likedBy                      LikeJob[]
   deadline                     DateTime
   hours                        Int
-  expected_shooting_data_range DateTime
+  startDate                    DateTime @default(now())
+  endDate                      DateTime @default(now())
   shootingType                 String
   modelsRequired               Int
   scope                        String // domestic OR international

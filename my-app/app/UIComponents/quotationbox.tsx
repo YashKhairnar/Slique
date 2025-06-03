@@ -87,15 +87,23 @@ const questions: Question[] = [
   },
   {
     type: "date",
-    question: "When is the expected date?",
-    key: "expected_shooting_data_range",
+    question: "When is the expected shooting start date?",
+    key: "expected_shooting_start_date",
     icon: "📅",
     minDate: new Date().toISOString().split('T')[0], // Today's date as minimum
     formatValue: (value) => format(new Date(value), 'yyyy-MM-dd')
   },
   {
     type: "date",
-    question: "What is the deadline?",
+    question: "When is the expected shooting end date?",
+    key: "expected_shooting_end_date",
+    icon: "📅",
+    minDate: new Date().toISOString().split('T')[0], // Today's date as minimum
+    formatValue: (value) => format(new Date(value), 'yyyy-MM-dd')
+  },
+  {
+    type: "date",
+    question: "What is the application deadline?",
     key: "deadline",
     icon: "⌛",
     minDate: new Date().toISOString().split('T')[0], // Today's date as minimum
@@ -222,7 +230,8 @@ const ShootingForm: React.FC = () => {
         
         Scope and Logistics:
         - Usage Scope: ${formData.scope || 'Not specified'}
-        - Expected Shooting Date: ${formData.expected_shooting_data_range || 'Not specified'}
+        - Expected Shooting Date: ${formData.expected_start_date || 'Not specified'}
+        - Expected Shooting End Date: ${formData.expected_end_date || 'Not specified'}
         - Deadline: ${formData.deadline || 'Not specified'}
         
         Talent Requirements:
