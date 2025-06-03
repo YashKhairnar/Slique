@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 export async function GET() {
 
   try {
+    
     const jobs = await prisma.job.findMany({
       include:{
         client : true,
