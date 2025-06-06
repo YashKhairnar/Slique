@@ -14,6 +14,7 @@ const notificationEvents = {
     likedJob : 'likedJob',
     appliedToJob : 'appliedToJob',
     inviteAccepted : 'inviteAccepted',
+    clientReview : 'clientReview',
   },
 }
 
@@ -36,7 +37,13 @@ const getNotificationMessage = (notification, userType) => {
   } else {
     switch (notification.type) {
       case 'inviteAccepted':
-        return `${notification.model.name} accepted your invitation`;
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname}  accepted your invitation`;
+      case 'job like':
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname} liked your job`;
+      case 'appliedToJob':
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname} applied to your job`;
+      case 'client review':
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname} posted a review for you`;
       default:
         return 'You have a new notification';
     }

@@ -4,6 +4,7 @@ import { pusherServer } from "@/lib/pusher";
 
 export async function POST(req:NextRequest){
     const obj = await req.json();
+    
     try {
         if (obj.type === "modelReview"){
           const res = await prisma.modelReview.create({
@@ -47,6 +48,20 @@ export async function POST(req:NextRequest){
             if (!res) {
                 return NextResponse.json({ error: "Failed to submit client review" }, { status: 500 });
             }
+            //create a notification for the client
+            const noti = await prisma.notification.create({
+                data : {
+                    clientId : obj.clientId,
+                    modelId : obj.modelId,
+                    time : new Date(),
+                    read : false,
+                    type : "client review"
+                }
+            })
+            //trigger the pusher event
+            pusherServer.trigger(`notifications-${obj.clientId}`, 'clientReview', {
+                type: 'client review'
+            })
             return NextResponse.json({ message: "client review submitted" }, { status: 200 });
         }
     }
