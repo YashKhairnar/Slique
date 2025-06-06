@@ -51,12 +51,13 @@ export default function JobDescription() {
     fetchUserType();
   }, [userId]);
 
+  // Function to handle liking or unliking a job
   const likeJob = async () => {
     const method = isLiked ? 'DELETE' : 'POST';
     try {
       const response = await fetch(`/api/likeJob`, {
         method,
-        body: JSON.stringify({ jobId }),
+        body: JSON.stringify({ jobId: jobId, clientId : job.clientId }),
       });
       if (!response.ok) throw new Error('Network response was not ok');
       setLiked(!isLiked); // toggle state locally
@@ -78,7 +79,7 @@ export default function JobDescription() {
       const response = await fetch('/api/submitApplication', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ jobId, message }),
+        body: JSON.stringify({ jobId:jobId, clientId: job.clientId, message: message }),
       });
       if (!response.ok) throw new Error('Network response was not ok');
       const result = await response.json();
