@@ -5,11 +5,9 @@ import { pusherServer } from '@/lib/pusher';
 
 export async function POST(req: NextRequest) {
   const { clientId, modelId, likedStatus } = await req.json();
-
   if (!clientId || !modelId) {
     return NextResponse.json({ error: 'Client ID and Model ID are required' }, { status: 400 });
   }
-
   try {
     // Create a new like entry
     if(!likedStatus){
@@ -41,6 +39,10 @@ export async function POST(req: NextRequest) {
             read : false,
           }
         })
+        // Notify the model about the new like
+        pusherServer.trigger(`notifications-${modelId}`,'likedModel',{
+          type : 'like'
+        })
       }
       else{
         // Create a new notification
@@ -54,12 +56,6 @@ export async function POST(req: NextRequest) {
           }
         })
       }
-
-      // Notify the model about the new like
-      pusherServer.trigger(`notifications-${modelId}`,'likedModel',{
-        type : 'like'
-      })
-
       return NextResponse.json({ likedStatus: true }, {status:200});
     }
     else{
