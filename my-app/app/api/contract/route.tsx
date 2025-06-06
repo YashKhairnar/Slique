@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/app/auth";  // Ensure this is correctly implemented
+import { pusherServer } from "@/lib/pusher";
 
 // This route handles both creating contract
 export async function POST(req: NextRequest) {
@@ -29,7 +30,21 @@ export async function POST(req: NextRequest) {
                     contractSteps: steps,
                 }
             });
-
+        
+        //create a notification for the model
+        const notification = await prisma.notification.create({
+            data : {
+                clientId: clientId,
+                modelId: applicantId,
+                time: new Date(),
+                read: false,
+                type: "contract start model",
+            }
+        })
+        //trigger the pusher event
+        pusherServer.trigger(`notifications-${applicantId}`, 'contractStartModel', {
+            type: 'contract start model'
+        })
         return NextResponse.json({ message: "Contract created/updated successfully", contract: res });
         
     } catch (error) {
@@ -65,6 +80,20 @@ export async function PUT(req:NextRequest){
                 data : {
                     status : true
                 }
+            })
+            //create a notification for the model
+            const notification = await prisma.notification.create({
+                data : { 
+                    clientId: res.clientId,
+                    modelId: res.modelId,
+                    time: new Date(),
+                    read: false,
+                    type: "contract complete model",
+                }
+            })
+            //trigger the pusher event 
+            pusherServer.trigger(`notifications-${res.modelId}`, 'contractCompleteModel', {
+                type: 'contract complete model'
             })
             return NextResponse.json({ message: "Contract marked as completed", contract: res });
         }

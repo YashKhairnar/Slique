@@ -11,12 +11,13 @@ export async function POST(req:NextRequest){
     if(userType=='model'){
         notis = await prisma.notification.findMany({
             where:{
-                modelId : userId
+                modelId : userId,
+                read : false
             },
             orderBy : {
                 time : 'desc'
             },
-            take : 3,
+            take : 2,
             include : {
                 client : true
             }
@@ -25,7 +26,8 @@ export async function POST(req:NextRequest){
     else{
          notis = await prisma.notification.findMany({
             where:{
-                clientId : userId
+                clientId : userId,
+                read : false
             },
             orderBy : {
                 time : 'desc'
@@ -36,6 +38,8 @@ export async function POST(req:NextRequest){
             }
         })
     }
+
+
 
     return NextResponse.json(notis)
 }
