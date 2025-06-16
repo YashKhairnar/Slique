@@ -9,13 +9,12 @@ export async function POST(req: NextRequest) {
         // Authenticate User
         const session = await auth()
         const clientId = session?.user?.id
-
         if (!clientId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
-
         // Parse request body
         const { selectedJobs, modelId } = await req.json()
+
 
         if (!modelId || !Array.isArray(selectedJobs) || selectedJobs.length === 0) {
             return NextResponse.json({ error: "Invalid Data" }, { status: 400 })
@@ -38,38 +37,32 @@ export async function POST(req: NextRequest) {
                 clientId: clientId
             }
         })
-        if (existingInvitations.length > 0) {
+        if(existingInvitations.length > 0) {
             return NextResponse.json({ error: "Invitations already exist" }, { status: 409 })
+        }else{
+            const res = await prisma.invitation.createMany({
+             data: invitations,
+             skipDuplicates: true
+            })
+            // Create notifications for each invitation
+            const notifications = invitations.map(invitation => ({
+                clientId: invitation.clientId,
+                modelId: invitation.modelId,
+                time: new Date(),
+                read: false,
+                type: "invitation",
+            }))
+            await prisma.notification.createMany({
+                data: notifications,
+                skipDuplicates: true
+            })
+            //trigger the pusher event
+            pusherServer.trigger(`notifications-${modelId}`, 'invitedModel', {
+                type: 'invitation'
+            })
+
+            return NextResponse.json({ success: true, count: res.count }, { status: 201 })
         }
-        const res = await prisma.invitation.createMany({
-            data: invitations,
-            skipDuplicates: true
-        })
-
-
-        // Create notifications for each invitation
-        const notifications = invitations.map(invitation => ({
-            clientId: invitation.clientId,
-            modelId: invitation.modelId,
-            time: new Date(),
-            read: false,
-            type: "invitation",
-        }))
-        await prisma.notification.createMany({
-            data: notifications,
-            skipDuplicates: true
-        })
-        
-        console.log("Notifications created:", notifications)
-        // Notify the model about the new invitations
-
-        
-        //trigger the pusher event
-        pusherServer.trigger(`notifications-${modelId}`, 'invitedModel', {
-            type: 'invitation'
-        })
-
-        return NextResponse.json({ success: true, count: res.count }, { status: 201 })
 
     } catch (error) {
         console.error("Error creating invitations:", error)

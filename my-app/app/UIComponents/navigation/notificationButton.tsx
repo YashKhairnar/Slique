@@ -6,13 +6,15 @@ const notificationEvents = {
   model : {
     likedModel : 'likedModel',
     invitedModel : 'invitedModel',
-    contractStartedModel : 'contractStartedModel',
-    postedReview : 'postedReview', 
+    contractStartModel : 'contractStartModel',
+    contractCompleteModel : 'contractCompleteModel',
+    modelReview : 'modelReview', 
   },
   client: {
     likedJob : 'likedJob',
     appliedToJob : 'appliedToJob',
     inviteAccepted : 'inviteAccepted',
+    clientReview : 'clientReview',
   },
 }
 
@@ -23,13 +25,25 @@ const getNotificationMessage = (notification, userType) => {
         return `${notification.client.companyName} liked your profile`;
       case 'invitation':
         return `${notification.client.companyName} invited you to a job`;
+      case 'model review':
+        return `${notification.client.companyName} posted a review for you`;
+      case 'contract start model':
+        return `Contract started with ${notification.client.companyName}`;
+      case 'contract complete model':
+        return `Contract complete with ${notification.client.companyName}`;
       default:
         return 'You have a new notification';
     }
   } else {
     switch (notification.type) {
       case 'inviteAccepted':
-        return `${notification.model.name} accepted your invitation`;
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname}  accepted your invitation`;
+      case 'job like':
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname} liked your job`;
+      case 'appliedToJob':
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname} applied to your job`;
+      case 'client review':
+        return `${notification.model.basicInfo.firstname} ${notification.model.basicInfo.lastname} posted a review for you`;
       default:
         return 'You have a new notification';
     }
@@ -44,16 +58,15 @@ const NotificationPopup = ({userId,userType}) => {
   const [count, setCount] = useState(0);
   const popupRef = useRef(null);
 
-  // Subscribe to Pusher channel for notifications
-  useEffect(()=>{
-    const channel = pusherClient.subscribe(`notifications-${userId}`) //subsribe to model specific channel
-
-    const handleNotification = (data)=>{
+  const handleNotification = (data)=>{
       setNotifications((prev)=>[...prev, data])
       setCount((prev)=>prev+1)
       setHasNotifications(true)
     }
 
+  // Subscribe to Pusher channel for notifications
+  useEffect(()=>{
+    const channel = pusherClient.subscribe(`notifications-${userId}`) //subsribe to model specific channel
     // Bind the events to the channel
     for(const event in notificationEvents[userType]){
       channel.bind(notificationEvents[userType][event],(data)=>{
