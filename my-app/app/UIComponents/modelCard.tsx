@@ -11,12 +11,12 @@ interface ModelCardProps {
 export default function ModelCard({ photo, location, modelId }: ModelCardProps) {
   const router = useRouter();
   
-  const handleViewMore = () => {
+  const handleViewMore = () => { 
     router.push(`/modelDetails/${modelId}`);
   };
   
   return (
-    <div
+    <div onClick={handleViewMore}
       className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer rounded-lg overflow-hidden border-gray-200 bg-black"
       data-v0-t="card"
     >
