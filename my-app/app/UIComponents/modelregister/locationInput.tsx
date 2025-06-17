@@ -1,12 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, MouseEvent, ChangeEvent } from 'react';
 import axios from 'axios';
 
-const LocationInput = ({ setLocation: updateParentLocation }) => {
-   const [location, setLocationState] = useState({ city: '', country: '' });
-   const [error, setError] = useState('');
-   const [isLoading, setIsLoading] = useState(false);
+interface LocationType {
+  city: string;
+  country: string;
+}
 
-   const fetchLocation = async (e) => {
+interface LocationInputProps {
+  setLocation: (location: LocationType) => void;
+}
+
+const LocationInput = ({ setLocation: updateParentLocation }: LocationInputProps) => {
+   const [location, setLocationState] = useState<LocationType>({ city: '', country: '' });
+   const [error, setError] = useState<string>('');
+   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+   const fetchLocation = async (e: MouseEvent<HTMLButtonElement>) => {
      e.preventDefault();
      setIsLoading(true);
      setError('');
@@ -40,10 +49,8 @@ const LocationInput = ({ setLocation: updateParentLocation }) => {
        setError('Could not detect your location. Please enter it manually.');
        setIsLoading(false);
      }
-   };
-
-   // Handle manual input of city and country
-   const handleLocationChange = (field, value) => {
+   };   // Handle manual input of city and country
+   const handleLocationChange = (field: keyof LocationType, value: string) => {
      const updatedLocation = { ...location, [field]: value };
      setLocationState(updatedLocation);
 
@@ -51,15 +58,13 @@ const LocationInput = ({ setLocation: updateParentLocation }) => {
      if (updateParentLocation) {
        updateParentLocation(updatedLocation);
      }
-   };
-
-   return (
+   };   return (
      <div className="location-input">
-       <h2 className="text-lg font-medium mb-3">Your Location</h2>
+       <h2 className="text-lg font-medium mb-2">Your Location</h2>
 
-       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-3">
          <div>
-           <label htmlFor="city" className="block text-sm font-medium text-gray-700">
+           <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">
              City
            </label>
            <input
@@ -67,12 +72,12 @@ const LocationInput = ({ setLocation: updateParentLocation }) => {
              id="city"
              value={location.city}
              onChange={(e) => handleLocationChange('city', e.target.value)}
-             className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+             className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm"
            />
          </div>
 
          <div>
-           <label htmlFor="country" className="block text-sm font-medium text-gray-700">
+           <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-1">
              Country
            </label>
            <input
@@ -80,7 +85,7 @@ const LocationInput = ({ setLocation: updateParentLocation }) => {
              id="country"
              value={location.country}
              onChange={(e) => handleLocationChange('country', e.target.value)}
-             className="mt-1 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+             className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm"
            />
          </div>
        </div>
@@ -88,7 +93,7 @@ const LocationInput = ({ setLocation: updateParentLocation }) => {
        <button 
          onClick={fetchLocation}
          disabled={isLoading}
-         className={`px-4 py-2 text-white rounded hover:bg-blue-600 transition-colors ${isLoading ? 'bg-blue-300 cursor-not-allowed' : 'bg-blue-500'}`}
+         className={`px-4 py-2 text-white rounded hover:bg-blue-600 transition-colors text-sm ${isLoading ? 'bg-blue-300 cursor-not-allowed' : 'bg-blue-500'}`}
        >
          {isLoading ? 'Detecting...' : 'Get Location'}
        </button>
