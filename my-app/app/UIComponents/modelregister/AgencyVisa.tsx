@@ -41,13 +41,14 @@ export default function AgencyVisa({ onNext, onPrevious, setAgencyInfo }) {
     setAgencyInfo(formData);
   };
 
+
   //render the component
   return (
-    <div className="w-full max-w-4xl bg-white p-4 sm:p-6 md:p-10 rounded-lg shadow-md">
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
       {/* Header */}
-      <h1 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-4">Agency and Visa Information</h1>
+      <h1 className="text-3xl font-semibold mb-4">Agency and Visa Information</h1>
 
-      <form className="space-y-4 sm:space-y-8">
+      <form className="space-y-8">
         {/* Agency Information */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Do you currently have an agency?</label>

@@ -11,20 +11,22 @@ interface ModelCardProps {
 export default function ModelCard({ photo, location, modelId }: ModelCardProps) {
   const router = useRouter();
   
-  const handleViewMore = () => { 
+  const handleViewMore = () => {
     router.push(`/modelDetails/${modelId}`);
-  };  return (    <div onClick={handleViewMore}
-      className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer rounded-lg overflow-hidden border-gray-200 bg-black w-full mx-auto lg:max-w-[220px] xl:max-w-[240px]"
+  };
+  
+  return (
+    <div
+      className="border shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer rounded-lg overflow-hidden border-gray-200 bg-black"
       data-v0-t="card"
-    ><div className="relative flex justify-center items-center h-72 overflow-hidden">
+    >
+      <div className="relative">
         <Image
           src={photo}
           alt="Model"
           height={1600}
           width={900}
-          className="w-full h-full object-cover object-center"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          priority
+          className="w-full h-72"
         />
       </div>
 

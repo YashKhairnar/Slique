@@ -132,66 +132,44 @@ export default function Sidebar() {
     { label: 'Education', component: <EducationForm onNext={handleNext} onPrevious={handlePrevious} setEducationData={setEduInfo} /> },
     { label: 'Skills', component: <SkillsForm onNext={handleNext} onPrevious={handlePrevious} setSkillsData={setSkillsInfo} handleSubmit={handleSubmit} /> },
   ];
-    return (
-    <div className="flex flex-col md:flex-row w-full min-h-screen">
-      {/* Sidebar - hidden on mobile, visible on md (tablet) and up as a left drawer/dropdown */}
-      <div className="hidden md:block md:w-[240px] lg:w-[360px] bg-white border-r flex-shrink-0 h-screen overflow-y-auto">
+  
+  return (
+    <div className="flex w-full min-h-screen">
+      {/* Sidebar */}
+      <div className="w-[360px] bg-white border-r flex-shrink-0 h-screen">
         <ul className="space-y-1 py-4 px-3">
           {menuItems.map((item, index) => (
             <li key={index}>
               <button
                 onClick={() => setActiveIndex(index)}
-                className={`w-full text-left px-2 lg:px-4 py-2 lg:py-3 text-xs lg:text-sm font-medium rounded-md transition-colors duration-150 ${
+                className={`w-full text-left px-4 py-3 text-sm font-medium rounded-md transition-colors duration-150 ${
                   activeIndex === index
                     ? 'bg-blue-100 text-blue-600'
                     : 'hover:bg-gray-100'
                 }`}
               >
                 <span
-                  className={`inline-block w-5 h-5 lg:w-6 lg:h-6 rounded-full text-center text-xs lg:text-sm leading-5 lg:leading-6 ${
+                  className={`inline-block w-6 h-6 rounded-full text-center leading-6 ${
                     activeIndex === index ? 'bg-blue-600 text-white' : 'bg-gray-300'
                   }`}
                 >
                   {index + 1}
                 </span>
-                <span className="ml-2 lg:ml-3 text-sm lg:text-base">{item.label}</span>
+                <span className="ml-3">{item.label}</span>
               </button>
             </li>
           ))}
         </ul>
       </div>
 
-      {/* Mobile navigation dropdown - visible only on small screens */}
-      <div className="md:hidden bg-white w-full border-b px-4 py-3 sticky top-0 z-10">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Model Registration</h2>
-          <div className="relative">
-            <select 
-              value={activeIndex} 
-              onChange={(e) => setActiveIndex(Number(e.target.value))}
-              className="appearance-none w-full bg-white border border-gray-300 rounded-md px-4 py-2 pr-8 text-sm"
-            >
-              {menuItems.map((item, index) => (
-                <option key={index} value={index}>
-                  {index + 1}. {item.label}
-                </option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main Content */}
       <div className="flex-grow flex flex-col items-center justify-between bg-gray-50 overflow-y-auto">
-        <div className="w-full md:w-5/6 max-w-4xl px-4 md:px-6 py-4">
+        <div className="w-5/6 max-w-4xl px-6 py-4">
           {/* Displaying active component */}
           {menuItems[activeIndex].component}
         </div>
+
+        
       </div>
     </div>
   );

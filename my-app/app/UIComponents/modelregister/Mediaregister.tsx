@@ -11,7 +11,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
   const [detailedImages, setDetailedImages] = useState([]);
   const [detailedImagePreviews, setDetailedImagePreviews] = useState([]);
   const [videos, setVideos] = useState([]);
-  const [videoPreviews, setVideoPreviews] = useState([]); // Add state for video previews
   const [videoURLs, setVideoURLs] = useState([""]);
   const [isUploading, setIsUploading] = useState(false);
 
@@ -20,9 +19,10 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     return () => {
       if (mainImagePreview) URL.revokeObjectURL(mainImagePreview);
       detailedImagePreviews.forEach(url => URL.revokeObjectURL(url));
-      videoPreviews.forEach(url => URL.revokeObjectURL(url)); // Clean up video previews
     };
-  }, [mainImagePreview, detailedImagePreviews, videoPreviews]);
+  }, [mainImagePreview, detailedImagePreviews]);
+
+
 
   const handleMainImageUpload = (event) => {
     const file = event.target.files[0];
@@ -33,6 +33,8 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+
+
   const handleDetailedImageUpload = (event) => {
     const files = Array.from(event.target.files);
     if (files.length > 0) {
@@ -42,14 +44,16 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+
+
   const handleVideoUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
       const videoUrl = URL.createObjectURL(file);
       setVideos(prev => [...prev, file].slice(0, 3)); // Store File object
-      setVideoPreviews(prev => [...prev, videoUrl].slice(0, 3)); // Store preview URL separately
     }
   };
+
 
   const handleAddURLField = () => {
     if (videoURLs.length < 3) {
@@ -70,26 +74,54 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
     }
   };
 
+  
   const handleSave = async () => {
     setIsUploading(true);
     try {
-      // Don't create FormData here, just prepare the data to be passed to setMediaData
+      const formData = new FormData();
 
-      // Prepare media data with raw File objects for direct uploads
+      // Handle main image
+      if (mainImageMode === 'direct' && mainImage instanceof File) {
+        formData.append('mainImage', mainImage);
+      }
+
+      // Handle detailed images
+      if (detailedImageMode === 'direct') {
+        detailedImages.forEach((image, index) => {
+          if (image instanceof File) {
+            formData.append('detailedImages', image);
+          }
+        });
+      }
+
+      // Handle videos
+      if (videoMode === 'direct') {
+        videos.forEach((video, index) => {
+          if (video instanceof File) {
+            formData.append('videos', video);
+          }
+        });
+      }
+
+      // Prepare media data with uploaded URLs and cloud URLs
       const mediaData = {
         mainImageMode,
         detailedImageMode,
         videoMode,
-        mainImage: mainImage, // Pass the File object directly
-        detailedImages: detailedImages, // Pass the File objects array directly
-        videos: videos, // Pass the File objects array directly
+        mainImage: mainImageMode !== 'direct' ? urls[0] : mainImage, // First URL is main image
+        detailedImages: detailedImageMode !== 'direct' 
+          ? urls.slice(1, detailedImages.length + 1) 
+          : detailedImages,
+        videos: videoMode !== 'direct'
+          ? urls.slice(detailedImages.length + 1)
+          : videos,
       };
 
       console.log('Saved Media Data:', mediaData);
       setMediaData(mediaData);
 
     } catch (error) {
-      console.error('Error saving media data:', error);
+      console.error('Error uploading files:', error);
       // Handle error (show error message to user)
     } finally {
       setIsUploading(false);
@@ -139,21 +171,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
           alt={`Detailed ${index + 1}`}
           className="h-24 w-24 object-cover"
         />
-      ))}
-    </div>
-  );
-
-  // Add a VideoPreview component
-  const VideoPreview = () => (
-    <div className="mt-2 flex flex-wrap gap-2">
-      {videoPreviews.map((url, index) => (
-        <div key={index} className="h-24 w-24 relative">
-          <video 
-            src={url}
-            className="h-full w-full object-cover"
-            controls
-          />
-        </div>
       ))}
     </div>
   );
@@ -256,7 +273,6 @@ const MediaRegistration = ({ onNext, onPrevious, setMediaData }) => {
             >
               <p className="text-gray-400">Drag and drop a video file or click to upload</p>
             </label>
-            <VideoPreview />
           </div>
         ) : (
           <div className="mt-2">

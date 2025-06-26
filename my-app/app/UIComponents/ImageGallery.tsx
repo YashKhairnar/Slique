@@ -65,10 +65,12 @@ export default function ImageGallery({
           CompCard
         </Link>
 
-      </div>      {/* Image Gallery Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 rounded-lg mb-8">
+      </div>
+
+      {/* Image Gallery Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 rounded-lg h-[800px]">
         {/* Main Image (Left Column) */}
-        <div className="md:col-span-2 aspect-[9/16] w-full mb-4 md:mb-0">
+        <div className="md:col-span-2 h-full">
           <Image
             src={imageError.main ? fallbackImg : (SelectedMainImage?.url || fallbackImg)}
             alt="Main"
@@ -79,15 +81,15 @@ export default function ImageGallery({
           />
         </div>
 
-        {/* Detailed Images (Right Columns) */}
-        <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4 w-full">
+        {/* Detailed Images (Right two Columns) */}
+        <div className="md:col-span-3 grid grid-cols-3 gap-4 h-full">
           {detailedImages.slice(0, 3).map((image, index) => (
-            <div key={index} className="rounded-lg overflow-hidden aspect-square w-full">
+            <div key={index} className="rounded-lg overflow-hidden h-[400px]">
               <Image
                 src={imageError[`detailed-${index}`] ? fallbackImg : (image.url || fallbackImg)}
                 alt={`Detail ${index + 1}`}
                 width={225}
-                height={225}
+                height={400}
                 className="rounded-lg object-cover w-full h-full"
                 onError={() =>
                   setImageError((prev) => ({
@@ -99,12 +101,14 @@ export default function ImageGallery({
             </div>
           ))}
           
-          {/* If there are fewer than 3 detailed images, fill with empty divs to maintain grid */}
+          {/* If there are fewer than 6 detailed images, fill with empty divs to maintain grid */}
           {Array.from({
-            length: Math.max(0, 3 - detailedImages.length),
+            length: Math.max(0, 6 - detailedImages.length),
           }).map((_, index) => (
-            <div key={`empty-${index}`} className="rounded-lg overflow-hidden bg-gray-200 aspect-square w-full"></div>
-          ))}        </div>
+            <div key={`empty-${index}`} className="rounded-lg overflow-hidden bg-gray-300 h-[400px]"></div>
+          ))}
+
+        </div>
       </div>
     </div>
   );

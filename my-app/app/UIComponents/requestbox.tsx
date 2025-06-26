@@ -111,122 +111,134 @@ export default function ReqBox({ modelDetails, modelId }) {
       console.error("Error starting conversation:", error);
     }
   };
-    return (
-    <div className="flex flex-col w-full min-h-fit p-3 sm:p-4 md:p-6 mx-2 sm:m-4 md:m-6 rounded-lg border border-gray-300 shadow-lg bg-white overflow-hidden">
-      <div className="flex flex-col w-full">
-        {userType === "client" && (
-          <div className="flex flex-col justify-start border rounded-md p-3 sm:p-4 bg-gray-50 w-full">
-            <span className="text-sm sm:text-lg md:text-xl text-black font-bold mb-1 sm:mb-2">
-              Like or DM the model for proposing your contract
-            </span>            <div className="flex flex-wrap md:flex-nowrap w-full justify-around space-x-0 md:space-x-2 gap-2 md:gap-0 mb-1 sm:mb-2">
-              <div className="flex-shrink-0">
-                <LikeButton modelId={modelId} />
-              </div>
-              <button
-                className="border rounded-md px-2 sm:px-3 py-1 flex-shrink-0"
-                onClick={startConversation}
-              >
-                <IoChatbubbleOutline />
-              </button>
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="border rounded-md px-2 sm:px-3 py-1 bg-black hover:bg-gray-500 text-white text-xs sm:text-sm w-full md:w-auto transition-colors duration-200 truncate"
-              >
-                Invite Model
-              </button>
-            </div>
+
+
+  
+  return (
+    <div className="flex flex-col w-full h-[300px] p-6 m-6 justify-center rounded-lg border border-gray-300 shadow-lg bg-white">
+      {userType === "client" && (
+        <div className="flex flex-col justify-start border rounded-md p-4 bg-gray-50 h-fit">
+          <span className="text-2xl text-black font-bold mb-4">
+            Like or DM the model for proposing your contract
+          </span>
+          <div className="flex w-full justify-around space-x-2 mb-4">
+            <LikeButton  modelId={modelId} />
+            <button
+              className="border rounded-md px-4 py-2"
+              onClick={startConversation}
+            >
+              <IoChatbubbleOutline />
+            </button>
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="border rounded-md px-4 py-2 bg-black hover:bg-gray-500 text-white w-5/6 transition-colors duration-200"
+            >
+              Invite Model
+            </button>
           </div>
-        )}        {userType === "model" && (
-          <div className="w-full">
-            <span className="text-sm sm:text-lg md:text-xl text-black font-bold mb-1 sm:mb-2 block">
-              Social Handles
-            </span>
-            <div className="flex flex-col justify-start border rounded-md p-2 sm:p-3 bg-gray-50 w-full">
-              {modelDetails.basicInfo?.socialAccounts?.map((acc: any) => (
-                <div key={acc.id} className="flex justify-start items-center mb-1 sm:mb-2">
-                  <div className="flex items-center min-w-[24px]">
-                    {platformIcons[acc.platform as keyof typeof platformIcons] || 
-                    <span className="text-xs sm:text-sm">{acc.platform}</span>}
-                  </div>
-                  <a href={acc.account} className="text-blue-500 hover:underline ml-2 text-xs sm:text-sm break-all">
-                    {acc.account}
-                  </a>
+        </div>
+      )}
+
+      {userType === "model" && (
+        <>
+        <span className="text-2xl text-black font-bold">
+          Social Handles
+        </span>
+        <div className="flex flex-col justify-start border rounded-md p-4 bg-gray-50 h-fit">
+          
+          {
+            modelDetails.basicInfo?.socialAccounts?.map((acc)=>{
+              return(
+              <div key={acc.id} className="flex justify-start items-center">
+                <div className="flex items-center">
+                  {platformIcons[acc.platform] || <span>{acc.platform} </span>}
                 </div>
-              ))}
-            </div>
-          </div>        )}        <div className="flex flex-wrap sm:flex-nowrap justify-between gap-2 sm:gap-0 mt-3 w-full sm:px-4 md:px-2 lg:px-0">
-          <div className="text-center flex-1 min-w-[70px]">
-            <div className="text-sm sm:text-base font-bold">{modelDetails.Hires}</div>
-            <div className="text-xs text-gray-600">Hires</div>
+                <a href={acc.account} className="text-blue-500 hover:underline ml-2">
+                  {acc.account}
+                </a>
+              </div>
+              )
+            })
+          }
+        </div>
+        </>
+      )}
+
+      <div className="flex justify-between mt-4">
+        <div className="text-center">
+          <div className="text-lg font-bold">{modelDetails.Hires}</div>
+          <div className="text-sm text-gray-600">Hires</div>
+        </div>
+        <div className="text-center">
+          <div className="text-lg font-bold flex items-center justify-center">
+            <span className="text-yellow-400 mr-1">★</span>{modelDetails.reviewsReceived.rating}
+            <span className="text-sm text-gray-500 ml-1">{averageRating||0}</span>
           </div>
-          <div className="text-center flex-1 min-w-[70px]">
-            <div className="text-sm sm:text-base font-bold flex items-center justify-center">
-              <span className="text-yellow-400 mr-1">★</span>
-              <span>{averageRating.toFixed(1)}</span>
-            </div>
-            <div className="text-xs text-gray-600">Rating</div>
-          </div>
-          <div className="text-center flex-1 min-w-[70px]">
-            <div className="text-sm sm:text-base font-bold">{modelDetails.basicInfo.yoe} years</div>
-            <div className="text-xs text-gray-600">Modelling Experience</div>
-          </div>
-        </div></div>
-      {/* Modal - outside the main content flow with fixed positioning */}
+          <div className="text-sm text-gray-600">Rating</div>
+        </div>
+        <div className="text-center">
+          <div className="text-lg font-bold">{modelDetails.basicInfo.yoe} years</div>
+          <div className="text-sm text-gray-600">Modelling Experience</div>
+        </div>
+      </div>
+
+      {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
-          <div className="bg-white rounded-lg shadow-lg p-3 sm:p-4 md:p-5 max-w-sm sm:max-w-md w-full max-h-[85vh] overflow-auto">
-            <h2 className="text-base sm:text-lg font-bold mb-2">Your Active Job Posts</h2>
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="bg-white rounded-lg shadow-lg p-8 max-w-lg w-full">
+            <h2 className="text-xl font-bold mb-4">Your Active Job Posts</h2>
             {loading ? (
-              <p className="text-sm">Loading job details...</p>
-            ) : jobs.filter((job: any) => job.status === "Open").length > 0 ? (
+              <p>Loading job details...</p>
+            ) : jobs.filter((job) => job.status === "Open").length > 0 ? (
               jobs
-                .filter((job: any) => job.status === "Open")
-                .map((job: any) => (
+                .filter((job) => job.status === "Open")
+                .map((job) => (
                   <div
                     key={job.id}
-                    className="flex items-center mb-2 p-2 border border-gray-300 rounded-lg bg-gray-100"
+                    className="flex items-center mb-4 p-3 border border-gray-300 rounded-lg bg-gray-100"
                   >
                     <input
                       type="checkbox"
                       checked={selectedJobs.includes(job.id)}
                       onChange={() => handleSelectJob(job.id)}
-                      className="mr-2"
+                      className="mr-3"
                     />
-                    <p className="text-xs sm:text-sm break-words">
+                    <p>
                       <strong>Title:</strong> {job.title}
                     </p>
                   </div>
                 ))
             ) : (
               <div>
-                <p className="text-xs sm:text-sm">No open jobs found.</p>
+                <p>No open jobs found.</p>
                 <button
                   onClick={() => router.push("/quotation")}
-                  className="px-2 sm:px-3 py-1 bg-green-200 text-green-400 rounded-lg mt-2 text-xs sm:text-sm"
+                  className="px-5 py-2 bg-green-200 text-green-400 rounded-lg mt-2"
                 >
                   Create a New Job Post
                 </button>
               </div>
-            )}            {selectedJobs.length > 0 && (
-              <div className="mt-2 p-2 border border-green-400 bg-green-100 rounded-lg">
-                <p className="text-xs sm:text-sm">
+            )}
+
+            {selectedJobs.length > 0 && (
+              <div className="mt-4 p-3 border border-green-400 bg-green-100 rounded-lg">
+                <p>
                   <strong>Selected Jobs:</strong> {selectedJobs.length}
                 </p>
               </div>
             )}
 
-            <div className="flex flex-wrap justify-end gap-2 mt-3">
+            <div className="flex justify-end gap-4 mt-6">
               <button
-                className="px-2 py-1 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-all text-xs sm:text-sm w-full sm:w-auto"
+                className="px-5 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-all"
                 onClick={() => setIsModalOpen(false)}
               >
                 Cancel
               </button>
 
               <button
-                className="border rounded-md px-2 py-1 bg-black hover:bg-gray-500 text-white transition-colors duration-200 text-xs sm:text-sm w-full sm:w-auto"
+                className="border rounded-md px-4 py-2 bg-black hover:bg-gray-500 text-white transition-colors duration-200"
                 onClick={sendInvite}
-                disabled={selectedJobs.length === 0}
               >
                 Send Invitation
               </button>
