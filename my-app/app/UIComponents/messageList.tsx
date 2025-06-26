@@ -3,12 +3,19 @@ import { Search, MessageSquare, Plus, Settings, LogOut, ChevronDown, X, Filter, 
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 
-export function MessageList({ conversations, userType, setActiveConvo }) {
+interface MessageListProps {
+  conversations: any[];
+  userType: string | null;
+  setActiveConvo: (convo: any) => void;
+  showMobileList: boolean;
+  setShowMobileList: (show: boolean) => void;
+}
+
+export function MessageList({ conversations, userType, setActiveConvo, showMobileList, setShowMobileList }: MessageListProps) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [filteredConversations, setFilteredConversations] = useState(conversations);
-  const [activeIndex, setActiveIndex] = useState(null);
-  const [showMobileList, setShowMobileList] = useState(true);
-  const optionsRef = useRef(null);
+  const [filteredConversations, setFilteredConversations] = useState<any[]>(conversations);  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [showOptions, setShowOptions] = useState(false);
+  const optionsRef = useRef<HTMLDivElement>(null);
   
   // Handle search functionality
   useEffect(() => {
@@ -30,11 +37,11 @@ export function MessageList({ conversations, userType, setActiveConvo }) {
     
     setFilteredConversations(filtered);
   }, [searchTerm, conversations, userType]);
-
   // Close options menu when clicking outside
   useEffect(() => {
-    function handleClickOutside(event) {
-      if (optionsRef.current && !optionsRef.current.contains(event.target)) {
+    function handleClickOutside(event: MouseEvent) {
+      const target = event.target as Node;
+      if (optionsRef.current && !optionsRef.current.contains(target)) {
         setShowOptions(false);
       }
     }
@@ -46,14 +53,14 @@ export function MessageList({ conversations, userType, setActiveConvo }) {
   }, []);
 
   // Handle selecting a conversation
-  const handleSelectConvo = (convo, index) => {
+  const handleSelectConvo = (convo: any, index: number) => {
     setActiveConvo(convo);
     setActiveIndex(index);
     setShowMobileList(false); // Hide list on mobile when a conversation is selected
   };
 
   // Format last message time
-  const formatLastMessageTime = (timestamp) => {
+  const formatLastMessageTime = (timestamp: string | number | Date) => {
     if (!timestamp) return '';
     
     const messageDate = new Date(timestamp);
@@ -69,7 +76,7 @@ export function MessageList({ conversations, userType, setActiveConvo }) {
     }
     
     // If within last week, show day name
-    const daysDiff = (now - messageDate) / (1000 * 60 * 60 * 24);
+    const daysDiff = (now.getTime() - messageDate.getTime()) / (1000 * 60 * 60 * 24);
     if (daysDiff < 7) {
       return messageDate.toLocaleDateString('en-US', { weekday: 'short' });
     }
@@ -148,7 +155,7 @@ export function MessageList({ conversations, userType, setActiveConvo }) {
             </div>
           )
         ) : (
-          filteredConversations.map((convo, index) => {
+          filteredConversations.map((convo: any, index: number) => {
             const name = userType === 'model' 
               ? convo.userA.name || convo.userA.email 
               : convo.userB.name || convo.userB.email;

@@ -34,16 +34,15 @@ export default function ModelList() {
       setFilteredModels(filteredModels);
     }
   };
-
   return (
     <div className="bg-gray-200 min-h-screen">
       <FilterBar handlefilter={handleFilter} /> {/* Pass filter function */}
 
-      <VerticalNavbar />
-      <div className="container mx-auto p-4">
+      <VerticalNavbar />      <div className="container mx-auto p-4 pr-24">
+      {/* Added right padding (pr-24) to prevent overlap with vertical navbar */}
         {/* Recommended Models Section */}
         <h2 className="my-6 text-3xl font-semibold">Recommended Models</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
           {filteredModels.map((model, index) => (
             <ModelCard
               key={index}
@@ -52,12 +51,10 @@ export default function ModelList() {
               modelId={model.userId}
             />
           ))}
-        </div>
-
-        {/* Featured Models Section */}
+        </div>        {/* Featured Models Section */}
         <section className="mb-12">
           <h2 className="my-6 text-3xl font-semibold">Featured Models</h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
             {filteredModels.map((model, index) => (
               <ModelCard
                 key={index}
