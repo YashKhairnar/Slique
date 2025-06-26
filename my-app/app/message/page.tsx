@@ -6,14 +6,14 @@ import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { MessageSquare, Loader2, User, Users, Settings, AlertCircle } from "lucide-react";
 
-export default function MessagePage() {  const { data: session, status: sessionStatus } = useSession();
+export default function MessagePage() {
+  const { data: session, status: sessionStatus } = useSession();
   const userId = session?.user?.id;
-  const [conversations, setConversations] = useState<any[]>([]);
-  const [activeConvo, setActiveConvo] = useState<any>(null);
-  const [userType, setUserType] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const [showMobileList, setShowMobileList] = useState<boolean>(true);
+  const [conversations, setConversations] = useState([]);
+  const [activeConvo, setActiveConvo] = useState(null);
+  const [userType, setUserType] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   
   // Get all the conversations for the user
   useEffect(() => {
@@ -91,9 +91,10 @@ export default function MessagePage() {  const { data: session, status: sessionS
 
   return (
     <div className="relative h-screen flex flex-col bg-gray-50">
-      {/* Main Content */}      <div className="flex flex-1 overflow-hidden">
-        {/* Left side - Conversation list - Hidden on mobile when a conversation is active */}
-        <div className={`w-full md:w-80 flex-shrink-0 ${activeConvo ? 'hidden md:block' : 'block'}`}>
+      {/* Main Content */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Left side - Conversation list */}
+        <div className="w-full md:w-80 flex-shrink-0 md:block">
           {isLoading ? (
             <div className="h-full flex items-center justify-center">
               <Loader2 className="h-8 w-8 text-violet-500 animate-spin" />
@@ -111,52 +112,19 @@ export default function MessagePage() {  const { data: session, status: sessionS
                 </button>
               </div>
             </div>
-          ) : (            <MessageList 
+          ) : (
+            <MessageList 
               conversations={conversations} 
               userType={userType} 
-              setActiveConvo={setActiveConvo}
-              showMobileList={showMobileList}
-              setShowMobileList={setShowMobileList}
+              setActiveConvo={setActiveConvo} 
             />
           )}
         </div>
         
-        {/* Right side - Message details - Shows on mobile only when a conversation is active */}
-        <div className={`${activeConvo ? 'block' : 'hidden md:block'} flex-1 h-full bg-gray-100`}>
+        {/* Right side - Message details */}
+        <div className="hidden md:block flex-1 h-full bg-gray-100">
           {activeConvo ? (
-            <>              {/* Mobile back button */}              <div className="md:hidden bg-violet-600 text-white p-2 flex items-center shadow-md">
-                <button 
-                  onClick={() => {
-                    setActiveConvo(null);
-                    setShowMobileList(true);
-                  }}
-                  className="p-2 hover:bg-violet-700 rounded-full transition-colors flex items-center justify-center"
-                  aria-label="Back to conversations"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-arrow-left">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                  </svg>
-                </button><div className="ml-2 font-medium truncate">
-                  {/* Display contact name safely */}
-                  {activeConvo && (
-                    <span>
-                      {userType === 'client' 
-                        ? (activeConvo.model?.basicInfo ? 
-                            `${activeConvo.model.basicInfo.firstname || ''} ${activeConvo.model.basicInfo.lastname || ''}` 
-                            : 'Model')
-                        : (activeConvo.client?.name || 'Client')
-                      }
-                    </span>
-                  )}
-                </div>
-              </div>              <div className="flex-1 h-[calc(100%-48px)] relative">
-                <div className="md:hidden absolute top-2 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-60 text-white text-xs px-3 py-1 rounded-full z-10 pointer-events-none opacity-80">
-                  Tap ← to go back
-                </div>
-                <MessageDetail convo={activeConvo} userType={userType} />
-              </div>
-            </>
+            <MessageDetail convo={activeConvo} userType={userType} />
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center p-6">
               <div className="bg-white p-8 rounded-xl shadow-sm max-w-md">
@@ -168,6 +136,7 @@ export default function MessagePage() {  const { data: session, status: sessionS
                   Select a conversation from the list to start chatting.
                 </p>
               </div>
+              
             </div>
           )}
         </div>
