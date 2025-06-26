@@ -30,6 +30,12 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Detailed images are required" }, { status: 400 });
         }
 
+        console.log("Processing files:", {
+            mainImage: mainImage?.name,
+            detailedImages: detailedImages.map(f => f.name),
+            videos: videos.map(f => f.name)
+        });
+
         // Upload main image
         const mainImageUrl = await uploadFileToS3(
             await mainImage.arrayBuffer(),
@@ -62,6 +68,12 @@ export async function POST(request: NextRequest) {
             Promise.all(detailedImagePromises),
             Promise.all(videoPromises)
         ]);
+
+        console.log("Upload complete:", {
+            mainImage: mainImageUrl,
+            detailedImages: detailedImageUrls.length,
+            videos: videoUrls.length
+        });
 
         // Return all URLs
         return NextResponse.json({
