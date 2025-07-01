@@ -14,6 +14,7 @@ interface ImageGalleryProps {
         city: string;
       };
     };
+    userId?: string;
   };
   mainImage?: Array<{ url: string }>;
   detailedImages?: Array<{ url: string }>;
@@ -66,7 +67,7 @@ export default function ImageGallery({
         </Link>
 
       </div>      {/* Image Gallery Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 rounded-lg mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 rounded-lg mb-8 lg:gap-6">
         {/* Main Image (Left Column) */}
         <div className="md:col-span-2 aspect-[9/16] w-full mb-4 md:mb-0">
           <Image
@@ -80,31 +81,83 @@ export default function ImageGallery({
         </div>
 
         {/* Detailed Images (Right Columns) */}
-        <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4 w-full">
-          {detailedImages.slice(0, 3).map((image, index) => (
-            <div key={index} className="rounded-lg overflow-hidden aspect-square w-full">
-              <Image
-                src={imageError[`detailed-${index}`] ? fallbackImg : (image.url || fallbackImg)}
-                alt={`Detail ${index + 1}`}
-                width={225}
-                height={225}
-                className="rounded-lg object-cover w-full h-full"
-                onError={() =>
-                  setImageError((prev) => ({
-                    ...prev,
-                    [`detailed-${index}`]: true,
-                  }))
-                }
-              />
-            </div>
-          ))}
+        <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4 w-full lg:flex lg:flex-wrap lg:justify-between">
+          {/* First row - PC screens only */}
+          <div className="hidden lg:flex lg:w-full lg:gap-4 lg:mb-4">
+            {detailedImages.slice(0, 3).map((image, index) => (
+              <div key={`lg-${index}`} className="rounded-lg overflow-hidden lg:flex-1 lg:aspect-[4/3]">
+                <Image
+                  src={imageError[`detailed-lg-${index}`] ? fallbackImg : (image.url || fallbackImg)}
+                  alt={`Detail ${index + 1}`}
+                  width={400}
+                  height={300}
+                  className="rounded-lg object-cover w-full h-full"
+                  onError={() =>
+                    setImageError((prev) => ({
+                      ...prev,
+                      [`detailed-lg-${index}`]: true,
+                    }))
+                  }
+                />
+              </div>
+            ))}
+          </div>
           
-          {/* If there are fewer than 3 detailed images, fill with empty divs to maintain grid */}
-          {Array.from({
-            length: Math.max(0, 3 - detailedImages.length),
-          }).map((_, index) => (
-            <div key={`empty-${index}`} className="rounded-lg overflow-hidden bg-gray-200 aspect-square w-full"></div>
-          ))}        </div>
+          {/* Second row - PC screens only */}
+          <div className="hidden lg:flex lg:w-full lg:gap-4">
+            {detailedImages.slice(3, 6).map((image, index) => (
+              <div key={`lg-row2-${index}`} className="rounded-lg overflow-hidden lg:flex-1 lg:aspect-[4/3]">
+                <Image
+                  src={imageError[`detailed-lg-row2-${index}`] ? fallbackImg : (image.url || fallbackImg)}
+                  alt={`Detail ${index + 4}`}
+                  width={400}
+                  height={300}
+                  className="rounded-lg object-cover w-full h-full"
+                  onError={() =>
+                    setImageError((prev) => ({
+                      ...prev,
+                      [`detailed-lg-row2-${index}`]: true,
+                    }))
+                  }
+                />
+              </div>
+            ))}
+            
+            {/* If there are fewer than 6 detailed images, fill with empty divs to maintain 2-row layout on PC */}
+            {Array.from({
+              length: Math.max(0, 3 - Math.max(0, detailedImages.length - 3)),
+            }).map((_, index) => (
+              <div key={`lg-empty-${index}`} className="rounded-lg overflow-hidden bg-gray-100 lg:flex-1 lg:aspect-[4/3]"></div>
+            ))}
+          </div>
+          
+          {/* Mobile and tablet grid layout (visible only below lg breakpoint) */}
+          <div className="lg:hidden contents">
+            {detailedImages.slice(0, 3).map((image, index) => (
+              <div key={index} className="rounded-lg overflow-hidden aspect-square w-full">
+                <Image
+                  src={imageError[`detailed-${index}`] ? fallbackImg : (image.url || fallbackImg)}
+                  alt={`Detail ${index + 1}`}
+                  width={225}
+                  height={225}
+                  className="rounded-lg object-cover w-full h-full"
+                  onError={() =>
+                    setImageError((prev) => ({
+                      ...prev,
+                      [`detailed-${index}`]: true,
+                    }))
+                  }
+                />
+              </div>
+            ))}
+            
+            {/* If there are fewer than 3 detailed images, fill with empty divs for mobile/tablet */}
+            {Array.from({
+              length: Math.max(0, 3 - detailedImages.length),
+            }).map((_, index) => (
+              <div key={`empty-${index}`} className="rounded-lg overflow-hidden bg-gray-200 aspect-square w-full"></div>
+            ))}
+          </div>        </div>
       </div>
     </div>
   );

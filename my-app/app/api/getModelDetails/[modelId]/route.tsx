@@ -10,13 +10,8 @@ export async function GET(
   console.log("Fetching model with ID:", modelId);
 
   try {
-    // Add timeout to the database query
-    const timeoutPromise = new Promise((_, reject) => 
-      setTimeout(() => reject(new Error('Database query timed out')), 10000)
-    );
-    
-    const modelPromise = prisma.model.findFirst({
-      where: { userId: modelId },
+    const modelDetails = await prisma.model.findFirst({
+      where: { userId: modelId }, // Changed userId to id assuming your model has an 'id' field
       include: {
         user: true,
         reviewsReceived: {
@@ -27,12 +22,6 @@ export async function GET(
       },
     });
     
-    // Race the database query against a timeout
-    const modelDetails = await Promise.race([
-      modelPromise,
-      timeoutPromise
-    ]) as any;  // Cast to any as TypeScript won't know which type won the race
-    
     if (!modelDetails) {
       return NextResponse.json(
         { error: 'Model not found' },
@@ -40,34 +29,8 @@ export async function GET(
       );
     }
 
-    // Pre-process data to ensure it can be rendered
-    function preprocessField(field) {
-      if (!field) return field;
-      
-      // If it's a JSON string, parse it
-      if (typeof field === 'string' && (field.startsWith('{') || field.startsWith('['))) {
-        try {
-          return JSON.parse(field);
-        } catch (e) {
-          return field;
-        }
-      }
-      return field;
-    }
-    
-    const processedModelDetails = {
-      ...modelDetails,
-      basicInfo: preprocessField(modelDetails.basicInfo),
-      mediaInfo: preprocessField(modelDetails.mediaInfo),
-      modelInfo: preprocessField(modelDetails.modelInfo),
-      agencyInfo: preprocessField(modelDetails.agencyInfo),
-      workInfo: preprocessField(modelDetails.workInfo),
-      eduInfo: preprocessField(modelDetails.eduInfo),
-      skillInfo: preprocessField(modelDetails.skillInfo),
-    };
-
-    console.log("Found model details:", processedModelDetails);
-    return NextResponse.json({ "ModelDetails": processedModelDetails });
+    console.log("Found model details:", modelDetails);
+    return NextResponse.json({ "ModelDetails": modelDetails });
     
   } catch (error) {
     console.error("Error fetching model details:", error);

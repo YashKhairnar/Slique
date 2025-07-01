@@ -8,7 +8,6 @@ export async function POST(request: NextRequest) {
   try {
     // Check authentication
     const session = await auth();
-
     if (!session?.user?.id) {
       return NextResponse.json(
         { message: 'Unauthorized' },

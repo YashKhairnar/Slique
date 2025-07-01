@@ -60,13 +60,14 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
   const handleSave = () => {
     setModelInfo(formData);
   };
+
   //render the component
   return (
-    <div className="w-full max-w-4xl bg-white p-4 sm:p-6 md:p-10 rounded-lg shadow-md">
+    <div className="w-full max-w-4xl bg-white p-10 rounded-lg shadow-md">
       {/* Header */}
-      <h1 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-4">Model Information</h1>
+      <h1 className="text-3xl font-semibold mb-4">Model Information</h1>
 
-      <form className="space-y-4 sm:space-y-8">
+      <form className="space-y-8">
         {/* Hair Color */}
         <div className="mb-4">
           <label className="block font-semibold  text-black mb-1">Hair Color</label>
@@ -103,15 +104,17 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
               />
             ))}
           </div>
-        </div>        {/* Fashion Categories */}
+        </div>
+
+        {/* Fashion Categories */}
         <div className="mb-4">
           <label className="block font-semibold text-black mb-1">Categories</label>
-          <div className="flex flex-wrap gap-2 sm:gap-4">
+          <div className="flex flex-wrap gap-4">
             {fashionCategories.map((category) => (
               <button
                 key={category.value}
                 type="button"
-                className={`px-2 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm rounded-md ${
+                className={`px-4 py-2 rounded-md ${
                   formData.categories.includes(category.value)
                     ? 'bg-blue-500 text-white'
                     : 'bg-gray-200 text-gray-700'
@@ -199,27 +202,29 @@ export default function ModelInfo({ setModelInfo, onNext, onPrevious }) {
               ></textarea>
             </div>
           )}
-        </div>        {/* Navigation Buttons */}
-        <div className="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
+        </div>
+
+        {/* Navigation Buttons */}
+        <div className="flex justify-between items-center mt-6">
           <button
             type="button"
             onClick={handleSave}
-            className="w-full sm:w-auto px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+            className="px-5 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
           >
             Save
           </button>
-          <div className="flex w-full sm:w-auto space-x-2 sm:space-x-4">
+          <div className="space-x-4">
             <button
               type="button"
               onClick={onPrevious}
-              className="flex-1 sm:flex-initial px-4 sm:px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
+              className="px-5 py-2 text-sm font-medium text-white bg-gray-500 rounded-md hover:bg-gray-600"
             >
               Previous
             </button>
             <button
               type="button"
               onClick={onNext}
-              className="flex-1 sm:flex-initial px-4 sm:px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded-md hover:bg-blue-600"
             >
               Next
             </button>

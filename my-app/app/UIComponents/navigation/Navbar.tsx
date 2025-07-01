@@ -51,11 +51,41 @@ export default function Navbar() {
         <Link href="/" className="font-bold text-2xl">SLIQUE</Link>
           {/* Mobile profile and menu buttons */}
         <div className="flex items-center space-x-4 lg:hidden">
-          {session?.user && (
+          {session?.user ? (
             <>
+              {/* Liked button for mobile */}
+              <button 
+                className="hover:opacity-75 transition-opacity"
+                onClick={moveToLikedPage}
+              >
+                <svg
+                  className="w-6 h-6 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
+                </svg>
+              </button>
               <NotificationPopup userId={userId} userType={userType}/>
               <UserProfilePopup />
             </>
+          ) : (
+            /* Login button for mobile when not authenticated */
+            pathName !== '/auth/login' && (
+              <Link href="/auth/login">
+                <button className="bg-transparent text-white border border-white px-3 py-1 text-sm rounded hover:bg-gray-800 transition-colors flex items-center">
+                  Login
+                  <FaArrowRight className="ml-1 w-3 h-3" />
+                </button>
+              </Link>
+            )
           )}
           
           <button 
@@ -121,6 +151,8 @@ export default function Navbar() {
 
               {/* User profile */}
               <UserProfilePopup />
+
+
             </div>
           )}
         </div>
@@ -146,44 +178,12 @@ export default function Navbar() {
 
               
               
-              {/* Login button if not authenticated */}
-              {!session?.user && pathName!=='/auth/login' && (
-                <Link href="/auth/login" onClick={() => setIsMenuOpen(false)}>
-                  <button className="bg-black text-white border border-white px-4 py-2 hover:bg-gray-800 transition-colors flex items-center">
-                    Login
-                    <FaArrowRight className="ml-2" />
-                  </button>
-                </Link>
-              )}
+              {/* Login button has been moved beside the hamburger menu */}
               
               {/* User actions menu items when authenticated */}
               {session?.user && (
-                <>                  <button 
-                    className="flex items-center space-x-2 hover:text-gray-300 transition-colors"
-                    onClick={() => {
-                      moveToLikedPage();
-                      setIsMenuOpen(false);
-                    }}
-                  >
-                    <svg
-                      className="w-5 h-5 text-white"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                      />
-                    </svg>
-                    
-                    <span>Liked</span>
-                  </button>
-
-                  {/* Notification button in mobile menu */}
+                <>
+                  {/* Notification button in mobile menu - removed liked button */}
 
                 </>
               )}
